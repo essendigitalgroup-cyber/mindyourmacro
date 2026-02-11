@@ -1,0 +1,41 @@
+title: Mind Your Macro
+description: Macroeconomics for normal people. Investing, trading, and building wealth—explained simply.
+url: "https://mindyourmacro.com"
+baseurl: ""
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:categories/:title/
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+# Collections
+collections:
+  guides:
+    output: true
+    permalink: /guides/:title/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Mind Your Macro"
+  - scope:
+      path: ""
+      type: "guides"
+    values:
+      layout: "guide"
+
+# Analytics (add your GA4 ID)
+google_analytics: ""
+
+# Social
+twitter_username: mindyourmacro
