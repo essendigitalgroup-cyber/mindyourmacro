@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """
 YouTube Generator for Mind Your Macro
+Uses OpenRouter API
 """
 
 import json
 from datetime import datetime
 from pathlib import Path
-from openai import OpenAI
-from dotenv import load_dotenv
+import requests
 import re
 
+import os
+from dotenv import load_dotenv
 load_dotenv()
-client = OpenAI()
+
+# OpenRouter Configuration
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 BASE_PATH = Path(__file__).parent.parent.parent
 ARTICLES_PATH = BASE_PATH / "_posts"
@@ -41,6 +46,30 @@ def slugify(text):
     return text
 
 
+def call_llm(prompt, model="openrouter/minimax/minimax-m2.1"):
+    """Call OpenRouter API"""
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://mindyourmacro.com",
+        "X-Title": "Mind Your Macro"
+    }
+    
+    data = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.3
+    }
+    
+    response = requests.post(
+        f"{OPENROUTER_BASE_URL}/chat/completions",
+        headers=headers,
+        json=data
+    )
+    
+    return response.json()["choices"][0]["message"]["content"]
+
+
 def process_video(url, channel_name="YouTube"):
     print(f"\n📺 {url}")
     
@@ -49,7 +78,6 @@ def process_video(url, channel_name="YouTube"):
         print(f"  ⏭️  Already processed")
         return []
     
-    # Simulate video info (yt-dlp requires installation)
     video_info = {
         'title': 'Video at ' + url,
         'description': 'Video content',
@@ -57,7 +85,7 @@ def process_video(url, channel_name="YouTube"):
         'uploader': channel_name,
     }
     
-    prompt = f"""
+    agents = call_llm(f"""
 Create agents.yaml for YouTube video:
 
 TITLE: {video_info['title']}
@@ -84,17 +112,9 @@ stance: Summary
 topics:
   - youtube
   - macroeconomics
+""")
 
-entities:
-  - Entity (type)
-"""
-    agents = client.chat.completions.create(
-        model="gpt-4o",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.3
-    ).choices[0].message.content
-
-    article_prompt = f"""
+    article = call_llm(f"""
 Write 1000-1500 word article:
 
 TITLE: {video_info['title']}
@@ -109,12 +129,7 @@ author: \"Mind Your Macro\"
 video_url: {url}
 ---
 [ARTICLE]
-"""
-    article = client.chat.completions.create(
-        model="gpt-4o",
-        messages=[{"role": "user", "content": article_prompt}],
-        temperature=0.7
-    ).choices[0].message.content
+""")
 
     slug = slugify(video_info['title'])
     date_str = datetime.now().strftime('%Y-%m-%d')
@@ -130,7 +145,7 @@ video_url: {url}
 
 
 def main():
-    print("🎬 YouTube Generator")
+    print("🎬 YouTube Generator (OpenRouter)")
     
     import yaml
     channels_file = DATA_PATH / "youtube.yml"

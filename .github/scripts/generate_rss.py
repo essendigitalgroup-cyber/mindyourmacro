@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
 RSS Article Generator for Mind Your Macro
+Uses OpenRouter API (works with MiniMax and other models)
 """
 
 import feedparser
 import yaml
 import json
-import hashlib
 from datetime import datetime
 from pathlib import Path
-from openai import OpenAI
-from dotenv import load_dotenv
+import requests
 import re
 
+import os
+from dotenv import load_dotenv
 load_dotenv()
-client = OpenAI()
+
+# OpenRouter Configuration
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 BASE_PATH = Path(__file__).parent.parent.parent
 ARTICLES_PATH = BASE_PATH / "_posts"
@@ -42,6 +46,30 @@ def slugify(text):
     text = re.sub(r"[\s_-]+", "-", text)
     text = re.sub(r"^-+|-+$", "", text)
     return text
+
+
+def call_llm(prompt, model="openrouter/minimax/minimax-m2.1"):
+    """Call OpenRouter API"""
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://mindyourmacro.com",
+        "X-Title": "Mind Your Macro"
+    }
+    
+    data = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.3
+    }
+    
+    response = requests.post(
+        f"{OPENROUTER_BASE_URL}/chat/completions",
+        headers=headers,
+        json=data
+    )
+    
+    return response.json()["choices"][0]["message"]["content"]
 
 
 def generate_agents_md(entry, summary, source_info):
@@ -78,17 +106,12 @@ topics:
 entities:
   - Entity (type)
 """
-    response = client.chat.completions.create(
-        model="gpt-4o",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.3
-    )
-    return response.choices[0].message.content
+    return call_llm(prompt)
 
 
 def generate_article(entry, agents_content, source_info):
     prompt = f"""
-Write 1000-1500 word SEO article for Mind Your Macro.
+Write 1000-1500 word SEO article for Mind Your Macro (macroeconomics for normal people).
 
 SOURCE: {source_info['name']}
 TITLE: {entry.get('title', 'No title')}
@@ -110,12 +133,7 @@ categories: [macroeconomics, investing]
 
 [ARTICLE - simple terms, actionable insights, headings]
 """
-    response = client.chat.completions.create(
-        model="gpt-4o",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.7
-    )
-    return response.choices[0].message.content
+    return call_llm(prompt)
 
 
 def process_feed(feed_url, source_info):
@@ -142,11 +160,8 @@ def process_feed(feed_url, source_info):
         slug = slugify(entry.get('title', 'article'))
         date_str = datetime.now().strftime('%Y-%m-%d')
         
-        # Save agents.md
         with open(AGENTS_PATH / f"{date_str}-{slug}.md", "w") as f:
             f.write(agents)
-        
-        # Save article
         with open(ARTICLES_PATH / f"{date_str}-{slug}.md", "w") as f:
             f.write(article)
         
@@ -158,7 +173,7 @@ def process_feed(feed_url, source_info):
 
 
 def main():
-    print("🤖 Mind Your Macro - RSS Generator")
+    print("🤖 Mind Your Macro - RSS Generator (OpenRouter)")
     
     with open(DATA_PATH / "feeds.yml") as f:
         config = yaml.safe_load(f)

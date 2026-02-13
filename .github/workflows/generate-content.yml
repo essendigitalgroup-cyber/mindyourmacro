@@ -27,17 +27,17 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install feedparser yt-dlp openai python-dotenv
+          pip install feedparser yt-dlp requests python-dotenv
 
       - name: Generate RSS Articles
         run: python .github/scripts/generate_rss.py
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
       - name: Generate YouTube Summaries
         run: python .github/scripts/generate_youtube.py
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
       - name: Commit new content
         run: |
