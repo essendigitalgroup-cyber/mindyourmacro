@@ -1,6 +1,8 @@
 import os
 import json
 import logging
+import time
+import requests
 from datetime import datetime
 from dotenv import load_dotenv
 
@@ -14,7 +16,7 @@ from tavily import TavilyClient
 load_dotenv()
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - Scout - %(levelname)s - %(message)s')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - Scout (Harvester) - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 SHARED_DIR = os.path.join(os.path.dirname(__file__), "../../data/shared")
@@ -25,116 +27,127 @@ class ScoutAgent:
     def __init__(self):
         self.agent = SwarmAgent("Scout")
         self.tavily_key = os.getenv("TAVILY_API_KEY")
-        if not self.tavily_key:
-            logger.warning("TAVILY_API_KEY not set. Using mock mode or failing.")
-            # For now, let's assume the user has set it or will set it.
-        else:
+        if self.tavily_key:
             self.tavily = TavilyClient(api_key=self.tavily_key)
-            
+        else:
+            self.tavily = None
+            logger.warning("No TAVILY_API_KEY found. SERP analysis will be limited.")
+
     def load_seed_topics(self):
-        """Loads topics to investigate."""
+        """Loads broad seed topics (e.g., 'Gold IRA')."""
         if not os.path.exists(SEED_TOPICS_FILE):
-             # Default fallback if file is missing
-            return ["Gold IRA fees", "Best gold buying apps"]
+            logger.warning("Seed topics file missing. Using defaults.")
+            return ["Gold IRA"]
         with open(SEED_TOPICS_FILE, "r") as f:
             return json.load(f)
 
-    def search_competitors(self, topic):
-        """Uses Tavily to find top ranking content for a topic."""
-        if not self.tavily_key:
-             return []
-             
+    def get_google_suggestions(self, query):
+        """
+        Hits the unofficial Google Suggest API.
+        Returns a list of suggestion strings.
+        """
+        url = f"http://suggestqueries.google.com/complete/search?client=firefox&q={query}"
         try:
-            logger.info(f"Scouting topic: {topic}")
-            # We want 'news' or 'search' depth? 'search' is better for evergreen macro content.
-            response = self.tavily.search(query=topic, search_depth="advanced", max_results=5)
-            return response.get("results", [])
+            # Add a slight delay to be polite
+            time.sleep(0.5)
+            response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})
+            if response.status_code == 200:
+                data = response.json()
+                # data[0] is original query, data[1] is list of suggestions
+                return data[1]
+            else:
+                logger.warning(f"Suggest API returned {response.status_code}")
+                return []
         except Exception as e:
-            logger.error(f"Tavily search failed for '{topic}': {e}")
+            logger.error(f"Suggest API failed for '{query}': {e}")
             return []
 
-    def analyze_gap(self, topic, results):
+    def harvest_long_tails(self, seed):
         """
-        Uses the LLM to analyze the search results and determine if there is a 'Market Gap'.
-        Looking for:
-        1. Thin content (short snippets).
-        2. Outdated content (old dates).
-        3. Reddit threads in top 3 (huge signal).
-        4. Missed angle (e.g., no data tables).
+        Iterates through Alphabet Soup + Questions to find long-tails.
         """
-        if not results:
+        long_tails = set()
+        
+        # 1. Direct Expansion
+        base_suggestions = self.get_google_suggestions(seed)
+        long_tails.update(base_suggestions)
+        
+        # 2. Modifiers (vs, for, pricing, review) 
+        # (Simplified to save time, can expand to a-z loop if needed)
+        modifiers = [" vs ", " for ", " review", " cost", " reddit"]
+        for mod in modifiers:
+            mod_suggestions = self.get_google_suggestions(f"{seed}{mod}")
+            long_tails.update(mod_suggestions)
+            
+        # Filter: keep only phrases with 4+ words (high intent)
+        filtered = [term for term in long_tails if len(term.split()) >= 4]
+        return list(filtered)[:10]  # Cap at top 10 per seed to manage volume
+
+    def check_competition_level(self, keyword):
+        """
+        Checks if the top results for a keyword are 'weak' (Forums, Social Media).
+        Returns metadata if weak, None if strong.
+        """
+        if not self.tavily:
+            return None # Cannot check without SERP tool
+            
+        try:
+            logger.info(f"Checking SERP for: {keyword}")
+            response = self.tavily.search(query=keyword, max_results=5)
+            results = response.get("results", [])
+            
+            weak_domains = ["reddit.com", "quora.com", "twitter.com", "x.com", "tiktok.com", "pinterest.com"]
+            
+            top_3_is_weak = False
+            weakness_reason = ""
+            
+            for i, res in enumerate(results[:3]):
+                for domain in weak_domains:
+                    if domain in res['url']:
+                        top_3_is_weak = True
+                        weakness_reason = f"Top result #{i+1} is {domain}"
+                        break
+                if top_3_is_weak:
+                    break
+            
+            if top_3_is_weak:
+                return {
+                    "keyword": keyword,
+                    "competitor_ranking": weakness_reason,
+                    "gap_type": "Community_Gap", # It's a gap because users are relying on forums
+                    "priority_score": 9.0, # High priority because forums = user pain
+                    "reasoning": f"Google is ranking a forum thread ({weakness_reason}). This indicates a lack of high-quality authoritative content."
+                }
+            
             return None
 
-        # Prepare context for the LLM
-        competitor_summary = []
-        for res in results:
-            competitor_summary.append(f"- URL: {res['url']}\n  Title: {res['title']}\n  Snippet: {res['content']}\n")
-            
-        competitor_text = "\n".join(competitor_summary)
-
-        prompt = f"""
-        You are a Competitive Intelligence Scout for a Macroeconomics blog ('Mind Your Macro').
-        
-        Analyze these top search results for the topic: "{topic}".
-        
-        Your Goal: Find a "WEAKNESS" in the current market logic.
-        
-        Criteria for a Gap:
-        1. **Dated**: Are top results > 2 years old?
-        2. **Thin**: Are they short, shallow checks?
-        3. **Forum Ranking**: Is a Reddit/Quora thread in the top 3? (This means users want real talk, not SEO spam).
-        4. **Missing Data**: Do they lack hard data/tables?
-        
-        If you find a gap, return a JSON object (and ONLY the JSON object).
-        If NO clear gap exists (market is saturated with high-quality content), return {{ "gap_found": false }}.
-        
-        Gap JSON Structure:
-        {{
-            "gap_found": true,
-            "gap_id": "auto_gen_id",
-            "keyword": "{topic}",
-            "competitor_ranking": "Brief summary of why top results are weak (e.g. 'Top result is a Reddit thread')",
-            "gap_type": "Authority_Depth_Gap" | "Recency_Gap" | "Data_Gap",
-            "priority_score": 8.5 (float 0-10 based on weakness magnitude),
-            "reasoning": "Explanation of how we can win."
-        }}
-        
-        Competitors:
-        {competitor_text}
-        """
-
-        try:
-            response = self.agent.think(prompt, system_message="You are a ruthless editor looking for market weakness.")
-            # Clean response
-            cleaned = response.replace("```json", "").replace("```", "").strip()
-            data = json.loads(cleaned)
-            return data if data.get("gap_found") else None
         except Exception as e:
-            logger.error(f"Analysis failed for {topic}: {e}")
+            logger.error(f"SERP check failed for {keyword}: {e}")
             return None
 
     def run(self):
-        topics = self.load_seed_topics()
-        identified_gaps = []
+        seeds = self.load_seed_topics()
+        all_gaps = []
         
-        for topic in topics:
-            results = self.search_competitors(topic)
-            gap = self.analyze_gap(topic, results)
-            if gap:
-                # Add timestamp and ID
-                gap["gap_id"] = f"macro_{datetime.now().strftime('%Y%m%d')}_{len(identified_gaps)+1}"
-                identified_gaps.append(gap)
-                logger.info(f"Gap found for '{topic}': {gap['reasoning']}")
-            else:
-                logger.info(f"No gap found for '{topic}'.")
-
-        # Save to shared file for The Judge
-        if identified_gaps:
+        for seed in seeds:
+            logger.info(f"Harvesting: {seed}...")
+            long_tails = self.harvest_long_tails(seed)
+            logger.info(f"Found {len(long_tails)} long-tails. Checking competition...")
+            
+            for kw in long_tails:
+                gap = self.check_competition_level(kw)
+                if gap:
+                    gap["gap_id"] = f"auto_{int(time.time())}_{len(all_gaps)}"
+                    all_gaps.append(gap)
+                    logger.info(f"!! GAP FOUND !! {kw} -> {gap['competitor_ranking']}")
+        
+        # Save results
+        if all_gaps:
             with open(OUTPUT_FILE, "w") as f:
-                json.dump(identified_gaps, f, indent=2)
-            logger.info(f"Saved {len(identified_gaps)} gaps to {OUTPUT_FILE}")
+                json.dump(all_gaps, f, indent=2)
+            logger.info(f"Saved {len(all_gaps)} Verified Gaps to {OUTPUT_FILE}")
         else:
-            logger.info("Scout run complete. No gaps found.")
+            logger.info("Run detailed. No forum-dominated gaps found.")
 
 if __name__ == "__main__":
     scout = ScoutAgent()
