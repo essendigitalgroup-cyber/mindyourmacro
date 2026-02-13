@@ -1,16 +1,14 @@
 import os
 import json
 import logging
-from datetime import datetime, timedelta
-from google.oauth2 import service_account
-from googleapiclient.discovery import build
-import pandas as pd
+from datetime import datetime
 from dotenv import load_dotenv
 
 # Ensure swarm package is accessible
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from swarm.shared.swarm_sdk import SwarmAgent
+from tavily import TavilyClient
 
 # Load environment variables
 load_dotenv()
@@ -19,167 +17,124 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Scout - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"]
-KEY_FILE_PATH = os.path.join(os.path.dirname(__file__), "../../data/credentials/google_service_account.json")
-SITE_URL = "https://mindyourmacro.com/" # Replace with actual site URL if different
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "../../data/shared")
+SHARED_DIR = os.path.join(os.path.dirname(__file__), "../../data/shared")
+SEED_TOPICS_FILE = os.path.join(SHARED_DIR, "seed_topics.json")
+OUTPUT_FILE = os.path.join(SHARED_DIR, "scout_gaps.json")
 
 class ScoutAgent:
     def __init__(self):
         self.agent = SwarmAgent("Scout")
-        self.service = self._authenticate_gsc()
-
-    def _authenticate_gsc(self):
-        """Authenticates with Google Search Console API."""
-        try:
-            if not os.path.exists(KEY_FILE_PATH):
-                logger.error(f"Credentials file not found at: {KEY_FILE_PATH}")
-                raise FileNotFoundError(f"Credentials file missing: {KEY_FILE_PATH}")
-
-            creds = service_account.Credentials.from_service_account_file(
-                KEY_FILE_PATH, scopes=SCOPES
-            )
-            service = build("searchconsole", "v1", credentials=creds)
-            logger.info("Successfully authenticated with Google Search Console.")
-            return service
-        except Exception as e:
-            logger.error(f"Failed to authenticate with GSC: {e}")
-            raise
-
-    def fetch_search_analytics(self, days=30):
-        """Fetches search analytics data for the last N days."""
-        end_date = datetime.now().strftime("%Y-%m-%d")
-        start_date = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
-
-        request = {
-            "startDate": start_date,
-            "endDate": end_date,
-            "dimensions": ["query", "page"],
-            "rowLimit": 5000  # Adjust as needed
-        }
-
-        try:
-            logger.info(f"Fetching GSC data from {start_date} to {end_date}...")
-            response = self.service.searchanalytics().query(siteUrl=SITE_URL, body=request).execute()
-            rows = response.get("rows", [])
-            logger.info(f"Fetched {len(rows)} rows of data.")
-            return rows
-        except Exception as e:
-            logger.error(f"Error fetching GSC data: {e}")
-            return []
-
-    def identify_gaps(self, rows):
-        """
-        Identifies 'Striking Distance' keywords:
-        - Impressions > 500
-        - Position > 10 (not on page 1)
-        - CTR < 1% (Performance gap)
-        Also uses the LLM to filter for 'High-Macro' relevance.
-        """
-        if not rows:
-            logger.warning("No data rows to analyze.")
-            return []
-
-        df = pd.DataFrame(rows)
-        # Flatten the list structure if necessary, though GSC returns dicts nicely usually.
-        # GSC response format: {'keys': ['query', 'page'], 'clicks': 10, 'impressions': 1000, 'ctr': 0.01, 'position': 12.5}
-        
-        # Normalize data
-        data = []
-        for row in rows:
-            item = {
-                "query": row["keys"][0],
-                "page": row["keys"][1],
-                "clicks": row["clicks"],
-                "impressions": row["impressions"],
-                "ctr": row["ctr"],
-                "position": row["position"]
-            }
-            data.append(item)
+        self.tavily_key = os.getenv("TAVILY_API_KEY")
+        if not self.tavily_key:
+            logger.warning("TAVILY_API_KEY not set. Using mock mode or failing.")
+            # For now, let's assume the user has set it or will set it.
+        else:
+            self.tavily = TavilyClient(api_key=self.tavily_key)
             
-        df = pd.DataFrame(data)
+    def load_seed_topics(self):
+        """Loads topics to investigate."""
+        if not os.path.exists(SEED_TOPICS_FILE):
+             # Default fallback if file is missing
+            return ["Gold IRA fees", "Best gold buying apps"]
+        with open(SEED_TOPICS_FILE, "r") as f:
+            return json.load(f)
 
-        # 1. Apply Quantitative Filter
-        # Criteria: Impressions > 500, Position > 10, CTR < 0.02 (2% to be generous given position > 10)
-        # Adjust thresholds as needed for the site's scale.
-        potential_gaps = df[
-            (df["impressions"] > 100) &  # Lowered threshold for new/smaller sites; user spec said 1000, but often 100 is a better start.
-            (df["position"] > 10) & 
-            (df["ctr"] < 0.02)
-        ].copy()
-        
-        if potential_gaps.empty:
-            logger.info("No keywords met the strict 'Striking Distance' criteria.")
+    def search_competitors(self, topic):
+        """Uses Tavily to find top ranking content for a topic."""
+        if not self.tavily_key:
+             return []
+             
+        try:
+            logger.info(f"Scouting topic: {topic}")
+            # We want 'news' or 'search' depth? 'search' is better for evergreen macro content.
+            response = self.tavily.search(query=topic, search_depth="advanced", max_results=5)
+            return response.get("results", [])
+        except Exception as e:
+            logger.error(f"Tavily search failed for '{topic}': {e}")
             return []
 
-        logger.info(f"Found {len(potential_gaps)} potential quantitative gaps.")
-        
-        # 2. Select Top Candidates by "Money Left on Table" (Impressions * Inverse Position heuristic)
-        potential_gaps["opportunity_score"] = potential_gaps["impressions"] / potential_gaps["position"]
-        top_candidates = potential_gaps.sort_values(by="opportunity_score", ascending=False).head(20)
-        
-        candidates_list = top_candidates.to_dict(orient="records")
-        
-        # 3. Apply Qualitative Filter (LLM) - The "High-Macro" Check
-        valid_gaps = []
-        ids_to_check = [c['query'] for c in candidates_list]
-        
+    def analyze_gap(self, topic, results):
+        """
+        Uses the LLM to analyze the search results and determine if there is a 'Market Gap'.
+        Looking for:
+        1. Thin content (short snippets).
+        2. Outdated content (old dates).
+        3. Reddit threads in top 3 (huge signal).
+        4. Missed angle (e.g., no data tables).
+        """
+        if not results:
+            return None
+
+        # Prepare context for the LLM
+        competitor_summary = []
+        for res in results:
+            competitor_summary.append(f"- URL: {res['url']}\n  Title: {res['title']}\n  Snippet: {res['content']}\n")
+            
+        competitor_text = "\n".join(competitor_summary)
+
         prompt = f"""
-        Analyze the following search queries for a site called "Mind Your Macro" (macroeconomics, wealth building, investing).
-        Return a JSON list of strictly the queries that are relevant content topics we could write an article about.
-        Reject navigational queries (e.g., brand names) or irrelevant nonsense.
+        You are a Competitive Intelligence Scout for a Macroeconomics blog ('Mind Your Macro').
         
-        Queries: {ids_to_check}
+        Analyze these top search results for the topic: "{topic}".
         
-        Output format: ["query1", "query2"]
+        Your Goal: Find a "WEAKNESS" in the current market logic.
+        
+        Criteria for a Gap:
+        1. **Dated**: Are top results > 2 years old?
+        2. **Thin**: Are they short, shallow checks?
+        3. **Forum Ranking**: Is a Reddit/Quora thread in the top 3? (This means users want real talk, not SEO spam).
+        4. **Missing Data**: Do they lack hard data/tables?
+        
+        If you find a gap, return a JSON object (and ONLY the JSON object).
+        If NO clear gap exists (market is saturated with high-quality content), return {{ "gap_found": false }}.
+        
+        Gap JSON Structure:
+        {{
+            "gap_found": true,
+            "gap_id": "auto_gen_id",
+            "keyword": "{topic}",
+            "competitor_ranking": "Brief summary of why top results are weak (e.g. 'Top result is a Reddit thread')",
+            "gap_type": "Authority_Depth_Gap" | "Recency_Gap" | "Data_Gap",
+            "priority_score": 8.5 (float 0-10 based on weakness magnitude),
+            "reasoning": "Explanation of how we can win."
+        }}
+        
+        Competitors:
+        {competitor_text}
         """
-        
-        try:
-            llm_response = self.agent.think(prompt, system_message="You are an expert editorial filter.")
-            # Basic cleaning to ensure json parse works
-            cleaned_response = llm_response.replace("```json", "").replace("```", "").strip()
-            approved_queries = json.loads(cleaned_response)
-            
-            for candidate in candidates_list:
-                if candidate["query"] in approved_queries:
-                    valid_gaps.append({
-                        "keyword": candidate["query"],
-                        "current_url": candidate["page"],
-                        "gap_type": "content_depth",
-                        "metrics": {
-                            "impressions": candidate["impressions"],
-                            "position": round(candidate["position"], 1)
-                        }
-                    })
-        except Exception as e:
-            logger.error(f"LLM Filtering failed: {e}. Returning raw candidates.")
-            # Fallback: return everything if LLM fails
-            for candidate in candidates_list:
-                 valid_gaps.append({
-                        "keyword": candidate["query"],
-                        "current_url": candidate["page"],
-                        "gap_type": "content_depth_fallback",
-                        "metrics": {
-                            "impressions": candidate["impressions"],
-                            "position": round(candidate["position"], 1)
-                        }
-                    })
 
-        return valid_gaps
+        try:
+            response = self.agent.think(prompt, system_message="You are a ruthless editor looking for market weakness.")
+            # Clean response
+            cleaned = response.replace("```json", "").replace("```", "").strip()
+            data = json.loads(cleaned)
+            return data if data.get("gap_found") else None
+        except Exception as e:
+            logger.error(f"Analysis failed for {topic}: {e}")
+            return None
 
     def run(self):
-        rows = self.fetch_search_analytics()
-        gaps = self.identify_gaps(rows)
+        topics = self.load_seed_topics()
+        identified_gaps = []
         
-        if gaps:
-            output_file = os.path.join(OUTPUT_DIR, "scout_gaps.json")
-            with open(output_file, "w") as f:
-                json.dump(gaps, f, indent=2)
-            logger.info(f"Saved {len(gaps)} identified gaps to {output_file}")
-            
-            # Update Memory (Optional logic to append to MEMORY.md could go here)
+        for topic in topics:
+            results = self.search_competitors(topic)
+            gap = self.analyze_gap(topic, results)
+            if gap:
+                # Add timestamp and ID
+                gap["gap_id"] = f"macro_{datetime.now().strftime('%Y%m%d')}_{len(identified_gaps)+1}"
+                identified_gaps.append(gap)
+                logger.info(f"Gap found for '{topic}': {gap['reasoning']}")
+            else:
+                logger.info(f"No gap found for '{topic}'.")
+
+        # Save to shared file for The Judge
+        if identified_gaps:
+            with open(OUTPUT_FILE, "w") as f:
+                json.dump(identified_gaps, f, indent=2)
+            logger.info(f"Saved {len(identified_gaps)} gaps to {OUTPUT_FILE}")
         else:
-            logger.info("Scout finished run. No actionable gaps found.")
+            logger.info("Scout run complete. No gaps found.")
 
 if __name__ == "__main__":
     scout = ScoutAgent()
