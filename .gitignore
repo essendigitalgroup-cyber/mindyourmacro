@@ -11,4 +11,4 @@ vendor/ruby/
 node_modules/
 .env
 *.swp
-*~
+*~data/credentials/
