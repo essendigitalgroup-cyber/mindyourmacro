@@ -1,0 +1,10 @@
+feeds:
+  - url: https://feeds.bbci.co.uk/news/business/rss.xml
+    name: BBC Business
+    topic: macroeconomics
+  - url: https://www.investing.com/rss/news.rss
+    name: Investing.com
+    topic: markets
+  - url: https://feeds.reuters.com/reuters/businessNews
+    name: Reuters Business
+    topic: economy

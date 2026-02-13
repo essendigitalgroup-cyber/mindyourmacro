@@ -1,6 +1,14 @@
+.DS_Store
+*.log
+.sass-cache
 _site/
-.sass-cache/
 .jekyll-cache/
 .jekyll-metadata
-.bundle/
-vendor/
+vendor/bundle/
+vendor/cache/
+vendor/gems/
+vendor/ruby/
+node_modules/
+.env
+*.swp
+*~
