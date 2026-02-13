@@ -1,5 +1,5 @@
 title: Mind Your Macro
-description: Macroeconomics for normal people. Investing, trading, and building wealth—explained simply.
+description: "Macroeconomics for normal people. Investing, trading, and building wealth—explained simply."
 url: "https://mindyourmacro.com"
 baseurl: ""
 
@@ -16,9 +16,15 @@ plugins:
 
 # Collections
 collections:
+  posts:
+    output: true
+    permalink: /articles/:title/
   guides:
     output: true
     permalink: /guides/:title/
+  agents:
+    output: false
+    permalink: /agents/:title/
 
 # Defaults
 defaults:
@@ -33,6 +39,12 @@ defaults:
       type: "guides"
     values:
       layout: "guide"
+      author: "Mind Your Macro"
+  - scope:
+      path: ""
+      type: "agents"
+    values:
+      layout: "agents"
 
 # Analytics (add your GA4 ID)
 google_analytics: ""
