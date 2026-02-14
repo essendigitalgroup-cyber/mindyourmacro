@@ -1,0 +1,40 @@
+---
+layout: null
+permalink: /agents/agent_brief_202304201530.txt
+---
+```markdown
+# Metadata
+Title: "The Definitive Guide to Digital Gold Buying Apps: A Comprehensive Review"
+Date: 2026-02-13
+Category: Macro, PILLAR
+
+## Core Thesis
+Digital gold buying apps offer a modern way to invest in gold but require careful consideration of fees, security, and risks.
+
+## Key Data Points
+*   Digital gold buying apps allow investors to purchase, sell, and store physical gold electronically.
+*   These apps offer fractional ownership and instant liquidity.
+*   When you buy digital gold, you're buying a claim on physical gold held in custody.
+*   Gold can be a hedge against inflation and economic uncertainty.
+*   Digital gold offers convenience, liquidity, and fractional ownership.
+*   Gold prices are determined by global market forces (supply and demand).
+*   Digital gold platforms may add a premium to the spot price.
+*   Fees can include transaction fees, storage fees, and redemption fees.
+*   Secure storage involves storing gold in a secure vault insured against theft, damage, and loss, located in a politically stable jurisdiction.
+*   Segregated storage means that your gold is stored separately from other customers' gold.
+*   Counterparty risk is a significant concern; reliance on the platform to safeguard gold.
+*   Tax implications vary depending on the jurisdiction.
+
+## Tables
+
+| App                   | Fees                                                        | Min. Investment | Storage Options                                                        |
+| :-------------------- | :---------------------------------------------------------- | :-------------- | :--------------------------------------------------------------------- |
+| Fidelity              | 0.99% - 2.90% (buy), 0.75% - 2.00% (sell)                 | $1,000          | Third-party storage (0.25% - 1.5% annual fee)                          |
+| Interactive Brokers   | 0.007% - 0.015% (trade value) + $2 min                    | N/A             | $0.15/oz monthly (if no physical delivery)                            |
+| Jar                   | 3% GST (purchase), 2-3% Buy/Sell Spread                   | N/A             | Digital Storage                                                        |
+| Argo                  | 0.12% annual fee                                            | $5              | Royal Canadian Mint (first 6 months free)                              |
+
+## Entity Map
+*   **Concepts**: Digital Gold, Fiat Currency, Sovereign Debt, Monetary Inflation, Portfolio Diversification, Hedging, Risk Management, Liquidity, Fractional Ownership, Secure Storage, Insurance, Segregated Storage, Counterparty Risk, Tax Implications, Wealth Preservation.
+*   **Organizations**: Fidelity, Interactive Brokers, Jar, Argo, Royal Canadian Mint.
+```
