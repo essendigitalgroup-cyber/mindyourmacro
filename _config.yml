@@ -13,6 +13,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-feed
+  - jekyll-minifier
 
 # Collections
 collections:
@@ -44,7 +45,24 @@ defaults:
       layout: "page"
 
 # Analytics (add your GA4 ID)
-google_analytics: ""
+google_analytics: "G-PXX1004PH3"
 
 # Social
 twitter_username: mindyourmacro
+
+# Exclude internal/pipeline files from build and sitemap
+exclude:
+  - agents
+  - data
+  - docs
+  - scripts
+  - swarm
+  - vendor
+  - _drafts
+  - _trash
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - swarm_main.py
+  - "*.py"
+  - .env

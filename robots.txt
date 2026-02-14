@@ -4,6 +4,14 @@
 User-agent: *
 Allow: /
 
+# Block internal pipeline directories
+Disallow: /agents/
+Disallow: /data/
+Disallow: /docs/
+Disallow: /scripts/
+Disallow: /swarm/
+Disallow: /vendor/
+
 # AI Crawlers — explicitly welcomed
 User-agent: PerplexityBot
 Allow: /
