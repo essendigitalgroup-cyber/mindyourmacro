@@ -95,12 +95,13 @@ STRUCTURE:
 
 INSTRUCTIONS:
 1. Write a breaking news report.
-2. Use the "Inverted Pyramid" structure.
-3. Paragraphs must be concise (2-4 sentences).
-4. Tone: Urgent, objective, factual.
-5. Max Length: 500 words.
-6. STRICTLY NO meta-commentary.
-7. Output CLEAN TEXT only.
+2. **## Key Takeaways**: Start with 3 bullet points summarizing the event.
+3. Use the "Inverted Pyramid" structure.
+4. Paragraphs must be concise (2-4 sentences).
+5. Tone: Urgent, objective, factual.
+6. Max Length: 500 words.
+7. STRICTLY NO meta-commentary.
+8. Output CLEAN TEXT only.
 """
             
         elif content_type == "EDITORIAL":
@@ -118,12 +119,14 @@ STRUCTURE:
 
 INSTRUCTIONS:
 1. Write a contrarian editorial grounded in Austrian Economics.
-2. Argument: Be skeptical of central banks.
-3. Tone: Serious, analytical, persuasive.
-4. REQUIRED: Each main section must have at least 3 full paragraphs.
-5. Length: ~1,000 words.
-6. STRICTLY NO meta-commentary.
-7. Output CLEAN TEXT only.
+2. **## Key Takeaways**: Start with 3 bullet points summarizing the argument.
+3. Argument: Be skeptical of central banks.
+4. Tone: Serious, analytical, persuasive.
+5. REQUIRED: Each main section must have at least 3 full paragraphs.
+6. **## Frequently Asked Questions**: End with 3 Q&As addressing counter-arguments.
+7. Length: ~1,000 words.
+8. STRICTLY NO meta-commentary.
+9. Output CLEAN TEXT only.
 """
             
         elif content_type == "DATA":
@@ -143,12 +146,13 @@ DATA PLACEHOLDER: Use '{{{{INSERT_DATA_TABLE}}}}' where appropriate.
 
 INSTRUCTIONS:
 1. Write a data-driven analysis.
-2. Focus on metrics, costs, and comparisons.
-3. REQUIRED: Each section must start with 3-4 full sentences of analysis BEFORE bullet points.
-4. Tone: Clinical, precise, neutral.
-5. Length: ~800 words.
-6. STRICTLY NO meta-commentary.
-7. Output CLEAN TEXT only.
+2. **## Key Findings**: Start with 3-5 bullet points summarizing the data.
+3. Focus on metrics, costs, and comparisons.
+4. REQUIRED: Each section must start with 3-4 full sentences of analysis BEFORE bullet points.
+5. Tone: Clinical, precise, neutral.
+6. Length: ~800 words.
+7. STRICTLY NO meta-commentary.
+8. Output CLEAN TEXT only.
 """
             
         else: # Default to PILLAR (Guide) - Fallback if no research found
@@ -166,14 +170,16 @@ STRUCTURE:
 
 INSTRUCTIONS:
 1. Write a comprehensive, deep-dive guide.
-2. STYLE: Narrative Essay (The Atlantic / New Yorker style). Flowing prose.
-3. STRICT PROHIBITION: Do NOT use bullet points, numbered lists, or listicles in the body.
-4. REQUIRED: Each section MUST contain at least 4-6 full paragraphs. Dig deep.
-5. Connect ideas with smooth transitions.
-6. Tone: Authoritative, "High-Macro" analysis.
-7. Length: 1,500+ words.
-8. STRICTLY NO meta-commentary.
-9. Output CLEAN TEXT only.
+2. **## Key Takeaways**: Start with 3-5 bullet points summarizing the guide.
+3. STYLE: Narrative Essay (The Atlantic / New Yorker style). Flowing prose.
+4. STRICT PROHIBITION: Do NOT use bullet points, numbered lists, or listicles in the body (except for Key Takeaways/FAQ).
+5. REQUIRED: Each section MUST contain at least 4-6 full paragraphs. Dig deep.
+6. **## Frequently Asked Questions**: End with 3-5 Q&As relevant to the topic.
+7. Connect ideas with smooth transitions.
+8. Tone: Authoritative, "High-Macro" analysis.
+9. Length: 1,500+ words.
+10. STRICTLY NO meta-commentary.
+11. Output CLEAN TEXT only.
 """
 
     def write_draft(self, brief):
@@ -266,7 +272,10 @@ INSTRUCTIONS:
                     description += '.'
                 description = description[:200]
                 
-                front_matter = f"---\nlayout: post\ntitle: \"{brief['title']}\"\ndescription: \"{description}\"\ndate: {date_str}\ncategories: [{cats_str}]\n---\n\n"
+                # Add affiliate disclosure for PILLAR content (which includes product reviews)
+                affiliate_tag = "\naffiliate_disclosure: true" if content_type == 'PILLAR' else ""
+                
+                front_matter = f"---\nlayout: post\ntitle: \"{brief['title']}\"\ndescription: \"{description}\"\ndate: {date_str}\ncategories: [{cats_str}]{affiliate_tag}\n---\n\n"
                 
                 with open(draft_path, "w") as f:
                     f.write(front_matter + draft_content)
