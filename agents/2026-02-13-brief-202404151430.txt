@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404151430.txt
+---
+```markdown
+# Metadata
+Title: The Ultimate Guide to Choosing the Best Crypto Cold Storage for Beginners
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Choosing the right crypto cold storage solution is essential for safeguarding digital assets from online threats and inflation.
+
+## Key Data Points
+*   Cold storage keeps cryptocurrency offline, isolated from online threats.
+*   Hot wallets are connected to the internet, making them vulnerable to hacking.
+*   Ledger Nano Flex uses an EAL-certified Secure Element chip.
+*   Ledger Nano Flex connectivity options: USB-C, Bluetooth, and NFC.
+*   Trezor Safe 3 has open-source security.
+*   Zengo uses multi-party computation (MPC) technology, eliminating the need for a seed phrase.
+*   Tangem Wallet uses NFC technology with a tap-to-use interface.
+*   Ledger Nano X supports over 5,500 cryptocurrencies and tokens.
+*   Ledger Nano X can be managed from Android or iOS via Bluetooth.
+*   Ledger Stax features a curved E Ink display.
+*   Seed phrase consists of 12-24 words for cryptocurrency recovery.
+
+## Tables
+
+There were no tables in the original text.
+
+## Entity Map
+*   Ledger Nano Flex
+*   Trezor Safe 3
+*   Zengo
+*   Tangem Wallet
+*   Ledger Nano X
+*   Ledger Stax
+*   Cryptocurrency
+*   Cold Storage
+*   Hot Wallets
+*   EAL-certified Secure Element chip
+*   Multi-Party Computation (MPC)
+*   NFC Technology
+*   Seed Phrase
+```
