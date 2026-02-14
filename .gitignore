@@ -1,15 +1,29 @@
+# Credentials & Secrets
+data/credentials/
+*.env
+.env*
+!.env.example.template
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# OS
 .DS_Store
-*.log
-.sass-cache
-_site/
-.jekyll-cache/
-.jekyll-metadata
-vendor/bundle/
-vendor/cache/
-vendor/gems/
-vendor/ruby/
-node_modules/
-.env
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
 *.swp
-*~data/credentials/
-swarm/judge/
+*.swo
+
+# Research data (keep local only)
+# data/shared/research/
+
+# Logs
+*.log
