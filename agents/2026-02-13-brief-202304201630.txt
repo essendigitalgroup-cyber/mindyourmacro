@@ -1,0 +1,41 @@
+---
+layout: null
+permalink: /agents/agent_brief_202304201630.txt
+---
+```markdown
+# Metadata
+Title: The Ultimate Guide to Buying Gold: Essential Questions to Ask
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Gold serves as a hedge against currency devaluation and fiscal uncertainty, requiring careful consideration before investment.
+
+## Key Data Points
+*   Central banks are expanding the money supply, eroding fiat currency purchasing power.
+*   Gold's value is underpinned by scarcity and demand, not speculative bubbles.
+*   Owning physical gold offers security and independence from the financial system.
+*   Augusta Precious Metals has over 100,000 investors.
+*   American Hartford Gold has an A+ BBB rating.
+*   SD Bullion has an A+ Rating from the BBB.
+*   Monetary Gold maintains an A+ rating.
+*   The spot price is the current market price for immediate delivery of one ounce of gold.
+*   Gold investments are subject to capital gains taxes.
+
+## Tables
+
+| Dealer                | Best For           | Pros                                                                                                                                                                                                     | Cons   |
+| --------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Augusta Precious Metals | Large Investments & Gold IRAs | Reputation for Gold IRAs, Trusted by 100K+ Investors                                                                                                                                                                                              | N/A    |
+| Lear Capital          | Customer Support   | N/A                                                                                                                                                                                                      | N/A    |
+| Goldencrest Metals    | Best Prices        | N/A                                                                                                                                                                                                      | N/A    |
+| Preserve Gold         | Best Products      | N/A                                                                                                                                                                                                      | N/A    |
+| American Hartford Gold| Customer Service   | Highly Rated, A+ BBB Rating                                                                                                                                                                              | N/A    |
+| SD Bullion            | Low Prices         | A+ Rating from the BBB, Offers Low Prices                                                                                                                                                                 | N/A    |
+| Monetary Gold         | N/A                | A+ Rating                                                                                                                                                                                                | Small Public Footprint    |
+
+## Entity Map
+*   **Assets:** Gold, Fiat Currencies
+*   **Organizations:** Central Banks, Augusta Precious Metals, Lear Capital, Goldencrest Metals, Preserve Gold, American Hartford Gold, SD Bullion, Monetary Gold, Better Business Bureau (BBB)
+*   **Concepts:** Currency Devaluation, Fiscal Uncertainty, Safe-Haven Assets, Monetary Inflation, Purchasing Power, Premiums, Investment Objectives, Risk Tolerance, Gold IRA, Spot Price, Bullion, Coins, Jewelry, Home Storage, Depository Storage, Bank Safe Deposit Box, Capital Gains Taxes, Buyback Policy
+```
