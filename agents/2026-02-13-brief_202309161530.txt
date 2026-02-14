@@ -9,41 +9,21 @@ Date: 2026-02-13
 Category: Macro, PILLAR
 
 ## Core Thesis
-Xetra Gold offers investors exposure to gold with the option of physical delivery, providing a hedge against currency devaluation and fiscal uncertainty.
+Xetra Gold offers investors a secure way to invest in physical gold with the option of physical delivery, providing a hedge against inflation and currency devaluation.
 
 ## Key Data Points
-*   Xetra Gold is a physically-backed gold security traded on the Xetra trading platform.
 *   Each Xetra Gold share represents one gram of gold.
-*   Investors have the option to request physical delivery of their gold holdings in the form of bars.
-*   Physical delivery provides a check and balance, ensuring the security remains tethered to the physical gold market.
-*   Gold serves as a hedge against inflation and monetary debasement.
-*   Investing in Xetra Gold requires a brokerage account with access to the Xetra trading platform.
-*   Investors typically need to hold a minimum amount of Xetra Gold (e.g., a multiple of one kilogram) to be eligible for physical delivery.
-*   The gold spot price influences the value of Xetra Gold shares.
-*   The amount of gold received during physical delivery is based on the spot price at the time of delivery, less fees.
-*   Xetra Gold is subject to market volatility.
-*   Diversification is key to managing risk.
-*   Professional storage facilities offer secure alternatives to storing gold at home.
-*   Fees associated with Xetra Gold physical delivery include trading commissions, administrative fees, and storage fees.
-*   Ticker symbol for Xetra Gold: 4GLD
-
-## Tables
-
-| Platform           | Delivery Fee/Premium                               | Notes                                                                                                                                                                                                                                |
-| ------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Xetra-Gold         | Varies; dependent on bank and quantity requested.   | Investors have the option to request physical delivery of their gold entitlement via their bank, subject to the product’s conditions and minimum quantities.                                                                       |
-| Pepperstone        | N/A (CFD Trading)                                  | CFD trading platforms do not typically involve physical delivery. Focus is on price speculation.                                                                                                                                   |
-| Capital.com        | N/A (CFD Trading)                                  | Commission-free gold CFD trading; physical delivery not applicable.                                                                                                                                                                  |
-| Eightcap           | N/A                                                | Focuses on low spreads and algorithmic trading via MT4/MT5, physical delivery not mentioned.                                                                                                                                     |
-| MultiBank Group    | N/A                                                | Spreads as low as $0.02, high leverage; physical delivery not a feature.                                                                                                                                                           |
-| Dubai Gold Souk    | ~0.5-1% premium                                     | Physical gold purchases (bars, coins, jewelry).  Immediate possession, buyer responsible for storage and insurance.                                                                                                                |
-| Digital Gold Platforms (UAE) | 0.5-2% buy/sell spreads                         | Fractional ownership, gold stored in vaults. Spreads often include storage costs.                                                                                                                                               |
+*   Minimum holding for physical delivery is typically 1,000 shares (one kilogram).
+*   Gold delivered meets London Bullion Market Association (LBMA) "Good Delivery" standards (99.99% purity).
+*   Xetra Gold is traded on the Xetra platform of Deutsche Börse.
+*   Ticker symbol for Xetra Gold is typically "4GLD".
+*   The gold spot price represents the current market price for immediate delivery of one troy ounce of gold.
+*   Clearstream Banking is the central securities depository for Xetra.
 
 ## Entity Map
-*   **Xetra Gold:** A physically-backed gold security.
+*   **Xetra Gold:** A debt-free bearer security representing physical gold.
 *   **Deutsche Börse:** Operator of the Xetra trading platform.
-*   **Gold Spot Price:** The current market price of gold for immediate delivery.
-*   **Fiat Currency:** Government-issued currency not backed by a physical commodity.
-*   **Xetra:** Trading platform where Xetra Gold is traded.
-*   **4GLD:** Ticker symbol for Xetra Gold.
+*   **LBMA (London Bullion Market Association):** Sets standards for gold bars.
+*   **Clearstream Banking:** Central securities depository for Xetra.
+*   **4GLD:** Typical ticker symbol for Xetra Gold.
 ```
