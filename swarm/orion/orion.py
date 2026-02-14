@@ -12,8 +12,12 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'
 from swarm.shared.swarm_sdk import SwarmAgent
 from swarm.shared.constants import (
     BRIEFS_DIR, RESEARCH_DIR, DRAFTS_DIR, SOUL_FILE,
-    get_categories, FORBIDDEN_PHRASES,
+from swarm.shared.constants import (
+    BRIEFS_DIR, RESEARCH_DIR, DRAFTS_DIR, SOUL_FILE,
+    get_categories, FORBIDDEN_PHRASES, SHARED_DIR,
 )
+
+MARKET_CONTEXT_FILE = os.path.join(SHARED_DIR, "market_context.txt")
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Orion - %(levelname)s - %(message)s')
@@ -26,12 +30,22 @@ class OrionAgent:
     def __init__(self):
         self.agent = SwarmAgent("Orion")
         self.soul = self._load_soul()
+        self.market_context = self._load_market_context()
 
     def _load_soul(self):
         if os.path.exists(SOUL_FILE):
             with open(SOUL_FILE, "r") as f:
                 return f.read()
         return "Write with authority and no fluff."
+
+    def _load_market_context(self):
+        """Loads the latest market context if available."""
+        if os.path.exists(MARKET_CONTEXT_FILE):
+            with open(MARKET_CONTEXT_FILE, "r") as f:
+                context = f.read().strip()
+                logger.info("Loaded Market Context.")
+                return context
+        return ""
 
     def _load_research(self, brief_id):
         """Loads research data if available."""
@@ -47,6 +61,11 @@ class OrionAgent:
     def get_template(self, content_type, brief, research_data=None):
         """Selects the correct prompt template based on content_type."""
         
+        # MARKET CONTEXT BLOCK
+        context_block = ""
+        if self.market_context:
+            context_block = f"\nMARKET CONTEXT (Inject these numbers naturally):\n{self.market_context}\n"
+
         # SPECIAL CASE: AFFILIATE PRODUCT GUIDE
         if research_data and content_type == "PILLAR":
              products_str = json.dumps(research_data.get("products", []), indent=2)
@@ -56,7 +75,7 @@ TYPE: ULTIMATE REVIEW GUIDE (AFFILIATE OPTIMIZED)
 
 VOICE GUIDE:
 {self.soul}
-
+{context_block}
 KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
 
 RESEARCHED PRODUCTS:
@@ -77,6 +96,7 @@ INSTRUCTIONS:
 6. **Length**: 2,000+ words (Deep reviews are required).
 7. STRICTLY NO meta-commentary.
 8. Output CLEAN TEXT only.
+9. **Use Market Context**: If relevant to the intro/buying guide, cite the market data (e.g. "With inflation at [CPI]%...").
 """
 
         # STANDARD TYPES (as before)
@@ -87,7 +107,7 @@ TYPE: FLASH UPDATE (NEWS)
 
 VOICE GUIDE:
 {self.soul}
-
+{context_block}
 KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
 
 STRUCTURE:
@@ -96,12 +116,13 @@ STRUCTURE:
 INSTRUCTIONS:
 1. Write a breaking news report.
 2. **## Key Takeaways**: Start with 3 bullet points summarizing the event.
-3. Use the "Inverted Pyramid" structure.
+3. **CRITICAL**: Do NOT repeat the article title as an H1 or header in the body. Start immediately with the Key Takeaways.
 4. Paragraphs must be concise (2-4 sentences).
 5. Tone: Urgent, objective, factual.
 6. Max Length: 500 words.
 7. STRICTLY NO meta-commentary.
 8. Output CLEAN TEXT only.
+9. **Use Market Context**: Mention relevant live data (e.g. "Gold is trading at [Price]...") to ground the news.
 """
             
         elif content_type == "EDITORIAL":
@@ -111,7 +132,7 @@ TYPE: MARKET EDITORIAL (OPINION)
 
 VOICE GUIDE:
 {self.soul}
-
+{context_block}
 KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
 
 STRUCTURE:
@@ -127,6 +148,7 @@ INSTRUCTIONS:
 7. Length: ~1,000 words.
 8. STRICTLY NO meta-commentary.
 9. Output CLEAN TEXT only.
+10. **Use Market Context**: Anchor your argument in the live numbers provided (Yields, CPI, etc.).
 """
             
         elif content_type == "DATA":
@@ -136,7 +158,7 @@ TYPE: DATA REPORT (ANALYTICAL)
 
 VOICE GUIDE:
 {self.soul}
-
+{context_block}
 KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
 
 STRUCTURE:
@@ -153,6 +175,7 @@ INSTRUCTIONS:
 6. Length: ~800 words.
 7. STRICTLY NO meta-commentary.
 8. Output CLEAN TEXT only.
+9. **Use Market Context**: Compare your report's data against the live market context provided (S&P 500, DXY, etc.).
 """
             
         else: # Default to PILLAR (Guide) - Fallback if no research found
@@ -162,7 +185,7 @@ TYPE: PILLAR GUIDE (EDUCATIONAL/NARRATIVE)
 
 VOICE GUIDE:
 {self.soul}
-
+{context_block}
 KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
 
 STRUCTURE:
@@ -180,6 +203,7 @@ INSTRUCTIONS:
 9. Length: 1,500+ words.
 10. STRICTLY NO meta-commentary.
 11. Output CLEAN TEXT only.
+12. **Use Market Context**: Weave the live market data into the narrative to show timeliness.
 """
 
     def write_draft(self, brief):
@@ -258,6 +282,51 @@ INSTRUCTIONS:
 
             draft_content = self.write_draft(brief)
             
+    def _generate_meta_description(self, content):
+        """Generates a high-CTR SEO meta description (max 155 chars)."""
+        prompt = f"""
+        Summarized the following article in 150-155 characters. 
+        Focus on CTR (Click-Through Rate) and urgency.
+        Maintain the 'Macro Realist' institutional voice.
+        
+        ARTICLE CONTENT:
+        {content[:1500]}
+        
+        OUTPUT FORMAT:
+        Plain text only. No quotes. Max 155 characters.
+        """
+        try:
+            description = self.agent.think(prompt, system_message="You are a Meta Description Generator. Output only the summarized text.")
+            return description.strip().replace('"', '')[:155]
+        except Exception as e:
+            logger.error(f"Failed to generate meta description: {e}")
+            return "Expert macroeconomic analysis on the latest market trends and Austrian sound money principles."
+
+    def run(self):
+        if not os.path.exists(BRIEFS_DIR):
+            logger.warning("No briefs found for Orion.")
+            return
+
+        brief_files = [f for f in os.listdir(BRIEFS_DIR) if f.endswith(".json")]
+        
+        if not brief_files:
+            logger.warning("Brief directory empty.")
+            return
+
+        for brief_file in brief_files:
+            with open(os.path.join(BRIEFS_DIR, brief_file), "r") as f:
+                brief = json.load(f)
+            
+            brief_id = brief.get('brief_id', brief_file.replace('.json', ''))
+            draft_path = os.path.join(DRAFTS_DIR, f"draft_{brief_id}.md")
+            
+            # Remove existing draft to force regeneration with new model/style
+            if os.path.exists(draft_path):
+                os.remove(draft_path)
+                logger.info(f"Removed old draft {brief_id} for regeneration.")
+
+            draft_content = self.write_draft(brief)
+            
             if draft_content:
                 date_str = datetime.now().strftime("%Y-%m-%d")
                 # Get canonical categories from constants
@@ -265,12 +334,8 @@ INSTRUCTIONS:
                 cats = get_categories(content_type)
                 cats_str = ", ".join(cats)
                 
-                # Generate description from first 2 sentences of content
-                desc = draft_content.split('.')[0:2]
-                description = '. '.join(desc).strip()
-                if description and not description.endswith('.'):
-                    description += '.'
-                description = description[:200]
+                # High-quality Meta Description
+                description = self._generate_meta_description(draft_content)
                 
                 # Add affiliate disclosure for PILLAR content (which includes product reviews)
                 affiliate_tag = "\naffiliate_disclosure: true" if content_type == 'PILLAR' else ""
@@ -280,6 +345,48 @@ INSTRUCTIONS:
                 with open(draft_path, "w") as f:
                     f.write(front_matter + draft_content)
                 logger.info(f"Draft saved to {draft_path}")
+
+                # NEW: Generate Social Bundle
+                self._generate_social_bundle(brief_id, brief['title'], draft_content)
+
+    def _generate_social_bundle(self, brief_id, title, content):
+        """Generates X Thread and Reddit post for distribution."""
+        social_dir = os.path.join(SHARED_DIR, "social")
+        if not os.path.exists(social_dir):
+            os.makedirs(social_dir)
+
+        prompt = f"""
+        Generate a "Social Distribution Bundle" for this article.
+        
+        ARTICLE TITLE: {title}
+        CONTENT SNIPPET: {content[:2000]}
+        
+        OUTPUT FORMAT (Strict JSON):
+        {{
+            "x_thread": ["Tweet 1", "Tweet 2", "..."],
+            "reddit_post": {{
+                "title": "Decisive Title",
+                "body": "TL;DR style post with value-first approach"
+            }}
+        }}
+        
+        INSTRUCTIONS:
+        1. X Thread: 5-7 tweets. Hook first. End with "Read the full analysis here: [LINK]".
+        2. Reddit: For /r/Investing or /r/Gold. High value, no fluff.
+        3. Voice: Institutional, counter-intuitive, bold.
+        """
+        try:
+            bundle_str = self.agent.think(prompt, system_message="Return only JSON.")
+            # Clean possible markdown wrap
+            bundle_str = re.sub(r'```json\n?|\n?```', '', bundle_str).strip()
+            
+            bundle_path = os.path.join(social_dir, f"social_{brief_id}.json")
+            with open(bundle_path, "w") as f:
+                f.write(bundle_str)
+            logger.info(f"Social bundle saved for {title}")
+        except Exception as e:
+            logger.error(f"Social bundle failed: {e}")
+
 
 if __name__ == "__main__":
     orion = OrionAgent()
