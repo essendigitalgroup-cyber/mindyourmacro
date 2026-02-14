@@ -1,0 +1,32 @@
+---
+layout: null
+permalink: /agents/agent_brief_1679342345.txt
+---
+```markdown
+# Metadata
+Title: The Comprehensive Guide to Xetra Gold Physical Delivery
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Xetra-Gold, Priority Gold, JM Bullion, and SPDR Gold Shares (GLD) offer varied approaches to gold investment, each with distinct advantages and disadvantages based on investor needs.
+
+## Key Data Points
+*   Xetra-Gold: Each share represents one gram of gold.
+*   Xetra-Gold: Profits are tax-free in Germany if held for more than one year.
+*   Priority Gold: Cash purchases typically start at $10,000.
+*   Priority Gold: IRA accounts generally require a $25,000 minimum investment.
+*   JM Bullion: Free shipping on orders over $199.
+*   SPDR Gold Shares (GLD): Largest and most actively traded gold ETF.
+
+## Tables
+
+No tables found in the article.
+
+## Entity Map
+*   Xetra-Gold: A gold-backed security traded on the Xetra exchange.
+*   Priority Gold: A company specializing in precious metals IRAs.
+*   JM Bullion: An online retailer of precious metals.
+*   SPDR Gold Shares (GLD): A gold exchange-traded fund (ETF).
+*   TDS Vaults: A storage solution for precious metals.
+```
