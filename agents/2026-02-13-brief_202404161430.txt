@@ -1,0 +1,48 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404161430.txt
+---
+```markdown
+# Metadata
+Title: "The Comprehensive Guide to MCX Gold Physical Delivery Charges in India"
+Date: 2026-02-13
+Category: Macro, DATA
+
+## Core Thesis
+Understanding MCX gold physical delivery charges is critical for making informed investment decisions and avoiding profit erosion.
+
+## Key Data Points
+*   MCX gold contracts offer physical delivery upon expiry.
+*   Physical delivery charges are fees levied for facilitating the transfer of physical gold.
+*   Delivery fees are a fixed fee per unit of gold delivered.
+*   Assay charges are costs for verifying gold purity and quality.
+*   Storage charges are fees for storing gold until delivery.
+*   Handling charges are costs related to handling and transporting gold.
+*   Ignoring these charges can erode profit margins.
+*   Higher gold prices may increase trading activity, potentially influencing demand for physical delivery.
+*   MCX Gold Purity: 99.5% and 99.9%
+*   Gold Jewellery Purity: 22K (~91.6% Gold)
+*   Digital Gold Purity: 24K (~99.9% Gold)
+*   If physical delivery is not taken, the contract will be settled in cash at the prevailing market price.
+*   MCX Gold price example: ₹60,000 (per 10g)
+
+## Tables
+
+| Fee/Charge          | MCX Gold (Physical Delivery) | Gold Jewellery (Retail) | Digital Gold |
+|-----------------------|-----------------------------|---------------------------|--------------|
+| Gold Price (per 10g) | ₹60,000 (Example)           | ₹60,000 (Example)          | ₹60,000 (Estimate)            |
+| Making Charges        | N/A                         | 10% (₹6,000)              | N/A          |
+| GST                   | Included in MCX Price        | 3% (₹1,980)               | 3% (Estimate)          |
+| Delivery Charges      | Varies                      | N/A                       | N/A (Storage Fees May Apply)         |
+| Other Premiums/Fees   | Import Duties, Taxes included | Wastage, Margins          | Low/Nil        |
+| **Total (per 10g)**   | ₹60,000 + Delivery         | ₹67,980                   | ₹61,800 (Estimate)
+| Purity                | 99.5% and 99.9%             | 22K (~91.6% Gold)          | 24K (~99.9% Gold) |
+
+## Entity Map
+*   MCX: Multi Commodity Exchange
+*   Gold: Precious metal, investment asset
+*   Physical Delivery Charges: Fees for transferring physical gold
+*   Assay Charges
+*   Storage Charges
+*   Handling Charges
+```
