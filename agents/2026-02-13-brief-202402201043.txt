@@ -1,0 +1,42 @@
+---
+layout: null
+permalink: /agents/agent_brief_202402201043.txt
+---
+```markdown
+# Metadata
+Title: The Definitive Guide to Choosing the Best Bitcoin Hardware Wallet
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Choosing the right Bitcoin hardware wallet is crucial for securing digital assets by keeping private keys offline and protected from online threats.
+
+## Key Data Points
+*   Central banks are expanding the money supply, eroding fiat currency purchasing power.
+*   Bitcoin has a fixed supply.
+*   Ledger Nano Flex supports thousands of crypto assets.
+*   Ledger Nano Flex is compatible with Bluetooth, USB, and NFC.
+*   Trezor Safe 3 has open-source firmware.
+*   Zengo employs Multi-Party Computation (MPC).
+*   Zengo removes the burden of managing private keys.
+*   MetaMask is a hot wallet for interacting with Web3 and DeFi.
+*   Trust Wallet is a mobile-first crypto wallet.
+*   Ledger Nano S Plus provides security features at an affordable price.
+*   Tangem Wallet offers cold-storage-level security via a secure NFC smartcard system.
+
+## Tables
+
+N/A
+
+## Entity Map
+*   **Ledger Nano Flex:** A hardware wallet supporting thousands of crypto assets with Bluetooth, USB, and NFC compatibility.
+*   **Trezor Safe 3:** A cold wallet with open-source firmware, prioritizing security and transparency.
+*   **Zengo:** A beginner-friendly crypto wallet using Multi-Party Computation (MPC) to simplify security.
+*   **MetaMask:** A hot wallet for interacting with Web3 and DeFi applications.
+*   **Trust Wallet:** A mobile-first crypto wallet supporting numerous cryptocurrencies.
+*   **Ledger Nano S Plus:** A budget-friendly hardware wallet providing essential security features.
+*   **Tangem Wallet:** A user-friendly cold storage solution using secure NFC smartcards.
+*   **Bitcoin:** A cryptocurrency with a fixed supply.
+*   **Web3:** Decentralized internet.
+*   **DeFi:** Decentralized Finance.
+```
