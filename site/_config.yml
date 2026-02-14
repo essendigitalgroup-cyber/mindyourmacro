@@ -13,7 +13,6 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-feed
-  - jekyll-minifier
 
 # Collections
 collections:
