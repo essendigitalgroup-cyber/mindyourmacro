@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404161230.txt
+---
+```markdown
+# Metadata
+Title: The Definitive Guide to Choosing the Best Hardware Wallet for DeFi
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Choosing the right hardware wallet is crucial for securing digital assets in the face of increasing DeFi hacks and exploits.
+
+## Key Data Points
+*   A hardware wallet stores private keys offline.
+*   Transactions require physical confirmation on the device.
+*   Trezor Safe 5 has open-source firmware.
+*   Blockstream Jade uses offline QR codes for transactions.
+*   Ellipal Titan is air-gapped with no USB, Bluetooth, or Wi-Fi connectivity.
+*   Ellipal Titan supports over 10,000 tokens across 40 blockchains.
+*   Tangem Wallet is credit card-sized with NFC connectivity.
+*   SafePal S1/X1 has a self-destruct system if tampered with.
+*   Ledger Nano Flex has an EAL-certified Secure Element chip.
+
+## Tables
+N/A
+
+## Entity Map
+*   Trezor Safe 5
+*   Blockstream Jade
+*   Ellipal Titan
+*   Tangem Wallet
+*   SafePal S1/X1
+*   Ledger Nano Flex
+*   Bitcoin
+*   DeFi
+```
