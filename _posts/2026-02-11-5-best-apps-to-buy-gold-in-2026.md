@@ -3,7 +3,7 @@ layout: post
 title: "5 Best Apps to Buy Gold in 2026: A Complete Comparison"
 description: "Compare the top gold buying apps for 2026. We analyze fees, storage options, and features to help you invest in physical and digital gold."
 date: 2026-02-11
-categories: [investing, gold]
+categories: [Macro, Guide]
 tags: [gold, precious-metals, apps, investing]
 affiliate_disclosure: true
 featured: true

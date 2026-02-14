@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Introduction to Gold Investment Apps"
+description: "A framework for evaluating gold investment apps — covering security, fees, user experience, and the macroeconomic case for holding gold digitally."
 date: 2026-02-13
 categories: [Macro, Guide]
 featured: true

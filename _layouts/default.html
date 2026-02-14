@@ -20,6 +20,103 @@
     rel="stylesheet">
 
   {% seo %}
+  <style>
+    /* Critical CSS — above-the-fold rendering */
+    :root {
+      --navy: #1a2744;
+      --navy-deep: #0f1a2e;
+      --gold: #b8860b;
+      --gold-muted: #8b6914;
+      --parchment: #fffff0;
+      --parchment-deep: #f5f0e1;
+      --ink: #1a1a2e;
+      --ink-muted: #4a4a5a;
+      --rule: #d4c9a8;
+      --space-4: 1.5rem;
+      --space-5: 2rem;
+      --space-7: 4rem;
+      --duration: .25s;
+      --ease: cubic-bezier(.4, 0, .2, 1)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.7
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--space-4);
+      padding: .5rem 1rem;
+      background: var(--gold);
+      color: var(--navy);
+      z-index: 200;
+      border-radius: 0 0 .5rem .5rem;
+      font-weight: 600
+    }
+
+    .skip-link:focus {
+      top: 0
+    }
+
+    .site-header {
+      background: rgba(26, 39, 68, .95);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, .05)
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .75rem var(--space-4)
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none
+    }
+
+    .logo span {
+      color: var(--gold)
+    }
+
+    .hero {
+      text-align: center;
+      padding: var(--space-7) var(--space-4);
+      background: linear-gradient(180deg, var(--parchment-deep) 0%, var(--parchment) 100%)
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      color: var(--navy);
+      margin-bottom: var(--space-4);
+      line-height: 1.15;
+      letter-spacing: -.02em
+    }
+  </style>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 </head>
