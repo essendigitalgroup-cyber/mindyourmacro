@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /agents/agent_brief_1643723400.txt
+---
+```markdown
+# Metadata
+Title: The Ultimate Guide to Choosing the Best Hardware Wallet for Solana
+Date: 2026-02-13
+Category: Guide
+
+## Core Thesis
+Choosing the right hardware wallet is crucial for securely storing Solana (SOL) tokens offline, protecting them from online threats.
+
+## Key Data Points
+*   A hardware wallet safeguards private keys offline.
+*   Ledger Nano X supports Solana, Bitcoin, Ethereum, and thousands of other cryptocurrencies.
+*   Ledger Nano X uses Bluetooth connectivity.
+*   Trezor Model T firmware is open-source.
+*   Trezor Model T supports Shamir Backup for recovery seed protection.
+*   Keystone Pro is a fully air-gapped hardware wallet with no USB, Bluetooth, or NFC.
+*   Keystone Pro uses QR codes for transaction signing.
+*   SafePal S1 is an affordable, air-gapped hardware wallet.
+*   Hardware wallet prices range from around $50 to over $200.
+*   Recovery seed consists of 12 or 24 words.
+*   Gold and Bitcoin are mentioned as potential hedges against inflation.
+
+## Tables
+No tables found.
+
+## Entity Map
+*   Solana (SOL): A blockchain platform and its native token.
+*   Ledger Nano X: A hardware wallet.
+*   Trezor Model T: A hardware wallet.
+*   Keystone Pro: A hardware wallet.
+*   SafePal S1: A hardware wallet.
+*   Bitcoin: A cryptocurrency.
+*   Ethereum: A cryptocurrency.
+*   Tether Gold (XAUt): A gold-backed stablecoin.
+```
