@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404161530.txt
+---
+```markdown
+# Metadata
+Title: The Ultimate Guide to Choosing the Best App for Gold Investment
+Date: 2026-02-13
+Category: Macro, PILLAR
+
+## Core Thesis
+Gold investment apps provide a modern avenue for investors to access and manage gold holdings, but selecting the right app requires careful evaluation of security, fees, and user experience.
+
+## Key Data Points
+- Less than 3% of portfolios globally include precious metals.
+- Gold investment apps allow users to buy, sell, and manage gold holdings via smartphones or tablets.
+- Gold serves as a store of value and a hedge against currency devaluation.
+- Security and regulation are paramount when choosing a gold investment app.
+- Fees can include transaction fees, storage fees, and account maintenance fees.
+- User experience and interface should be clean and user-friendly.
+- Some apps allow physical possession of gold, while others offer digital ownership.
+
+## Tables
+
+| ETF Ticker | Expense Ratio | Average Annual Returns (Inferred) | Minimum Investment |
+|---|---|---|---|
+| GLDM (SPDR Gold MiniShares Trust) | 0.10% | ~75.36% | Market Price of One Share |
+| IAUM (iShares Gold Trust Micro) | 0.09% | ~75.26% | Market Price of One Share |
+| OUNZ (VanEck Merk Gold ETF) | 0.25% | ~75.36% | Market Price of One Share |
+| SGOL (abrdn Physical Gold Shares ETF) | 0.17% | ~75.28% | Market Price of One Share |
+| GLD (SPDR Gold Trust) | 0.40% | N/A | Market Price of One Share |
+
+## Entity Map
+- **Concepts:** Gold investment apps, precious metals, portfolio diversification, security, regulation, fees, user experience, digital ownership, physical possession, monetary expansion, fiscal uncertainty, inflation.
+- **Organizations:** SPDR Gold MiniShares Trust, iShares Gold Trust Micro, VanEck Merk Gold ETF, abrdn Physical Gold Shares ETF, SPDR Gold Trust, Central Banks
+```
