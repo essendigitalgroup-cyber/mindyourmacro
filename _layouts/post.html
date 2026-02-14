@@ -3,18 +3,30 @@ layout: default
 ---
 <article class="post">
   <header class="post-header">
+    {% if page.categories %}
+    <a href="/" class="category-breadcrumb">{{ page.categories | last }}</a>
+    {% endif %}
     <h1>{{ page.title }}</h1>
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-    {% if page.updated %}<p class="updated">Updated: {{ page.updated | date: "%B %d, %Y" }}</p>{% endif %}
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      {% assign words = content | number_of_words %}
+      {% assign minutes = words | divided_by: 250 %}
+      {% if minutes < 1 %}{% assign minutes=1 %}{% endif %} <span class="reading-time">{{ minutes }} min read</span>
+    </div>
+    {% if page.updated %}
+    <p class="updated" style="font-size: 0.8125rem; color: var(--ink-faint); margin-top: var(--space-2);">Updated: {{
+      page.updated | date: "%B %d, %Y" }}</p>
+    {% endif %}
   </header>
-  
+
   <div class="post-content">
     {{ content }}
   </div>
-  
+
   {% if page.affiliate_disclosure %}
   <aside class="affiliate-disclosure">
-    <p><strong>Disclosure:</strong> This article contains affiliate links. We may earn a commission at no extra cost to you.</p>
+    <p><strong>Disclosure:</strong> This article contains affiliate links. We may earn a commission at no extra cost to
+      you. Our recommendations are based on thorough research and analysis.</p>
   </aside>
   {% endif %}
 </article>
