@@ -1,0 +1,97 @@
+{
+  "category": "which app is best for gold investment",
+  "products": [
+    {
+      "name": "Fiydaa",
+      "best_for": "Lowest minimum investment",
+      "pros": [
+        "Buy 24K digital gold from just \u20b95",
+        "Earn returns through FiYDAA X",
+        "Zero making charges"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "fees": "\u20b95 minimum investment"
+    },
+    {
+      "name": "Pepperstone",
+      "best_for": "Best Gold Spreads",
+      "pros": [
+        "Variety of gold assets",
+        "Very low XAUUSD spreads",
+        "User-friendly app layout"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "fees": "Spreads from 0.6 pips"
+    },
+    {
+      "name": "Capital.com",
+      "best_for": "Day Trading App",
+      "pros": [
+        "Packed with useful functionalities",
+        "Pleasant design and integrated research",
+        "Comprehensive educational content",
+        "Fast execution",
+        "Diverse range of tradable instruments"
+      ],
+      "cons": [
+        "No copy trading"
+      ],
+      "fees": "Floating spreads from 0.6 pips, zero commissions"
+    },
+    {
+      "name": "FXTM",
+      "best_for": "Best Trading Signals",
+      "pros": [
+        "Highly versatile app integrated with Acuity trading signals",
+        "Charts powered by TradingView",
+        "1,200+ CFDs plus real stocks"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "fees": "N/A"
+    },
+    {
+      "name": "Lear Capital",
+      "best_for": "Mobile Gold Traders",
+      "pros": [
+        "Large selection of precious metal tools and analyzers",
+        "24-hour risk-free purchase guarantee",
+        "Bonus coins when you open an account"
+      ],
+      "cons": [
+        "Higher set-up fees"
+      ],
+      "fees": "Annual $200 fee, one-time $280 fee (waived for eligible IRAs and mintage coins)"
+    },
+    {
+      "name": "Goldco",
+      "best_for": "Beginner Gold Investors",
+      "pros": [
+        "Huge selection of precious metal coins and bars",
+        "Education first approach"
+      ],
+      "cons": [
+        "Must call for full disclosure of fees"
+      ],
+      "fees": "Must call for full disclosure of fees"
+    },
+    {
+      "name": "BullionVault",
+      "best_for": "Convenient trading on the go",
+      "pros": [
+        "Live order board remains open 24/7",
+        "Free starting silver",
+        "Secure vault storage"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "fees": "N/A"
+    }
+  ]
+}

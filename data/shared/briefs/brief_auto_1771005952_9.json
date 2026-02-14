@@ -1,0 +1,60 @@
+{
+  "keyword": "gold physical delivery mcx",
+  "brief_id": "brief_202402131430",
+  "title": "The Comprehensive Guide to Gold Physical Delivery on MCX",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "gold futures contract",
+    "spot price",
+    "physical delivery mechanism",
+    "margin requirements",
+    "trading hours",
+    "settlement process",
+    "hedging strategies"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Gold Physical Delivery on MCX",
+      "notes": "The Hook: Brief overview of MCX and gold physical delivery"
+    },
+    {
+      "tag": "h2",
+      "text": "What is Gold Physical Delivery on MCX?",
+      "notes": "The Core 'What': Definition, explanation, and examples"
+    },
+    {
+      "tag": "h2",
+      "text": "Why is Gold Physical Delivery Important in the Macro Context?",
+      "notes": "The 'Why' - Macro Context: Impact on market, economy, and traders"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Execute Gold Physical Delivery on MCX: Actionable Steps",
+      "notes": "The 'How' - Actionable Steps: Step-by-step guide for traders"
+    },
+    {
+      "tag": "h3",
+      "text": "Understanding Gold Futures Contracts and Physical Delivery",
+      "notes": "Specific details on contract specifications, trading rules"
+    },
+    {
+      "tag": "h3",
+      "text": "Margin Requirements and Leverage for Gold Physical Delivery",
+      "notes": "Explanation of margin requirements, leverage, and risk management"
+    },
+    {
+      "tag": "h3",
+      "text": "Settlement Process and Trading Hours for Gold Physical Delivery",
+      "notes": "Details on settlement process, trading hours, and holidays"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions (FAQs) About Gold Physical Delivery on MCX",
+      "notes": "Capture 'People Also Ask' questions and provide concise answers"
+    }
+  ],
+  "data_requirement": "Table comparison of gold futures contract specifications, including margin requirements, trading hours, and settlement processes across different exchanges",
+  "voice_notes": "Use authoritative, no-nonsense tone. No fluff. Provide detailed explanations, examples, and actionable steps to establish authority and depth on the topic.",
+  "content_type": "DATA"
+}

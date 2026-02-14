@@ -68,6 +68,22 @@ class StatisticianAgent:
             logger.error(f"Table generation failed: {e}")
             return "| Data | Error |\n|---|---|\n| Failed to load | N/A |"
 
+    def _find_brief_by_id(self, target_id):
+        """Scans all brief files to find the one with matching brief_id in content."""
+        if not os.path.exists(BRIEFS_DIR):
+            return None
+        for f in os.listdir(BRIEFS_DIR):
+            if f.endswith(".json"):
+                path = os.path.join(BRIEFS_DIR, f)
+                try:
+                    with open(path, "r") as j:
+                        data = json.load(j)
+                        if data.get("brief_id") == target_id:
+                            return data
+                except:
+                    continue
+        return None
+
     def run(self):
         if not os.path.exists(DRAFTS_DIR):
             return
@@ -77,22 +93,37 @@ class StatisticianAgent:
         for draft_file in draft_files:
             draft_path = os.path.join(DRAFTS_DIR, draft_file)
             
-            # Find the corresponding brief
-            brief_id = draft_file.replace("draft_", "").replace(".md", "")
-            brief_path = os.path.join(BRIEFS_DIR, f"{brief_id}.json")
-            # If not found, try without brief_ prefix if it was added
-            if not os.path.exists(brief_path):
-                 brief_path = os.path.join(BRIEFS_DIR, f"brief_{brief_id}.json")
+            # Extract ID from draft_brief_XYZ.md -> XYZ
+            # Or draft_auto_XYZ.md -> auto_XYZ
+            # The current drafts have draft_brief_XYZ format.
+            draft_id = draft_file.replace("draft_", "").replace(".md", "")
+            
+            logger.info(f"Processing draft: {draft_file} (ID: {draft_id})")
+            
+            brief = self._find_brief_by_id(draft_id)
+            
+            if not brief:
+                # Fallback: maybe the ID is simple?
+                logger.warning(f"No brief found with ID {draft_id}. Trying filename lookup...")
+                brief_path = os.path.join(BRIEFS_DIR, f"{draft_id}.json")
+                if not os.path.exists(brief_path):
+                     brief_path = os.path.join(BRIEFS_DIR, f"brief_{draft_id}.json")
+                
+                if os.path.exists(brief_path):
+                    with open(brief_path, "r") as f:
+                        brief = json.load(f)
 
-            if not os.path.exists(brief_path):
-                logger.warning(f"No brief found for draft {draft_file}")
+            if not brief:
+                logger.error(f"Failed to find brief for {draft_file}. Skipping.")
                 continue
 
             with open(draft_path, "r") as f:
                 content = f.read()
             
-            with open(brief_path, "r") as f:
-                brief = json.load(f)
+            # Don't re-inject if already done
+            if "{{INSERT_DATA_TABLE}}" not in content:
+                logger.info(f"Table already injected or placeholder missing in {draft_file}. Skipping.")
+                continue
 
             data_req = self.find_data_needs(content, brief)
             
@@ -106,6 +137,7 @@ class StatisticianAgent:
                 with open(draft_path, "w") as f:
                     f.write(updated_content)
                 logger.info(f"Successfully injected table into {draft_file}")
+
 
 if __name__ == "__main__":
     stat = StatisticianAgent()

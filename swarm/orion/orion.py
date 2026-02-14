@@ -1,6 +1,9 @@
+
 import os
 import json
 import logging
+import re
+from datetime import datetime
 from dotenv import load_dotenv
 
 # Ensure swarm package is accessible
@@ -14,6 +17,7 @@ logger = logging.getLogger(__name__)
 
 SHARED_DIR = os.path.join(os.path.dirname(__file__), "../../data/shared")
 BRIEFS_DIR = os.path.join(SHARED_DIR, "briefs")
+RESEARCH_DIR = os.path.join(SHARED_DIR, "research")
 DRAFTS_DIR = os.path.join(SHARED_DIR, "drafts")
 SOUL_FILE = os.path.join(os.path.dirname(__file__), "../../data/.openclaw/SOUL.md")
 
@@ -31,51 +35,195 @@ class OrionAgent:
                 return f.read()
         return "Write with authority and no fluff."
 
-    def write_draft(self, brief):
-        """
-        The 3-Pass Drafting Process:
-        Pass 1: Skeleton (already mostly provided by strategist, but Orion refines)
-        Pass 2: 'No Fluff' Content 
-        Pass 3: 'Open Loop' Injection
-        """
-        keyword = brief['keyword']
-        title = brief['title']
-        outline = brief['outline']
-        lsi = ", ".join(brief['lsi_keywords'])
-        
-        logger.info(f"Orion is drafting: {title}")
+    def _load_research(self, brief_id):
+        """Loads research data if available."""
+        research_file = os.path.join(RESEARCH_DIR, f"research_{brief_id}.json")
+        logger.info(f"Checking for research file at: {research_file}")
+        if os.path.exists(research_file):
+            logger.info("Research file found!")
+            with open(research_file, "r") as f:
+                return json.load(f)
+        logger.warning("Research file NOT found.")
+        return None
 
-        # Pass 1 & 2 combined: Content Generation
-        prompt = f"""
-        You are Orion, the Lead Writer for Mind Your Macro. 
-        You are writing a 'High-Macro' pillar asset.
+    def get_template(self, content_type, brief, research_data=None):
+        """Selects the correct prompt template based on content_type."""
         
-        ARTICLE SPECS:
-        - Title: {title}
-        - LSI Keywords to Involve: {lsi}
-        - Data Placeholder: Use '{{{{INSERT_DATA_TABLE}}}}' where it makes the most sense.
+        # SPECIAL CASE: AFFILIATE PRODUCT GUIDE
+        if research_data and content_type == "PILLAR":
+             products_str = json.dumps(research_data.get("products", []), indent=2)
+             return f"""
+TITLE: {brief['title']}
+TYPE: ULTIMATE REVIEW GUIDE (AFFILIATE OPTIMIZED)
+
+VOICE GUIDE:
+{self.soul}
+
+KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
+
+RESEARCHED PRODUCTS:
+{products_str}
+
+INSTRUCTIONS:
+1. Write a comprehensive "Best X" guide.
+2. **Readability**: Use simple, clear English (Flesch-Kincaid Grade 8). Avoid complex jargon.
+3. **Structure**: 
+   - Introduction (Hook + Problem).
+   - "Deep Dive" Reviews for EACH product listed in the RESEARCHED PRODUCTS section.
+   - For each product, include specific PROS, CONS, and BEST FOR use cases.
+   - Use H3 headers for each product name.
+   - Buying Guide (How we chose).
+   - FAQ.
+4. **Opinionated**: Be decisive. Tell the reader exactly who should use which app.
+5. **Affiliate Ready**: Mention "Check current price" or "Visit site" call-to-actions naturally.
+6. **Length**: 2,000+ words (Deep reviews are required).
+7. STRICTLY NO meta-commentary.
+8. Output CLEAN TEXT only.
+"""
+
+        # STANDARD TYPES (as before)
+        elif content_type == "NEWS":
+            return f"""
+TITLE: {brief['title']}
+TYPE: FLASH UPDATE (NEWS)
+
+VOICE GUIDE:
+{self.soul}
+
+KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
+
+STRUCTURE:
+{json.dumps(brief.get('outline', []), indent=2)}
+
+INSTRUCTIONS:
+1. Write a breaking news report.
+2. Use the "Inverted Pyramid" structure.
+3. Paragraphs must be concise (2-4 sentences).
+4. Tone: Urgent, objective, factual.
+5. Max Length: 500 words.
+6. STRICTLY NO meta-commentary.
+7. Output CLEAN TEXT only.
+"""
+            
+        elif content_type == "EDITORIAL":
+            return f"""
+TITLE: {brief['title']}
+TYPE: MARKET EDITORIAL (OPINION)
+
+VOICE GUIDE:
+{self.soul}
+
+KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
+
+STRUCTURE:
+{json.dumps(brief.get('outline', []), indent=2)}
+
+INSTRUCTIONS:
+1. Write a contrarian editorial grounded in Austrian Economics.
+2. Argument: Be skeptical of central banks.
+3. Tone: Serious, analytical, persuasive.
+4. REQUIRED: Each main section must have at least 3 full paragraphs.
+5. Length: ~1,000 words.
+6. STRICTLY NO meta-commentary.
+7. Output CLEAN TEXT only.
+"""
+            
+        elif content_type == "DATA":
+            return f"""
+TITLE: {brief['title']}
+TYPE: DATA REPORT (ANALYTICAL)
+
+VOICE GUIDE:
+{self.soul}
+
+KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
+
+STRUCTURE:
+{json.dumps(brief.get('outline', []), indent=2)}
+
+DATA PLACEHOLDER: Use '{{{{INSERT_DATA_TABLE}}}}' where appropriate.
+
+INSTRUCTIONS:
+1. Write a data-driven analysis.
+2. Focus on metrics, costs, and comparisons.
+3. REQUIRED: Each section must start with 3-4 full sentences of analysis BEFORE bullet points.
+4. Tone: Clinical, precise, neutral.
+5. Length: ~800 words.
+6. STRICTLY NO meta-commentary.
+7. Output CLEAN TEXT only.
+"""
+            
+        else: # Default to PILLAR (Guide) - Fallback if no research found
+            return f"""
+TITLE: {brief['title']}
+TYPE: PILLAR GUIDE (EDUCATIONAL/NARRATIVE)
+
+VOICE GUIDE:
+{self.soul}
+
+KEYWORDS: {', '.join(brief.get('lsi_keywords', []))}
+
+STRUCTURE:
+{json.dumps(brief.get('outline', []), indent=2)}
+
+INSTRUCTIONS:
+1. Write a comprehensive, deep-dive guide.
+2. STYLE: Narrative Essay (The Atlantic / New Yorker style). Flowing prose.
+3. STRICT PROHIBITION: Do NOT use bullet points, numbered lists, or listicles in the body.
+4. REQUIRED: Each section MUST contain at least 4-6 full paragraphs. Dig deep.
+5. Connect ideas with smooth transitions.
+6. Tone: Authoritative, "High-Macro" analysis.
+7. Length: 1,500+ words.
+8. STRICTLY NO meta-commentary.
+9. Output CLEAN TEXT only.
+"""
+
+    def write_draft(self, brief):
+        content_type = brief.get('content_type', 'PILLAR') # Default to Pillar
+        brief_id = brief.get('brief_id', '')
         
-        VOICE GUIDE (SOUL.md):
-        {self.soul}
+        # Load Research if available
+        research_data = self._load_research(brief_id)
         
-        STRUCTURE:
-        {json.dumps(outline, indent=2)}
+        logger.info(f"Orion is drafting: {brief['title']} (Type: {content_type}, Research: {'YES' if research_data else 'NO'})")
         
-        INSTRUCTIONS:
-        1. Write the full article in Markdown.
-        2. Follow the SOUL.md constraints strictly (No 'In conclusion', no adverbs).
-        3. Ensure every section provides deep value.
-        4. In Pass 3 (internal logic): Inject 'Open Loops'—ask the reader questions or tease the next section to maintain momentum.
-        
-        Write the raw Markdown now:
-        """
+        prompt = self.get_template(content_type, brief, research_data)
 
         try:
-            content = self.agent.think(prompt, system_message="You are Orion. The No-Fluff Lead Writer.")
+            # CRITICAL FIX: System message enforces "clean output" behavior
+            content = self.agent.think(prompt, system_message="You are a professional financial writer. Output only the final article content. Do not include any conversational text.")
+            
+            # POST-PROCESSING: Strip common AI slop patterns
+            content = self._clean_output(content)
+            
             return content
         except Exception as e:
-            logger.error(f"Orion failed to write {title}: {e}")
+            logger.error(f"Orion failed to write {brief['title']}: {e}")
             return None
+    
+    def _clean_output(self, content):
+        """Remove AI slop patterns from generated content."""
+        
+        # Remove meta-commentary at the start
+        slop_patterns = [
+            r"^Okay,?\s*(here\s*(we\s*go|'s|is|are)|let's\s*go|here\s*goes).*?\n+",
+            r"^(Alright|Sure|Right),?\s*.*?\n+",
+            r"^This is Orion.*?\n+",
+            r"^Here is the article.*?\n+",
+        ]
+        
+        for pattern in slop_patterns:
+            content = re.sub(pattern, '', content, flags=re.IGNORECASE | re.MULTILINE)
+        
+        # Remove markdown code fences wrapping the entire output
+        content = re.sub(r'^```markdown\s*\n?', '', content, flags=re.MULTILINE)
+        content = re.sub(r'^```\s*\n?', '', content, flags=re.MULTILINE)
+        content = re.sub(r'\n?```\s*$', '', content, flags=re.MULTILINE)
+        
+        # Clean up excessive newlines
+        content = re.sub(r'\n{3,}', '\n\n', content)
+        
+        return content.strip()
 
     def run(self):
         if not os.path.exists(BRIEFS_DIR):
@@ -92,26 +240,28 @@ class OrionAgent:
             with open(os.path.join(BRIEFS_DIR, brief_file), "r") as f:
                 brief = json.load(f)
             
-            # Use brief_id for filename if it exists
             brief_id = brief.get('brief_id', brief_file.replace('.json', ''))
             draft_path = os.path.join(DRAFTS_DIR, f"draft_{brief_id}.md")
             
+            # Remove existing draft to force regeneration with new model/style
             if os.path.exists(draft_path):
-                logger.info(f"Draft already exists for {brief_id}. Skipping.")
-                continue
+                os.remove(draft_path)
+                logger.info(f"Removed old draft {brief_id} for regeneration.")
 
             draft_content = self.write_draft(brief)
             
             if draft_content:
-                # Add Front Matter for Jekyll
                 date_str = datetime.now().strftime("%Y-%m-%d")
-                front_matter = f"---\nlayout: post\ntitle: \"{brief['title']}\"\ndate: {date_str}\ncategories: [Macro, Analysis]\n---\n\n"
+                # Add Front Matter
+                # Fix: Title Case for categories to ensure Jekyll compatibility
+                cat_type = brief.get('content_type', 'Analysis').title()
+                if cat_type.upper() == "PILLAR": cat_type = "Guide" # Map PILLAR to Guide
+                
+                front_matter = f"---\nlayout: post\ntitle: \"{brief['title']}\"\ndate: {date_str}\ncategories: [Macro, {cat_type}]\n---\n\n"
                 
                 with open(draft_path, "w") as f:
                     f.write(front_matter + draft_content)
                 logger.info(f"Draft saved to {draft_path}")
-
-from datetime import datetime
 
 if __name__ == "__main__":
     orion = OrionAgent()

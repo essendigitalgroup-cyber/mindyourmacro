@@ -1,0 +1,92 @@
+{
+  "category": "digital gold buying apps",
+  "products": [
+    {
+      "name": "Fiydaa",
+      "best_for": "Lowest minimum investment and gold leasing",
+      "pros": [
+        "Lowest minimum investment (\u20b95)",
+        "Gold leasing available for earning returns",
+        "Flexible digital gold SIP from \u20b9100/month"
+      ],
+      "cons": [
+        "Not explicitly mentioned, but may lack features compared to larger platforms"
+      ],
+      "fees": "Zero making charges"
+    },
+    {
+      "name": "Paytm Gold",
+      "best_for": "Popular platform",
+      "pros": [
+        "Widely recognized and used",
+        "Easy access through the Paytm app"
+      ],
+      "cons": [
+        "Higher minimum investment (\u20b9100)",
+        "Limited features compared to specialized gold investment apps"
+      ],
+      "fees": "Not specified"
+    },
+    {
+      "name": "Google Pay Gold",
+      "best_for": "Easy access",
+      "pros": [
+        "Seamless integration with Google Pay",
+        "Convenient for existing Google Pay users"
+      ],
+      "cons": [
+        "Limited features compared to specialized gold investment apps"
+      ],
+      "fees": "Not specified"
+    },
+    {
+      "name": "Groww Digital Gold",
+      "best_for": "Good User Interface (UI)",
+      "pros": [
+        "User-friendly interface",
+        "Suitable for beginners"
+      ],
+      "cons": [
+        "No gold leasing option"
+      ],
+      "fees": "Not specified"
+    },
+    {
+      "name": "Amazon Pay Gold",
+      "best_for": "Convenience for Amazon users",
+      "pros": [
+        "Integrated within the Amazon Pay ecosystem",
+        "Easy access for existing Amazon users",
+        "30%+ YoY growth in 2025"
+      ],
+      "cons": [
+        "Higher fees compared to some other platforms"
+      ],
+      "fees": "Not specified"
+    },
+    {
+      "name": "PhonePe Gold",
+      "best_for": "Low entry point",
+      "pros": [
+        "Low minimum investment (Re. 1)",
+        "Gold is insured and stored securely"
+      ],
+      "cons": [
+        "Users need to create a PhonePe gold account"
+      ],
+      "fees": "Nominal making charges for delivery of gold in coin form"
+    },
+    {
+      "name": "BullionVault",
+      "best_for": "Secure Vault Storage",
+      "pros": [
+        "Free starting silver",
+        "24/7 live order board"
+      ],
+      "cons": [
+        "Not specified"
+      ],
+      "fees": "Not specified"
+    }
+  ]
+}

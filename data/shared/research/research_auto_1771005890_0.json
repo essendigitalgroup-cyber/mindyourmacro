@@ -1,0 +1,72 @@
+{
+  "category": "digital gold buying apps",
+  "products": [
+    {
+      "name": "Fiydaa",
+      "best_for": "Lowest minimum investment",
+      "pros": [
+        "Buy 24K digital gold from just \u20b95",
+        "Gold leasing feature for earning returns",
+        "Zero making charges"
+      ],
+      "cons": [],
+      "fees": "\u20b95 minimum investment"
+    },
+    {
+      "name": "Paytm Gold",
+      "best_for": "Popular platform",
+      "pros": [],
+      "cons": [
+        "Higher minimum investment"
+      ],
+      "fees": "\u20b9100 minimum investment"
+    },
+    {
+      "name": "Google Pay Gold",
+      "best_for": "Easy access",
+      "pros": [],
+      "cons": [
+        "Limited features"
+      ],
+      "fees": null
+    },
+    {
+      "name": "Groww Digital Gold",
+      "best_for": "Good UI",
+      "pros": [],
+      "cons": [
+        "No gold leasing"
+      ],
+      "fees": null
+    },
+    {
+      "name": "Amazon Pay Gold",
+      "best_for": "Convenience",
+      "pros": [],
+      "cons": [
+        "Higher fees"
+      ],
+      "fees": null
+    },
+    {
+      "name": "PhonePe Gold",
+      "best_for": "Low entry point",
+      "pros": [
+        "Buy and sell certified 24K gold for as low as Re. 1",
+        "Gold is insured and stored securely"
+      ],
+      "cons": [],
+      "fees": "Re. 1 minimum investment"
+    },
+    {
+      "name": "BullionVault",
+      "best_for": "Convenient trading on the go",
+      "pros": [
+        "24/7 Live order board",
+        "Free starting silver"
+      ],
+      "cons": [],
+      "fees": null
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "category": "which app is best for gold investment",
+  "products": [
+    {
+      "name": "Fiydaa",
+      "best_for": "Lowest minimum investment",
+      "pros": [
+        "Lowest minimum investment (\u20b95)",
+        "Gold leasing feature available",
+        "Flexible digital gold SIP"
+      ],
+      "cons": [
+        "Not specified in the context"
+      ],
+      "fees": "\u20b95 minimum investment"
+    },
+    {
+      "name": "Pepperstone",
+      "best_for": "Best Gold Spreads",
+      "pros": [
+        "Variety of gold assets",
+        "Very low XAUUSD spreads",
+        "User-friendly app layout"
+      ],
+      "cons": [
+        "Not specified in the context"
+      ],
+      "fees": "Spreads from 0.6 pips"
+    },
+    {
+      "name": "Capital.com",
+      "best_for": "Best Day Trading App",
+      "pros": [
+        "Packed with useful functionalities",
+        "Pleasant design and integrated research",
+        "Comprehensive educational content",
+        "Fast execution"
+      ],
+      "cons": [
+        "No copy trading"
+      ],
+      "fees": "Zero commissions, floating spreads from 0.6 pips"
+    },
+    {
+      "name": "Lear Capital",
+      "best_for": "Mobile Gold Traders",
+      "pros": [
+        "Large selection of precious metal tools and analyzers",
+        "24-hour risk-free purchase guarantee",
+        "Bonus coins when you open an account",
+        "Mobile app available"
+      ],
+      "cons": [
+        "Higher set-up fees"
+      ],
+      "fees": "Annual $200 fee, one-time $280 fee (waived for eligible IRAs)"
+    },
+    {
+      "name": "Goldco",
+      "best_for": "Beginner Gold Investors",
+      "pros": [
+        "Huge selection of precious metal coins and bars",
+        "Education first approach"
+      ],
+      "cons": [
+        "Must call for full disclosure of fees"
+      ],
+      "fees": "Not specified in the context"
+    },
+    {
+      "name": "BullionVault",
+      "best_for": "Convenient trading on the go",
+      "pros": [
+        "Live order board remains open 24/7",
+        "Buy and sell bullion at weekends and holidays",
+        "Free starting silver"
+      ],
+      "cons": [
+        "Not specified in the context"
+      ],
+      "fees": "4 free grams of silver upon opening an account"
+    },
+    {
+      "name": "Wealthfront",
+      "best_for": "Automated Investing",
+      "pros": [
+        "Not specified in the context"
+      ],
+      "cons": [
+        "Not specified in the context"
+      ],
+      "fees": "0.25% management fee, $500 account minimum"
+    }
+  ]
+}

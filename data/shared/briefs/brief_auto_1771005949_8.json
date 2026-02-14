@@ -1,0 +1,59 @@
+{
+  "keyword": "gold physical delivery news",
+  "brief_id": "brief_202402131430",
+  "title": "The Definitive Guide to Gold Physical Delivery: News, Trends, and Insights",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "gold spot price",
+    "physical gold delivery",
+    "gold market trends",
+    "precious metals investing",
+    "gold storage and security",
+    "gold IRA rules"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Gold Physical Delivery",
+      "notes": "The Hook: Brief overview of the importance of gold physical delivery in investing"
+    },
+    {
+      "tag": "h2",
+      "text": "What is Gold Physical Delivery?",
+      "notes": "The Core 'What': Definition, process, and benefits of physical gold delivery"
+    },
+    {
+      "tag": "h2",
+      "text": "Why is Gold Physical Delivery Important in Today's Market?",
+      "notes": "The 'Why' - Macro Context: Discussion on market trends, economic factors, and investor sentiment"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Take Advantage of Gold Physical Delivery",
+      "notes": "The 'How' - Actionable Steps: Steps for investors to consider physical gold delivery, including choosing a dealer, storage options, and legal considerations"
+    },
+    {
+      "tag": "h3",
+      "text": "Understanding Gold Market Volatility",
+      "notes": "Specific details on how market fluctuations affect physical gold delivery"
+    },
+    {
+      "tag": "h3",
+      "text": "Choosing the Right Gold Dealer for Physical Delivery",
+      "notes": "Tips and considerations for selecting a reputable gold dealer"
+    },
+    {
+      "tag": "h3",
+      "text": "Gold Storage and Security: What You Need to Know",
+      "notes": "Overview of options and best practices for securely storing physical gold"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Gold Physical Delivery",
+      "notes": "FAQ Section to capture 'People Also Ask' queries, covering common questions and concerns"
+    }
+  ],
+  "data_requirement": "Table comparison of gold dealer fees vs. storage premiums to help investors make informed decisions",
+  "voice_notes": "Use authoritative, no-nonsense tone. Provide factual information with credible sources. No fluff or promotional language.",
+  "content_type": "PILLAR"
+}
