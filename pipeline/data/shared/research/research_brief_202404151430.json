@@ -1,0 +1,120 @@
+{
+  "category": "Top Crypto Cold Storage Wallets (2026)",
+  "products": [
+    {
+      "name": "Ledger Nano Flex",
+      "best_for": "Overall Crypto Hardware Wallet",
+      "pros": [
+        "Maximum protection with EAL-certified Secure Element chip",
+        "Versatile connectivity via USB-C, Bluetooth, and NFC"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 3",
+      "best_for": "Cold Wallet for Crypto Security / Affordability",
+      "pros": [
+        "Strong open-source security",
+        "Priced well for a hardware wallet",
+        "Supports thousands of cryptocurrencies"
+      ],
+      "cons": [
+        "No Bluetooth or wireless options",
+        "No official iOS app",
+        "No built-in dApp browser"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Zengo",
+      "best_for": "Crypto Wallet for Beginners (MPC)",
+      "pros": [
+        "No seed phrase to manage",
+        "Easy setup and user-friendly interface"
+      ],
+      "cons": [
+        "Swap fees may be higher than average"
+      ],
+      "pricing_data": {
+        "fees": "$199.99 per year",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital (MPC)"
+      }
+    },
+    {
+      "name": "Tangem Wallet",
+      "best_for": "Easiest Cold Wallet to Use / Beginners",
+      "pros": [
+        "Incredibly simple setup",
+        "Intuitive tap-to-use interface"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Ledger Nano X",
+      "best_for": "Beginners",
+      "pros": [
+        "Supports over 5,500 cryptocurrencies and tokens",
+        "Control your wallet from Android or iOS via Bluetooth"
+      ],
+      "cons": [
+        "Closed source"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Ledger Stax",
+      "best_for": "Design & UX",
+      "pros": [
+        "Revolutionary design",
+        "Enterprise-level security"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 7",
+      "best_for": "Overall (Best)",
+      "pros": [
+        "N/A"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    }
+  ]
+}

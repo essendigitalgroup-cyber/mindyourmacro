@@ -1,0 +1,123 @@
+{
+  "category": "gold ira kit reddit",
+  "products": [
+    {
+      "name": "Augusta Precious Metals",
+      "best_for": "Overall",
+      "pros": [
+        "Outstanding industry reputation",
+        "Transparent, easy-to-understand pricing",
+        "Lifetime customer support"
+      ],
+      "cons": [
+        "High minimum investment"
+      ],
+      "pricing_data": {
+        "fees": "$200-$250 annually",
+        "spreads": "N/A",
+        "minimums": "$50,000",
+        "storage": "Delaware Depository"
+      }
+    },
+    {
+      "name": "Lear Capital",
+      "best_for": "Experience",
+      "pros": [
+        "Well-rounded kit",
+        "Market-driven tools and real-time price charts"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Goldencrest Metals",
+      "best_for": "Customer Service",
+      "pros": [
+        "Excellent customer service"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Preserve Gold",
+      "best_for": "New Investors",
+      "pros": [
+        "Good for diversifying retirement with physical gold"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Goldco",
+      "best_for": "Beginners",
+      "pros": [
+        "Exceptional support for beginners",
+        "Smooth onboarding experience"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "$200-$280 annually",
+        "spreads": "N/A",
+        "minimums": "$25,000",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "American Hartford Gold",
+      "best_for": "Low Fees",
+      "pros": [
+        "Rapid account setup",
+        "Diverse IRA options",
+        "Comprehensive financial planning"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "$175-$225 annually",
+        "spreads": "N/A",
+        "minimums": "$10,000",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Noble Gold Investments",
+      "best_for": "Educational Resources",
+      "pros": [
+        "N/A"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "$250 annually",
+        "spreads": "N/A",
+        "minimums": "$20,000",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

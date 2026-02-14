@@ -1,0 +1,109 @@
+{
+  "category": "what's the best hardware wallet",
+  "products": [
+    {
+      "name": "Ledger Nano Flex",
+      "best_for": "Best Crypto Hardware Wallet Overall",
+      "pros": [
+        "Supports thousands of crypto assets",
+        "Compatible with Bluetooth, USB, and NFC",
+        "Available on desktop and mobile"
+      ],
+      "cons": [
+        "More expensive than most hardware wallets",
+        "Bluetooth adds some online exposure",
+        "Not exactly beginner-friendly"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 3",
+      "best_for": "Best Cold Wallet for Crypto Security",
+      "pros": [
+        "Affordable",
+        "Open-source firmware",
+        "Wide crypto coverage"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Tangem Wallet",
+      "best_for": "Best Crypto Wallet for Beginners (MPC)",
+      "pros": [
+        "Cold-storage-level security",
+        "Easy to use",
+        "Virtually maintenance-free"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Ledger Nano S Plus",
+      "best_for": "Best Budget",
+      "pros": [
+        "Strong security",
+        "Basic functionality",
+        "Ideal for beginners"
+      ],
+      "cons": [
+        "Doesn\u2019t need mobile connectivity or premium features"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 7",
+      "best_for": "For professional and active crypto user",
+      "pros": [
+        "Excellent hardware wallet products",
+        "Over 10 years of experience in the industry",
+        "Wider screen"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Coldcard Q",
+      "best_for": "Gold standard of Bitcoin hardware wallet security",
+      "pros": [
+        "Designed for deep self-custody",
+        "Designed for high-value transactions",
+        "Firmware, hardware, and most, if not all, related software are source available under various licenses."
+      ],
+      "cons": [
+        "Bitcoin only support, not even stablecoins are allowed"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    }
+  ]
+}

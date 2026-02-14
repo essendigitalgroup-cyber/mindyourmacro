@@ -1,0 +1,131 @@
+{
+  "category": "Jewelry and Accessories",
+  "products": [
+    {
+      "name": "Silver Stud Earrings",
+      "best_for": "Budget-friendly earring stacks",
+      "pros": [
+        "Versatile and can be paired with other earrings",
+        "Relatively inexpensive compared to other precious metals"
+      ],
+      "cons": [
+        "May tarnish over time",
+        "Can be plain on their own"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Tourmaline Gem Earrings",
+      "best_for": "Adding color and variety to earring stacks",
+      "pros": [
+        "Available in a wide range of colors",
+        "Relatively durable gemstone"
+      ],
+      "cons": [
+        "Some tourmaline colors can be more expensive",
+        "May require more care than metal studs"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Affordable Silver Earrings",
+      "best_for": "Creating cute earring stacks on a budget",
+      "pros": [
+        "Good quality silver earrings",
+        "Affordable"
+      ],
+      "cons": [
+        "May not be as durable as more expensive options",
+        "Can be difficult to find good quality affordable options"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Blue Topaz Wedding Ring Set",
+      "best_for": "Durable and Whimsical",
+      "pros": [
+        "Unique and eye-catching",
+        "Durable"
+      ],
+      "cons": [
+        "May be too flashy for some",
+        "Can be difficult to match with other jewelry"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Sapphire Wedding Ring Set",
+      "best_for": "Durable and Whimsical",
+      "pros": [
+        "Classic and elegant",
+        "Durable"
+      ],
+      "cons": [
+        "Can be expensive",
+        "May not be as unique as other options"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Emerald Wedding Ring Set",
+      "best_for": "Durable and Whimsical",
+      "pros": [
+        "Unique and eye-catching",
+        "Durable"
+      ],
+      "cons": [
+        "Can be expensive",
+        "May be too flashy for some"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Moissanite Wedding Ring Set",
+      "best_for": "Durable and Whimsical",
+      "pros": [
+        "Affordable alternative to diamonds",
+        "Durable"
+      ],
+      "cons": [
+        "May not have the same prestige as diamonds",
+        "Can be difficult to tell the difference from diamonds"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

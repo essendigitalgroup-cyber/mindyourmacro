@@ -1,0 +1,118 @@
+{
+  "category": "best hardware wallet for beginners",
+  "products": [
+    {
+      "name": "Ledger Nano S Plus",
+      "best_for": "Beginners",
+      "pros": [
+        "Compact and budget-friendly",
+        "Strong security"
+      ],
+      "cons": [
+        "Wired USB use only"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Tangem Wallet",
+      "best_for": "Beginners",
+      "pros": [
+        "Cold-storage-level security",
+        "Easy to use and virtually maintenance-free"
+      ],
+      "cons": [
+        "Requires a smartphone with NFC"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 5",
+      "best_for": "Overall",
+      "pros": [
+        "Touchscreen and smoother PIN entry",
+        "EAL6+ Secure Element protection"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Coldcard Mk4",
+      "best_for": "Bitcoin",
+      "pros": [
+        "Uncompromising Bitcoin-only wallet",
+        "Strong offline security"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "OneKey Pro",
+      "best_for": "NFTs",
+      "pros": [
+        "Advanced security",
+        "Strong usability"
+      ],
+      "cons": [
+        "Short battery life"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Ledger Nano Flex",
+      "best_for": "Overall",
+      "pros": [
+        "Maximum protection",
+        "Versatile crypto support"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 3",
+      "best_for": "Crypto Security",
+      "pros": [
+        "Strong open-source security",
+        "Priced well for a hardware wallet"
+      ],
+      "cons": [
+        "No Bluetooth or wireless options"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    }
+  ]
+}

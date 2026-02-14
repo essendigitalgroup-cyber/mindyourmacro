@@ -1,0 +1,55 @@
+{
+  "keyword": "what's the best hardware wallet",
+  "brief_id": "brief_1644663600",
+  "title": "The Ultimate Guide to Choosing the Best Hardware Wallet for Cryptocurrency Security",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage",
+    "private key security",
+    "transaction fees",
+    "cryptocurrency storage",
+    "wallet reviews",
+    "hardware wallet comparison",
+    "digital asset protection"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Hardware Wallets",
+      "notes": "The Hook: Brief overview of cryptocurrency security risks and the importance of hardware wallets"
+    },
+    {
+      "tag": "h2",
+      "text": "What is a Hardware Wallet?",
+      "notes": "Definition and explanation of hardware wallets, their purpose, and benefits"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Do You Need a Hardware Wallet?",
+      "notes": "Macro context: Risks of software wallets, exchange hacks, and the importance of cold storage"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose the Best Hardware Wallet",
+      "notes": "Actionable steps: Factors to consider when selecting a hardware wallet, such as security features, compatibility, and price"
+    },
+    {
+      "tag": "h3",
+      "text": "Security Features to Look for in a Hardware Wallet",
+      "notes": "Specific details: Discussion of private key protection, 2-factor authentication, and other security features"
+    },
+    {
+      "tag": "h3",
+      "text": "Comparison of Popular Hardware Wallets",
+      "notes": "Specific details: Overview of top hardware wallets, their features, and pros and cons"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions",
+      "notes": "FAQ section to capture 'People Also Ask' queries"
+    }
+  ],
+  "data_requirement": "Table comparison of top hardware wallets, including features, prices, and user reviews",
+  "voice_notes": "Use authoritative, no-nonsense tone. No fluff. Provide actionable advice and expert insights to establish the content as a trusted resource"
+}

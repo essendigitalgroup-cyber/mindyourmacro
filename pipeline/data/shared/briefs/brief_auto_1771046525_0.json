@@ -1,0 +1,60 @@
+{
+  "keyword": "what to ask when buying gold",
+  "brief_id": "brief_202304201630",
+  "title": "The Ultimate Guide to Buying Gold: Essential Questions to Ask",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "gold investment",
+    "spot price",
+    "gold coins",
+    "bullion dealers",
+    "precious metals",
+    "gold storage",
+    "authenticity verification"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Buying Gold",
+      "notes": "Hook: Brief overview of gold as an investment and the importance of asking the right questions"
+    },
+    {
+      "tag": "h2",
+      "text": "What to Ask When Buying Gold",
+      "notes": "The Core 'What': List of essential questions to ask when purchasing gold, including type, purity, and pricing"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Buying Gold Requires Careful Consideration",
+      "notes": "The 'Why' - Macro Context: Explanation of market volatility, scams, and the need for diligence"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Buy Gold Safely and Smartly",
+      "notes": "The 'How' - Actionable Steps: Step-by-step guide to buying gold, including research, dealer selection, and purchase"
+    },
+    {
+      "tag": "h3",
+      "text": "Researching Gold Types and Purity",
+      "notes": "Specific details on gold types (coins, bars, jewelry), purity levels, and their implications on value"
+    },
+    {
+      "tag": "h3",
+      "text": "Understanding Gold Pricing and Fees",
+      "notes": "Explanation of spot price, premiums, and fees associated with buying gold"
+    },
+    {
+      "tag": "h3",
+      "text": "Verifying Authenticity and Quality",
+      "notes": "Methods for verifying the authenticity of gold products, including hallmarks, assays, and certifications"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions",
+      "notes": "FAQ Section to capture 'People Also Ask' queries, covering common concerns and misconceptions about buying gold"
+    }
+  ],
+  "data_requirement": "A comparative table of popular gold investment options, including gold coins, bars, and ETFs, highlighting their respective premiums, storage requirements, and liquidity",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Provide detailed, actionable advice without fluff, focusing on empowering readers to make informed decisions when buying gold."
+}

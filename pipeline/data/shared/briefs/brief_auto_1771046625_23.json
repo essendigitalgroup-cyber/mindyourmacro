@@ -1,0 +1,54 @@
+{
+  "keyword": "best hardware wallet for cryptocurrency",
+  "brief_id": "brief_202404161430",
+  "title": "The Ultimate Guide to Choosing the Best Hardware Wallet for Cryptocurrency",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage",
+    "private key management",
+    "cryptocurrency security",
+    "wallet reviews",
+    "hardware wallet comparison",
+    "cryptocurrency storage solutions"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Hardware Wallets for Cryptocurrency",
+      "notes": "Hook: Brief overview of cryptocurrency security risks and the importance of hardware wallets"
+    },
+    {
+      "tag": "h2",
+      "text": "What is a Hardware Wallet?",
+      "notes": "Definition, explanation of how hardware wallets work, and their benefits"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Do You Need a Hardware Wallet for Cryptocurrency?",
+      "notes": "Macro context: Risks of software wallets, exchange hacks, and the importance of cold storage"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose the Best Hardware Wallet for Your Cryptocurrency",
+      "notes": "Actionable steps: Factors to consider when selecting a hardware wallet (security, compatibility, price, etc.)"
+    },
+    {
+      "tag": "h3",
+      "text": "Security Features to Look For",
+      "notes": "Specific details: Discussion of secure chip technology, PIN protection, and seed phrase management"
+    },
+    {
+      "tag": "h3",
+      "text": "Compatibility and Ease of Use",
+      "notes": "Specific details: Explanation of device compatibility, user interface, and setup process"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Hardware Wallets",
+      "notes": "FAQ Section: Answers to common questions about hardware wallets, capturing 'People Also Ask' queries"
+    }
+  ],
+  "data_requirement": "Comparison table of top hardware wallets, including features such as price, compatibility, security features, and user reviews",
+  "voice_notes": "Use authoritative, no-nonsense tone. No fluff. Provide expert advice and insights, making the content a go-to resource for cryptocurrency investors."
+}

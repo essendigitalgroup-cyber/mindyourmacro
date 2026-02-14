@@ -1,0 +1,60 @@
+{
+  "keyword": "bitcoin cold storage reddit",
+  "brief_id": "brief_202404221030",
+  "title": "The Ultimate Guide to Bitcoin Cold Storage: Security and Best Practices",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage solutions",
+    "bitcoin wallet security",
+    "private key management",
+    "hardware wallet comparison",
+    "cryptocurrency storage best practices",
+    "offline storage methods",
+    "multi-sig wallets"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Bitcoin Cold Storage",
+      "notes": "Hook: Importance of security in cryptocurrency storage"
+    },
+    {
+      "tag": "h2",
+      "text": "What is Bitcoin Cold Storage?",
+      "notes": "Define cold storage, its purpose, and benefits"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Do You Need Cold Storage for Your Bitcoins?",
+      "notes": "Explain the risks of hot wallets and the importance of cold storage for security"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Set Up Bitcoin Cold Storage: A Step-by-Step Guide",
+      "notes": "Detailed guide on setting up cold storage, including choosing hardware wallets and best practices"
+    },
+    {
+      "tag": "h3",
+      "text": "Choosing the Right Hardware Wallet",
+      "notes": "Comparison of popular hardware wallets, including pros and cons"
+    },
+    {
+      "tag": "h3",
+      "text": "Generating and Securing Private Keys",
+      "notes": "Best practices for private key management and security"
+    },
+    {
+      "tag": "h3",
+      "text": "Using Multi-Sig Wallets for Enhanced Security",
+      "notes": "Explanation of multi-sig wallets and how they enhance security"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Bitcoin Cold Storage",
+      "notes": "FAQ section to capture 'People Also Ask' queries"
+    }
+  ],
+  "data_requirement": "Comparison table of popular hardware wallets, including features, prices, and security measures",
+  "voice_notes": "Use authoritative, no-nonsense tone. Focus on providing actionable steps and expert advice without fluff or promotional content."
+}

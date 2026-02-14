@@ -1,0 +1,107 @@
+{
+  "category": "Best Crypto Wallets",
+  "products": [
+    {
+      "name": "Ledger Nano Flex",
+      "best_for": "Best Crypto Hardware Wallet Overall",
+      "pros": [
+        "Supports thousands of crypto assets",
+        "Compatible with Bluetooth, USB, and NFC",
+        "Available on desktop and mobile"
+      ],
+      "cons": [
+        "More expensive than most hardware wallets",
+        "Bluetooth adds some online exposure"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 3",
+      "best_for": "Best Cold Wallet for Crypto Security",
+      "pros": [
+        "Affordable security",
+        "Open-source firmware",
+        "Wide crypto coverage"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Zengo",
+      "best_for": "Best Crypto Wallet for Beginners (MPC)",
+      "pros": [],
+      "cons": [],
+      "pricing_data": {
+        "fees": "$199.99 per year",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "MetaMask",
+      "best_for": "Best Hot Crypto Wallet for Web3 & DeFi",
+      "pros": [],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Trust Wallet",
+      "best_for": "Best crypto wallet app for mobile",
+      "pros": [],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Ledger Nano S Plus",
+      "best_for": "Best Budget",
+      "pros": [
+        "Strong security",
+        "Basic functionality"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Tangem Wallet",
+      "best_for": "Best For Beginners",
+      "pros": [
+        "Cold-storage-level security",
+        "Secure NFC smartcard system",
+        "Easy to use and virtually maintenance-free"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    }
+  ]
+}

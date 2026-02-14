@@ -1,0 +1,43 @@
+{
+  "category": "Bitcoin vs. Gold",
+  "products": [
+    {
+      "name": "Bitcoin (BTC)",
+      "best_for": "High Growth Potential and Decentralization",
+      "pros": [
+        "Decentralized and censorship-resistant",
+        "Transparent blockchain for verifiable transactions",
+        "High potential returns"
+      ],
+      "cons": [
+        "High volatility",
+        "Regulatory uncertainty"
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees vary; network dependent",
+        "spreads": "Varies by exchange",
+        "minimums": "Varies by exchange; can purchase fractions of a Bitcoin",
+        "storage": "Digital (Hot/Cold Wallets)"
+      }
+    },
+    {
+      "name": "Gold",
+      "best_for": "Safe Haven Asset and Stability",
+      "pros": [
+        "Historically a store of value",
+        "Acts as a hedge against economic uncertainty",
+        "Lower volatility compared to Bitcoin"
+      ],
+      "cons": [
+        "Lower potential returns compared to Bitcoin",
+        "Storage and transportation costs"
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees vary by dealer/broker",
+        "spreads": "Varies by dealer/broker",
+        "minimums": "Varies; can purchase fractions of an ounce",
+        "storage": "Physical (Vaulted or self-storage)"
+      }
+    }
+  ]
+}

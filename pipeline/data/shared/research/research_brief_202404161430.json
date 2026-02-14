@@ -1,0 +1,130 @@
+{
+  "products": [
+    {
+      "name": "Physical Gold Bullion (via Interactive Brokers)",
+      "best_for": "Advanced Traders seeking a wide selection and low margin rates",
+      "pros": [
+        "Offers gold bars and coins in various increments (1 oz to 1 kg)",
+        "Low commission rates (0.007% to 0.015% of trade value, volume-dependent)"
+      ],
+      "cons": [
+        "Website and apps geared toward experienced investors, intimidating for beginners",
+        "Monthly storage fees apply if physical delivery is not taken ($0.15/ounce)"
+      ],
+      "pricing_data": {
+        "fees": "0.007% to 0.015% of trade value (minimum $2.00 per trade)",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical (COMEX-approved warehouses)"
+      }
+    },
+    {
+      "name": "Physical Gold Bullion (via Costco/Walmart)",
+      "best_for": "Consumers seeking a convenient way to purchase gold from well-known retailers",
+      "pros": [
+        "Easy purchase through their websites",
+        "Convenient shipping option"
+      ],
+      "cons": [
+        "Not brokers, so may lack investment advice/support",
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "COMEX Gold Futures (GC)",
+      "best_for": "Experienced traders speculating on gold price movements",
+      "pros": [
+        "High liquidity",
+        "Standardized contract specifications"
+      ],
+      "cons": [
+        "Requires margin and carries significant risk",
+        "Subject to market volatility"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "MCX Gold Futures",
+      "best_for": "Indian investors hedging against price volatility and currency depreciation.",
+      "pros": [
+        "Rupee-denominated",
+        "Exchange-traded, transparent pricing"
+      ],
+      "cons": [
+        "Volatility",
+        "Market is less liquid than gold"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Sovereign Gold Bonds (SGBs)",
+      "best_for": "Long-term investors seeking tax-efficient gold exposure",
+      "pros": [
+        "Interest payment in addition to potential gold price appreciation",
+        "Sovereign guarantee"
+      ],
+      "cons": [
+        "Liquidity can be lower compared to ETFs",
+        "Secondary market buyers subject to capital gains tax (as of Budget 2026)"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Gold ETFs",
+      "best_for": "Investors seeking liquid and transparent gold exposure",
+      "pros": [
+        "Easy to buy and sell on exchanges",
+        "Low expense ratios"
+      ],
+      "cons": [
+        "Expense ratios erode returns",
+        "Subject to capital gains tax"
+      ],
+      "pricing_data": {
+        "fees": "Expense Ratios vary by fund",
+        "spreads": "N/A",
+        "minimums": "Typically the price of one share",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Gold (Enhanced Delivery) Futures (4GC)",
+      "best_for": "Participants needing flexibility in physical gold delivery",
+      "pros": [
+        "Allows delivery of 400-ounce, 100-ounce, and Kilo bar sizes",
+        "Complements existing COMEX gold futures products"
+      ],
+      "cons": [
+        "Requires understanding of futures trading",
+        "Subject to market risk"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical (COMEX-approved warehouses)"
+      }
+    }
+  ]
+}

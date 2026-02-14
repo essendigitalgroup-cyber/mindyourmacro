@@ -1,0 +1,60 @@
+{
+  "keyword": "best hardware wallet for solana",
+  "brief_id": "brief_1643723400",
+  "title": "The Ultimate Guide to Choosing the Best Hardware Wallet for Solana",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "Solana wallet security",
+    "hardware wallet comparison",
+    "cold storage solutions",
+    "Solana private key management",
+    "cryptocurrency wallet reviews",
+    "best practices for wallet selection",
+    "Solana blockchain integration"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Solana Hardware Wallets",
+      "notes": "Hook: Brief overview of Solana, importance of secure wallets"
+    },
+    {
+      "tag": "h2",
+      "text": "What Makes a Hardware Wallet Suitable for Solana?",
+      "notes": "Core 'what': Explanation of key features, compatibility, and security standards"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Secure Hardware Wallets Matter for Your Solana Assets",
+      "notes": "Macro context 'why': Discussion on risks, benefits, and best practices"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose the Best Hardware Wallet for Your Solana Holdings",
+      "notes": "Actionable steps 'how': Step-by-step guide to selecting and setting up a wallet"
+    },
+    {
+      "tag": "h3",
+      "text": "Evaluating Security Features and Compatibility",
+      "notes": "Specific details on security protocols, Solana blockchain integration"
+    },
+    {
+      "tag": "h3",
+      "text": "Understanding User Interface and Ease of Use",
+      "notes": "User experience considerations for beginners and advanced users"
+    },
+    {
+      "tag": "h3",
+      "text": "Comparing Top Hardware Wallets for Solana",
+      "notes": "In-depth comparison of leading wallets, including pros, cons, and pricing"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Solana Hardware Wallets",
+      "notes": "FAQ section addressing common queries and concerns"
+    }
+  ],
+  "data_requirement": "Comparison table of top hardware wallets for Solana, including features, pricing, security measures, and user reviews",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Focus on providing comprehensive, unbiased information to establish the article as a definitive guide."
+}

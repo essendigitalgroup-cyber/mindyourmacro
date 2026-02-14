@@ -1,0 +1,56 @@
+{
+  "category": "Investment Strategies for 2026",
+  "products": [
+    {
+      "name": "Equities",
+      "best_for": "Growth in a steady economy with a supportive Fed",
+      "pros": [
+        "Earnings growth historically tracks well when GDP hovers near 2%",
+        "Valuations can hold if financial conditions remain stable"
+      ],
+      "cons": [
+        "Potential for a 10% correction due to AI trade hiccup or softer labor data"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Intermediate-Term Bonds",
+      "best_for": "Navigating uncertain interest rate paths influenced by inflation concerns",
+      "pros": [
+        "Offer high yield (better than short-term bonds)",
+        "Potential capital gains if rates decline"
+      ],
+      "cons": [
+        "Inflation concerns make the interest rate path uncertain"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Commodities (Gold, Silver, Crude Oil)",
+      "best_for": "Hedge against inflationary growth",
+      "pros": [
+        "Asset classes with the highest beta to changes in inflation",
+        "Potential to shine during inflationary booms"
+      ],
+      "cons": [
+        "Risk of boom and bust cycle following monetary policy changes"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    }
+  ]
+}

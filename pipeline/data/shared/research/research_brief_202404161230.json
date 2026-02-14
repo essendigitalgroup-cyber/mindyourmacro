@@ -1,0 +1,125 @@
+{
+  "category": "best hardware wallet for defi",
+  "products": [
+    {
+      "name": "Trezor Safe 5",
+      "best_for": "Users who value a straightforward setup, clean UX, and a well-established security culture.",
+      "pros": [
+        "Open-source firmware",
+        "Durable"
+      ],
+      "cons": [
+        "Premium pricing",
+        "Limited iOS app features"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Blockstream Jade",
+      "best_for": "Bitcoin-first users who want open-source leaning design choices and flexible signing workflows.",
+      "pros": [
+        "Uses offline QR codes for transactions",
+        "Guided experience for Bitcoin-only users"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Ellipal",
+      "best_for": "Users needing support for a wide range of tokens and blockchains.",
+      "pros": [
+        "Air-gapped for enhanced security",
+        "Supports over 10,000 tokens across 40 blockchains"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Tangem Wallet",
+      "best_for": "Beginners seeking a simple and portable wallet.",
+      "pros": [
+        "Credit card size with NFC connectivity",
+        "Easy setup without seed phrases"
+      ],
+      "cons": [
+        "Code isn\u2019t fully open-source"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "SafePal S1/X1",
+      "best_for": "DeFi users seeking hardware protection at an affordable price.",
+      "pros": [
+        "Strong security with DeFi access",
+        "Self-destruct system if tampered with"
+      ],
+      "cons": [
+        "Interface not as smooth as more expensive wallets"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Ledger Nano Flex",
+      "best_for": "Overall, for maximum protection and versatile crypto support.",
+      "pros": [
+        "EAL-certified Secure Element chip",
+        "Connects via Bluetooth and USB"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 3",
+      "best_for": "Cold Wallet for Crypto Security",
+      "pros": [
+        "Affordable",
+        "Hands-on transaction verification"
+      ],
+      "cons": [
+        "May not have all the bells and whistles"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    }
+  ]
+}

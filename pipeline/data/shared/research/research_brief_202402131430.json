@@ -1,0 +1,142 @@
+{
+  "category": "Bitcoin vs Gold",
+  "products": [
+    {
+      "name": "Bitcoin (BTC)",
+      "best_for": "High-growth potential and diversification",
+      "pros": [
+        "Decentralized and transparent system (blockchain)",
+        "Capped supply of 21 million coins",
+        "High potential returns"
+      ],
+      "cons": [
+        "High volatility",
+        "Susceptible to market sentiment and macro-economic factors"
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees vary based on network congestion",
+        "spreads": "Varies by exchange",
+        "minimums": "Varies by exchange, can purchase fractions of a Bitcoin",
+        "storage": "Digital (self-custody or exchange-custody)"
+      }
+    },
+    {
+      "name": "Gold",
+      "best_for": "Defensive anchor and store of value",
+      "pros": [
+        "Historically lower volatility compared to Bitcoin",
+        "Acts as a 'risk-off' asset during geopolitical tension",
+        "Steady returns of 5-10% annually in normal times"
+      ],
+      "cons": [
+        "Lower growth potential compared to Bitcoin",
+        "Can be affected by interest rate hikes and inflation"
+      ],
+      "pricing_data": {
+        "fees": "Varies depending on the method of investment (ETF, physical)",
+        "spreads": "Varies depending on the method of investment",
+        "minimums": "Varies depending on the method of investment",
+        "storage": "Physical (bullion) or Digital (ETF)"
+      }
+    },
+    {
+      "name": "PAX Gold (PAXG)",
+      "best_for": "Defensive crypto exposure backed by gold",
+      "pros": [
+        "Pegged to physical gold",
+        "Tradable 24/7",
+        "Potentially avoids ETF management fees"
+      ],
+      "cons": [
+        "Subject to counterparty risk if not self-custodied",
+        "Relatively new asset class compared to traditional gold investments"
+      ],
+      "pricing_data": {
+        "fees": "Varies by exchange",
+        "spreads": "Varies by exchange",
+        "minimums": "Varies by exchange, can purchase fractions of a PAXG",
+        "storage": "Digital (represents ownership of physical gold reserves)"
+      }
+    },
+    {
+      "name": "Solana (SOL)",
+      "best_for": "High-growth potential and scalable blockchain",
+      "pros": [
+        "Rapidly growing blockchain ecosystem",
+        "Potential to close the market cap gap with Ethereum",
+        "High transaction speeds and low fees"
+      ],
+      "cons": [
+        "Volatile and risky investment",
+        "Still a relatively new cryptocurrency",
+        "Centralization concerns"
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees vary based on network congestion",
+        "spreads": "Varies by exchange",
+        "minimums": "Varies by exchange, can purchase fractions of a SOL",
+        "storage": "Digital (self-custody or exchange-custody)"
+      }
+    },
+    {
+      "name": "Ethereum (ETH)",
+      "best_for": "Decentralized applications (dApps) and smart contracts",
+      "pros": [
+        "Established market presence",
+        "Widespread availability and large daily trading volumes",
+        "Leading platform for decentralized applications (dApps) and smart contracts"
+      ],
+      "cons": [
+        "High transaction fees",
+        "Scalability issues",
+        "Volatility"
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees vary based on network congestion",
+        "spreads": "Varies by exchange",
+        "minimums": "Varies by exchange, can purchase fractions of a ETH",
+        "storage": "Digital (self-custody or exchange-custody)"
+      }
+    },
+    {
+      "name": "Binance Coin (BNB)",
+      "best_for": "Utility-driven, cash-flow-like crypto asset",
+      "pros": [
+        "Utility-driven",
+        "Robust in calm conditions",
+        "Cash-flow-like crypto asset"
+      ],
+      "cons": [
+        "Reliance on Binance as a company",
+        "Ongoing regulatory scrutiny in key jurisdictions",
+        "Centralized assets"
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees vary based on network congestion",
+        "spreads": "Varies by exchange",
+        "minimums": "Varies by exchange, can purchase fractions of a BNB",
+        "storage": "Digital (self-custody or exchange-custody)"
+      }
+    },
+    {
+      "name": "iShares Gold Trust (IAU)",
+      "best_for": "Exposure to gold without physical ownership",
+      "pros": [
+        "Diversification",
+        "Low cost",
+        "Liquid"
+      ],
+      "cons": [
+        "Management fees",
+        "Tracking error",
+        "Not physical ownership"
+      ],
+      "pricing_data": {
+        "fees": "0.25% expense ratio",
+        "spreads": "Typically tight",
+        "minimums": "Price of one share",
+        "storage": "Digital (represents ownership of gold reserves)"
+      }
+    }
+  ]
+}

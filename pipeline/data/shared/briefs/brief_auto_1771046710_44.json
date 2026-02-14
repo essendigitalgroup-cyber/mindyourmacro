@@ -1,0 +1,60 @@
+{
+  "keyword": "how much do i need to retire with inflation",
+  "brief_id": "brief_202402131430",
+  "title": "The Comprehensive Guide to Retirement Planning with Inflation",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "retirement savings calculator",
+    "inflation rate",
+    "compound interest",
+    "retirement goals",
+    "investment strategy",
+    "inflation-adjusted income",
+    "long-term care costs"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Retirement Planning with Inflation",
+      "notes": "Hook to grab reader's attention, brief overview of the importance of considering inflation in retirement planning"
+    },
+    {
+      "tag": "h2",
+      "text": "Understanding the Impact of Inflation on Retirement Savings",
+      "notes": "Explanation of how inflation affects retirement savings, including the concept of inflation-adjusted income"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Inflation Matters in Retirement Planning",
+      "notes": "Discussion of the macro context, including historical inflation rates and their effects on retirees"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Calculate Your Retirement Needs with Inflation",
+      "notes": "Actionable steps for calculating retirement needs, including the use of retirement savings calculators and consideration of long-term care costs"
+    },
+    {
+      "tag": "h3",
+      "text": "Determining Your Retirement Goals and Expenses",
+      "notes": "Specific details on estimating retirement expenses, including housing, healthcare, and entertainment costs"
+    },
+    {
+      "tag": "h3",
+      "text": "Investment Strategies for Keeping Pace with Inflation",
+      "notes": "Discussion of investment options that can help keep pace with inflation, including stocks, bonds, and alternative investments"
+    },
+    {
+      "tag": "h3",
+      "text": "Managing Inflation Risk in Retirement",
+      "notes": "Tips for managing inflation risk, including the use of inflation-indexed annuities and other hedging strategies"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Retirement and Inflation",
+      "notes": "FAQ section to capture 'People Also Ask' queries, including questions about Social Security, pensions, and other retirement income sources"
+    }
+  ],
+  "data_requirement": "A table or chart comparing the effects of different inflation rates on retirement savings over time, including scenarios with and without inflation-adjusted income",
+  "voice_notes": "Use authoritative, no-nonsense tone. No fluff. Provide actionable advice and expert insights to establish credibility and trust with readers."
+}

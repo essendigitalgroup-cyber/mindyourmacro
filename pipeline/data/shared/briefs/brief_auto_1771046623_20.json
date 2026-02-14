@@ -1,0 +1,59 @@
+{
+  "keyword": "best hardware wallet for beginners",
+  "brief_id": "brief_202404011230",
+  "title": "The Ultimate Guide to Choosing the Best Hardware Wallet for Beginners",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage",
+    "private key management",
+    "cryptocurrency security",
+    "beginner-friendly wallets",
+    "wallet reviews",
+    "digital asset protection"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Hardware Wallets for Beginners",
+      "notes": "The Hook: Brief overview of cryptocurrency security risks and the importance of hardware wallets"
+    },
+    {
+      "tag": "h2",
+      "text": "What is a Hardware Wallet and How Does it Work?",
+      "notes": "The Core 'What': Detailed explanation of hardware wallets, their types, and functionalities"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Do Beginners Need a Hardware Wallet?",
+      "notes": "The 'Why' - Macro Context: Discussing the risks of software wallets, exchanges, and the benefits of cold storage"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose the Best Hardware Wallet as a Beginner",
+      "notes": "The 'How' - Actionable Steps: Factors to consider, such as security features, ease of use, compatibility, and price"
+    },
+    {
+      "tag": "h3",
+      "text": "Security Features to Look For",
+      "notes": "Specific details on advanced security features like PIN protection, 2FA, and seed phrase management"
+    },
+    {
+      "tag": "h3",
+      "text": "Ease of Use and User Interface",
+      "notes": "Importance of an intuitive interface for beginners, including setup and transaction processes"
+    },
+    {
+      "tag": "h3",
+      "text": "Compatibility and Support",
+      "notes": "Discussion on device compatibility, customer support, and community resources"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions",
+      "notes": "FAQ Section to capture 'People Also Ask' queries on hardware wallets for beginners"
+    }
+  ],
+  "data_requirement": "Comparison table of top hardware wallets for beginners, including features like price, security features, compatibility, and user reviews",
+  "voice_notes": "Use authoritative, no-nonsense tone. No fluff. Focus on providing actionable advice and comprehensive information for beginners looking to secure their cryptocurrencies with the best hardware wallet."
+}

@@ -1,0 +1,123 @@
+{
+  "category": "Gold Investment Companies",
+  "products": [
+    {
+      "name": "Augusta Precious Metals",
+      "best_for": "Large Investments",
+      "pros": [
+        "Reputation for gold IRAs",
+        "Trusted by 100K+ investors"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Lear Capital",
+      "best_for": "Customer Support",
+      "pros": [
+        "N/A",
+        "N/A"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Goldencrest Metals",
+      "best_for": "Best Prices",
+      "pros": [
+        "N/A",
+        "N/A"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Preserve Gold",
+      "best_for": "Best Products",
+      "pros": [
+        "N/A",
+        "N/A"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "American Hartford Gold",
+      "best_for": "Customer Service",
+      "pros": [
+        "Highly rated across consumer review platforms",
+        "A+ BBB Rating"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "SD Bullion",
+      "best_for": "Low Prices",
+      "pros": [
+        "A+ rating from the BBB",
+        "Offers low prices"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Monetary Gold",
+      "best_for": "N/A",
+      "pros": [
+        "A+ rating"
+      ],
+      "cons": [
+        "Small public footprint"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

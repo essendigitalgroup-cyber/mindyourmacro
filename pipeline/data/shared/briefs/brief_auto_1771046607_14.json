@@ -1,0 +1,60 @@
+{
+  "keyword": "best crypto cold storage for beginners",
+  "brief_id": "brief_202404151430",
+  "title": "The Ultimate Guide to Choosing the Best Crypto Cold Storage for Beginners",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage wallet",
+    "hardware wallet",
+    "private key management",
+    "crypto security best practices",
+    "beginner-friendly storage solutions",
+    "offline storage options",
+    "cold storage comparison"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Crypto Cold Storage",
+      "notes": "Hook: Brief overview of the importance of cold storage for crypto assets"
+    },
+    {
+      "tag": "h2",
+      "text": "What is Crypto Cold Storage?",
+      "notes": "Definition and explanation of cold storage, including types (hardware, paper, etc.)"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Do You Need Cold Storage for Your Crypto?",
+      "notes": "Macro context: Risks of not using cold storage, security benefits, and peace of mind"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose the Best Cold Storage for Beginners",
+      "notes": "Actionable steps: Factors to consider (security, ease of use, cost), popular options"
+    },
+    {
+      "tag": "h3",
+      "text": "Understanding Private Key Management",
+      "notes": "Detailed explanation of private keys, seed phrases, and recovery processes"
+    },
+    {
+      "tag": "h3",
+      "text": "Top Cold Storage Solutions for Beginners",
+      "notes": "Overview of leading hardware wallets and other beginner-friendly options"
+    },
+    {
+      "tag": "h3",
+      "text": "Best Practices for Using Cold Storage",
+      "notes": "Tips for maximizing security and minimizing risks"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions",
+      "notes": "FAQ section to capture 'People Also Ask' queries, covering common concerns and misconceptions"
+    }
+  ],
+  "data_requirement": "Table comparison of top cold storage wallets, including features (security, compatibility, price), user reviews, and ratings",
+  "voice_notes": "Use authoritative, no-nonsense tone. Focus on providing clear, actionable advice without promoting specific products. Ensure the content is comprehensive, covering both the 'what' and 'how' of crypto cold storage for beginners."
+}

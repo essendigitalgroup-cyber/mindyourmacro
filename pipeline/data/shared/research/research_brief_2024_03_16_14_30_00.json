@@ -1,0 +1,73 @@
+{
+  "category": "Bracelets",
+  "products": [
+    {
+      "name": "3 Prong Tennis Bracelet",
+      "best_for": "Elegant, classic style",
+      "pros": [
+        "Sparkling round-cut diamonds",
+        "Classic prong setting"
+      ],
+      "cons": [
+        "May be too traditional for some"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Adjustable Tennis Bracelet",
+      "best_for": "Customizable fit",
+      "pros": [
+        "Sparkling diamonds",
+        "Adjustable slider closure"
+      ],
+      "cons": [
+        "Slider may loosen over time"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Core Bracelet Stack",
+      "best_for": "Layering and versatile styling",
+      "pros": [
+        "Set of three bracelets",
+        "Includes bangle, cuff, and nail-inspired design"
+      ],
+      "cons": [
+        "Silver-tone may tarnish"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Marinero Bangle",
+      "best_for": "Nautical-inspired design",
+      "pros": [
+        "Sleek, parallel silver wires",
+        "Refined two-tone"
+      ],
+      "cons": [
+        "Gold-tone may wear off"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

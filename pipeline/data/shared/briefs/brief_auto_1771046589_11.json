@@ -1,0 +1,60 @@
+{
+  "keyword": "gold physical delivery mcx",
+  "brief_id": "brief_202402201530",
+  "title": "The Definitive Guide to Gold Physical Delivery on MCX",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "spot price",
+    "spread",
+    "liquidity",
+    "gold futures",
+    "physical settlement",
+    "mcx trading hours",
+    "gold delivery procedure"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Gold Physical Delivery on MCX",
+      "notes": "Hook to introduce the importance of understanding gold physical delivery on MCX"
+    },
+    {
+      "tag": "h2",
+      "text": "What is Gold Physical Delivery on MCX?",
+      "notes": "Explanation of the gold physical delivery process, including definitions and key terms"
+    },
+    {
+      "tag": "h2",
+      "text": "Why is Gold Physical Delivery Important in the Macro Context?",
+      "notes": "Discussion on the significance of gold physical delivery in the broader market context, including its impact on prices and trading strategies"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Optimize Gold Physical Delivery on MCX: Actionable Steps",
+      "notes": "Step-by-step guide on how to navigate the gold physical delivery process on MCX, including tips for minimizing risks and maximizing gains"
+    },
+    {
+      "tag": "h3",
+      "text": "Understanding Gold Futures Contracts and Physical Settlement",
+      "notes": "Detailed explanation of gold futures contracts, including the process of physical settlement and its implications for traders"
+    },
+    {
+      "tag": "h3",
+      "text": "Navigating MCX Trading Hours and Gold Delivery Procedure",
+      "notes": "Information on MCX trading hours, gold delivery procedures, and other critical operational details"
+    },
+    {
+      "tag": "h3",
+      "text": "Managing Risks and Opportunities in Gold Physical Delivery",
+      "notes": "Strategies for managing risks and capitalizing on opportunities in gold physical delivery, including hedging techniques and market analysis"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Gold Physical Delivery on MCX",
+      "notes": "FAQ section to address common questions and concerns about gold physical delivery on MCX, targeting 'People Also Ask' queries"
+    }
+  ],
+  "data_requirement": "Table comparing gold futures contracts with physical delivery specifications on MCX, including contract size, trading hours, and settlement procedures",
+  "voice_notes": "Use authoritative, no-nonsense tone. No fluff. Focus on providing actionable insights and comprehensive information to establish authority on the topic."
+}

@@ -1,0 +1,60 @@
+{
+  "keyword": "bitcoin vs gold vs fiat",
+  "brief_id": "brief_1643723400",
+  "title": "The Ultimate Comparison: Bitcoin vs Gold vs Fiat - A Comprehensive Guide",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "store of value",
+    "inflation hedge",
+    "market volatility",
+    "investment portfolio",
+    "cryptocurrency",
+    "precious metals",
+    "monetary policy"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to the Great Debate: Bitcoin, Gold, and Fiat",
+      "notes": "Hook readers with a brief overview of the debate's significance"
+    },
+    {
+      "tag": "h2",
+      "text": "What are Bitcoin, Gold, and Fiat: Understanding the Basics",
+      "notes": "Define each, including their histories, uses, and current roles in the economy"
+    },
+    {
+      "tag": "h2",
+      "text": "Why the Comparison Matters: Macro Context and Economic Implications",
+      "notes": "Discuss global economic trends, inflation, and the search for safe-haven assets"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose Between Bitcoin, Gold, and Fiat for Your Portfolio",
+      "notes": "Provide actionable steps and considerations for investors"
+    },
+    {
+      "tag": "h3",
+      "text": "Assessing Risk Tolerance and Investment Goals",
+      "notes": "Detail the importance of understanding personal risk tolerance and financial goals"
+    },
+    {
+      "tag": "h3",
+      "text": "Diversification Strategies for Maximum Returns",
+      "notes": "Discuss the benefits of diversifying investments across asset classes"
+    },
+    {
+      "tag": "h3",
+      "text": "The Role of Market Research and Due Diligence",
+      "notes": "Emphasize the need for thorough research before making investment decisions"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions",
+      "notes": "Capture 'People Also Ask' queries related to the comparison and investing"
+    }
+  ],
+  "data_requirement": "A comparative table analyzing the performance of Bitcoin, Gold, and Fiat over the last decade, including annual returns, volatility, and correlation coefficients.",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Ensure the content is comprehensive, well-researched, and devoid of fluff, focusing on providing valuable insights and actionable advice to readers."
+}

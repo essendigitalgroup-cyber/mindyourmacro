@@ -1,0 +1,91 @@
+{
+  "category": "retirement planning",
+  "products": [
+    {
+      "name": "Fixed Income Annuity",
+      "best_for": "Guaranteed Income",
+      "pros": [
+        "Provides guaranteed income in exchange for a lump sum investment.",
+        "Payments can be for a set period or for life.",
+        "Optional features like inflation adjustment or cash-refund guarantee."
+      ],
+      "cons": [
+        "Inflation can erode purchasing power of fixed payments."
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "Lump sum investment required",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Lifetime Annuities",
+      "best_for": "Guaranteed income throughout retirement",
+      "pros": [
+        "Provides payouts beginning on a specified date.",
+        "Payments continue for the remainder of the recipient\u2019s life."
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Managed Withdrawal Funds",
+      "best_for": "Systematic distribution strategies",
+      "pros": [
+        "Designed to make retirement savings last throughout retirement."
+      ],
+      "cons": [
+        "Doesn't guarantee lifetime payments."
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Fixed Annuity",
+      "best_for": "Guaranteed Rate of Return",
+      "pros": [
+        "Offers a guaranteed rate of return.",
+        "Pays out over a specific time period."
+      ],
+      "cons": [
+        "Inflation can eat away at the fixed amount\u2019s purchasing power."
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Variable Annuity",
+      "best_for": "Potential growth with investment options",
+      "pros": [
+        "Payout can grow over time.",
+        "Investments in mutual funds, stocks, bonds or assets."
+      ],
+      "cons": [
+        "Amount received depends on the performance of investments.",
+        "Potential cap on maximum earnings."
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

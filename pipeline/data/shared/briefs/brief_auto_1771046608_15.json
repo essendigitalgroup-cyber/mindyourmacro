@@ -1,0 +1,54 @@
+{
+  "keyword": "crypto cold storage for iphone",
+  "brief_id": "brief_1643723400",
+  "title": "The Ultimate Guide to Crypto Cold Storage for iPhone: Secure Your Assets",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage solutions",
+    "iphone crypto wallet",
+    "private key management",
+    "hardware wallet integration",
+    "mobile security best practices",
+    "crypto asset protection"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Crypto Cold Storage for iPhone",
+      "notes": "The Hook: Brief overview of the importance of cold storage for crypto assets on iPhone"
+    },
+    {
+      "tag": "h2",
+      "text": "What is Crypto Cold Storage and Why Do You Need It?",
+      "notes": "The Core 'What': Explanation of cold storage, its benefits, and why iPhone users need it"
+    },
+    {
+      "tag": "h2",
+      "text": "The Macro Context: Why Cold Storage Matters in the Crypto Landscape",
+      "notes": "The 'Why' - Macro Context: Discussion on the current state of crypto security and the role of cold storage"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Set Up Crypto Cold Storage on Your iPhone",
+      "notes": "The 'How' - Actionable Steps: Step-by-step guide on setting up cold storage solutions for iPhone"
+    },
+    {
+      "tag": "h3",
+      "text": "Choosing the Right Hardware Wallet for iPhone",
+      "notes": "Specific details on popular hardware wallets compatible with iPhone"
+    },
+    {
+      "tag": "h3",
+      "text": "Best Practices for Managing Private Keys on iPhone",
+      "notes": "Security tips for private key management"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Crypto Cold Storage for iPhone",
+      "notes": "FAQ Section to capture 'People Also Ask' queries"
+    }
+  ],
+  "data_requirement": "Table comparison of popular iPhone-compatible hardware wallets, including features, prices, and security features",
+  "voice_notes": "Use authoritative, no-nonsense tone. Focus on providing comprehensive and actionable information without fluff."
+}

@@ -1,0 +1,127 @@
+{
+  "category": "Precious Metals",
+  "products": [
+    {
+      "name": "Priority Gold",
+      "best_for": "Retirement and long-term wealth preservation through physical precious metals.",
+      "pros": [
+        "Tax-advantaged rollovers for existing IRAs and 401(k)s into physical gold and silver.",
+        "Clearly defined pricing structure, fast fulfillment, and insured delivery.",
+        "Guaranteed no-fee buyback program."
+      ],
+      "cons": [
+        "Cash purchases typically begin at approximately $10,000, while IRA accounts generally start at $25,000."
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "$10,000 for cash purchases, $25,000 for IRA accounts",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Xetra-Gold",
+      "best_for": "Cost-efficient and easily transferable gold investment.",
+      "pros": [
+        "100% backed by physical gold.",
+        "Provides a delivery claim to physical gold; each note grants the investor the right to require delivery of one gram of gold.",
+        "Tax-free profits with a holding period of more than one year (in Germany)."
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "iShares Core S&P 500 UCITS ETF USD (Dist)",
+      "best_for": "Equity, United States",
+      "pros": [
+        "Tracks the 500 largest US stocks.",
+        "Physical Replication"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "0.07% p.a.",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "JM Bullion",
+      "best_for": "Overall Gold Dealer",
+      "pros": [
+        "Top-tier product selection",
+        "Strong customer satisfaction",
+        "Competitive shipping costs and fees"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Through TDS Vaults"
+      }
+    },
+    {
+      "name": "SPDR Gold Shares (GLD)",
+      "best_for": "Liquid Gold Exposure",
+      "pros": [
+        "Largest physically backed gold ETF.",
+        "High liquidity with tight bid-ask spread.",
+        "Physically backed with gold reserves held by custodians like HSBC Bank and JPMorgan Chase Bank."
+      ],
+      "cons": [
+        "Not the cheapest gold ETF on the market."
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "Extremely tight bid-ask spread",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Money Metals Exchange",
+      "best_for": "Shipping & Storage",
+      "pros": [
+        "Insured vaults for storage.",
+        "Free shipping on orders over $199, and just a $7.97 fee for smaller orders."
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Insured Vaults"
+      }
+    },
+    {
+      "name": "Orion Metal Exchange",
+      "best_for": "Customer Service",
+      "pros": [
+        "N/A"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "Not Disclosed",
+        "spreads": "Not Disclosed",
+        "minimums": "Not Disclosed",
+        "storage": "No"
+      }
+    }
+  ]
+}

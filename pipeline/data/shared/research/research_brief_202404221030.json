@@ -1,0 +1,112 @@
+{
+  "category": "bitcoin cold storage reddit",
+  "products": [
+    {
+      "name": "Ledger Nano Flex",
+      "best_for": "Overall Crypto Hardware Wallet",
+      "pros": [
+        "Maximum protection",
+        "Versatile crypto support",
+        "Connect via Bluetooth and USB"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Safe 3",
+      "best_for": "Cold Wallet for Crypto Security",
+      "pros": [
+        "Affordable",
+        "Open-source firmware",
+        "Wide crypto coverage"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Exodus",
+      "best_for": "User-Friendly Wallet",
+      "pros": [
+        "Works across desktop, mobile, and browsers",
+        "Supports hundreds of different assets",
+        "Built-in swaps and staking"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Tangem",
+      "best_for": "Crypto Cold Wallet (Card-Shaped)",
+      "pros": [
+        "Tap-and-go card for cold storage",
+        "Secured by an EAL-certified chip",
+        "Simple self-custody"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Zengo",
+      "best_for": "Crypto Wallet for Beginners (MPC)",
+      "pros": [],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "BitBox02",
+      "best_for": "Cold Storage Simplicity",
+      "pros": [
+        "Balances simplicity with strong security defaults",
+        "Easy to use"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    },
+    {
+      "name": "Trezor Model One",
+      "best_for": "Affordable Entry Point for Cold Wallet Users",
+      "pros": [
+        "Hands-on transaction verification",
+        "PIN or passphrase entry",
+        "Small frame"
+      ],
+      "cons": [],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Physical"
+      }
+    }
+  ]
+}

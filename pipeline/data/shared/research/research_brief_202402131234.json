@@ -1,0 +1,113 @@
+{
+  "category": "Top Growth Stocks for 2026",
+  "products": [
+    {
+      "name": "Growth Stocks",
+      "best_for": "Long-term investors seeking high growth potential",
+      "pros": [
+        "Potential for high returns",
+        "Opportunity to invest in innovative companies"
+      ],
+      "cons": [
+        "Higher volatility compared to value stocks",
+        "Susceptible to macroeconomic factors like inflation and supply chain constraints"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Growth ETFs",
+      "best_for": "Diversified exposure to multiple growth companies",
+      "pros": [
+        "Instant diversification",
+        "Lower risk compared to individual stocks"
+      ],
+      "cons": [
+        "Potential for lower returns compared to individual high-growth stocks",
+        "Management fees"
+      ],
+      "pricing_data": {
+        "fees": "Expense ratios vary",
+        "spreads": "N/A",
+        "minimums": "Share price of the ETF",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "FAANG Stocks",
+      "best_for": "Exposure to leading tech companies",
+      "pros": [
+        "Strong market presence",
+        "Significant impact on the S&P 500"
+      ],
+      "cons": [
+        "Subject to industry-specific risks",
+        "High valuation"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "Share price of the individual stock",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Dividend Stocks",
+      "best_for": "Generating passive income while growing capital",
+      "pros": [
+        "Potential for steady income stream",
+        "Can provide downside protection during market downturns"
+      ],
+      "cons": [
+        "May not grow as quickly as non-dividend stocks",
+        "Dividends can be cut or suspended"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "Share price of the individual stock",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Small-Cap Stocks",
+      "best_for": "High growth potential in emerging companies",
+      "pros": [
+        "Potential for significant returns",
+        "Opportunity to invest in disruptive industries"
+      ],
+      "cons": [
+        "Higher risk compared to large-cap stocks",
+        "More volatile"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "Share price of the individual stock",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Blue Chip Stocks",
+      "best_for": "Stable and reliable investments",
+      "pros": [
+        "Consistent performance",
+        "Strong financial health"
+      ],
+      "cons": [
+        "Lower growth potential compared to growth stocks",
+        "Can be less exciting than investing in emerging companies"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "Share price of the individual stock",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "keyword": "what to do before an economic collapse",
+  "brief_id": "brief_20230916",
+  "title": "The Comprehensive Guide to Preparing for an Economic Collapse",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "economic downturn",
+    "financial preparedness",
+    "emergency funds",
+    "investment strategies",
+    "recession proofing",
+    "personal finance"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Economic Collapse Preparation",
+      "notes": "The Hook: Briefly introduce the importance of being prepared for an economic collapse"
+    },
+    {
+      "tag": "h2",
+      "text": "Understanding Economic Collapse: What You Need to Know",
+      "notes": "The Core 'What': Define what an economic collapse is, its causes, and historical examples"
+    },
+    {
+      "tag": "h2",
+      "text": "The Importance of Preparation: Why You Should Care",
+      "notes": "The 'Why' - Macro Context: Discuss the potential consequences of an economic collapse and why preparation is crucial"
+    },
+    {
+      "tag": "h2",
+      "text": "Actionable Steps to Prepare for an Economic Collapse",
+      "notes": "The 'How' - Actionable Steps: Provide practical advice on how to prepare, including budgeting, saving, and investing"
+    },
+    {
+      "tag": "h3",
+      "text": "Building an Emergency Fund",
+      "notes": "Specific details on creating an easily accessible savings fund to cover at least 6 months of living expenses"
+    },
+    {
+      "tag": "h3",
+      "text": "Diversifying Your Investments",
+      "notes": "Strategies for spreading investments to minimize risk, including stocks, bonds, and precious metals"
+    },
+    {
+      "tag": "h3",
+      "text": "Reducing Debt and Increasing Income",
+      "notes": "Tactics for decreasing financial liabilities and boosting income streams"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Preparing for an Economic Collapse",
+      "notes": "FAQ Section to capture 'People Also Ask' queries"
+    }
+  ],
+  "data_requirement": "A table comparing different investment strategies (e.g., stocks, bonds, gold) and their historical performance during economic downturns",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Provide clear, actionable advice without speculation or sensationalism."
+}

@@ -1,0 +1,60 @@
+{
+  "keyword": "bitcoin vs gold ytd",
+  "brief_id": "brief_20230916",
+  "title": "The Definitive Guide to Bitcoin vs Gold YTD: A Comprehensive Comparison",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "spot price",
+    "year-to-date performance",
+    "market volatility",
+    "investment portfolio",
+    "store of value",
+    "correlation coefficient",
+    "risk management"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Bitcoin and Gold",
+      "notes": "Brief overview of both assets"
+    },
+    {
+      "tag": "h2",
+      "text": "What is the Year-to-Date Performance of Bitcoin and Gold?",
+      "notes": "Comparison of YTD returns"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Invest in Bitcoin or Gold?",
+      "notes": "Macro context and investment thesis"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Invest in Bitcoin or Gold",
+      "notes": "Actionable steps for investment"
+    },
+    {
+      "tag": "h3",
+      "text": "Understanding Spot Price and Market Volatility",
+      "notes": "Detailed explanation of spot price and volatility"
+    },
+    {
+      "tag": "h3",
+      "text": "Building a Diversified Investment Portfolio",
+      "notes": "Strategies for diversification"
+    },
+    {
+      "tag": "h3",
+      "text": "Risk Management Strategies for Bitcoin and Gold Investments",
+      "notes": "Tips for managing risk"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions",
+      "notes": "FAQ section to capture 'People Also Ask'"
+    }
+  ],
+  "data_requirement": "A table comparing the year-to-date performance of Bitcoin and Gold, including metrics such as return percentage, volatility, and correlation coefficient",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Provide factual information and avoid promotional language. The goal is to educate and inform readers about the comparison between Bitcoin and Gold YTD."
+}

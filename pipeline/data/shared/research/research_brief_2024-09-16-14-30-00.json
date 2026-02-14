@@ -1,0 +1,112 @@
+{
+  "category": "Investment Strategies and Financial Planning for 2026",
+  "products": [
+    {
+      "name": "Pareto Investor Elite Membership",
+      "best_for": "Investors seeking advanced portfolio optimization and real-time tracking.",
+      "pros": [
+        "Access to live Pareto portfolios (Growth, Dividend, and Permanent).",
+        "Fully automated annual rebalancing and real-time portfolio dashboard."
+      ],
+      "cons": [
+        "May be expensive for some investors."
+      ],
+      "pricing_data": {
+        "fees": "$150/year",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Longer-Maturity Bonds",
+      "best_for": "Locking in higher interest rates before they fall.",
+      "pros": [
+        "Potential for higher coupons.",
+        "Benefit from Federal Reserve rate cuts."
+      ],
+      "cons": [
+        "Principal value can decline when interest rates rise.",
+        "Subject to inflation risk."
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees may apply depending on the brokerage.",
+        "spreads": "Varies depending on the bond.",
+        "minimums": "Varies depending on the bond.",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Cash Reserves (High-Yield Savings Account, Money Market Account, Short-Term CD)",
+      "best_for": "Weathering economic uncertainty and covering living expenses.",
+      "pros": [
+        "Safe and liquid.",
+        "Provides a financial cushion during market downturns."
+      ],
+      "cons": [
+        "Low returns compared to other investments.",
+        "Inflation can erode purchasing power."
+      ],
+      "pricing_data": {
+        "fees": "Typically none, but check for account maintenance fees.",
+        "spreads": "N/A",
+        "minimums": "Varies by institution.",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "High-Quality Stocks (Low Debt, Positive Earnings, Strong Cash Flow)",
+      "best_for": "Long-term growth potential and resilience.",
+      "pros": [
+        "Potential for capital appreciation.",
+        "Can provide dividend income."
+      ],
+      "cons": [
+        "Subject to market volatility.",
+        "Risk of loss of principal."
+      ],
+      "pricing_data": {
+        "fees": "Transaction fees apply depending on the brokerage.",
+        "spreads": "Varies depending on the stock.",
+        "minimums": "Varies depending on the brokerage.",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Fundamental Index Funds",
+      "best_for": "Diversified exposure to companies with strong financial metrics.",
+      "pros": [
+        "Diversification reduces risk.",
+        "Weighted by fundamental factors rather than market capitalization."
+      ],
+      "cons": [
+        "May underperform market-cap weighted indexes in certain periods.",
+        "Expense ratios can be higher than traditional index funds."
+      ],
+      "pricing_data": {
+        "fees": "Expense ratios vary by fund.",
+        "spreads": "N/A",
+        "minimums": "Varies by fund.",
+        "storage": "Digital"
+      }
+    },
+    {
+      "name": "Permanent Life Insurance Policy",
+      "best_for": "Beneficiary financial security and legacy.",
+      "pros": [
+        "Death benefit for beneficiaries.",
+        "Cash value accumulation."
+      ],
+      "cons": [
+        "Can be expensive compared to term life insurance.",
+        "May require ongoing premium payments."
+      ],
+      "pricing_data": {
+        "fees": "Varies depending on the policy.",
+        "spreads": "N/A",
+        "minimums": "Varies depending on the policy.",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

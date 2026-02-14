@@ -1,0 +1,59 @@
+{
+  "keyword": "best hardware wallet for defi",
+  "brief_id": "brief_202404161230",
+  "title": "The Definitive Guide to Choosing the Best Hardware Wallet for DeFi",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage",
+    "private key management",
+    "decentralized finance",
+    "wallet security",
+    "multi-chain support",
+    "seed phrase backup"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to DeFi Hardware Wallets",
+      "notes": "Hook readers with the importance of security in DeFi and the role of hardware wallets."
+    },
+    {
+      "tag": "h2",
+      "text": "What Makes a Hardware Wallet Suitable for DeFi?",
+      "notes": "Discuss key features such as compatibility, security, and user experience."
+    },
+    {
+      "tag": "h2",
+      "text": "Why Hardware Wallets Are Crucial for DeFi Security",
+      "notes": "Explain the risks associated with software wallets and the benefits of cold storage."
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose the Best Hardware Wallet for Your DeFi Needs",
+      "notes": "Provide actionable steps for evaluating and selecting a hardware wallet."
+    },
+    {
+      "tag": "h3",
+      "text": "Evaluating Security Features",
+      "notes": "Discuss factors like encryption, seed phrase management, and physical security."
+    },
+    {
+      "tag": "h3",
+      "text": "Assessing Compatibility and Ease of Use",
+      "notes": "Talk about the importance of multi-chain support and user-friendly interfaces."
+    },
+    {
+      "tag": "h3",
+      "text": "Considering Cost and Value",
+      "notes": "Discuss how to balance budget with the need for high-quality security features."
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About DeFi Hardware Wallets",
+      "notes": "Address common questions and concerns to capture 'People Also Ask' traffic."
+    }
+  ],
+  "data_requirement": "A comparative table of top DeFi hardware wallets, including features like price, supported chains, security features, and user reviews.",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Focus on providing valuable insights and actionable advice without fluff or promotional language."
+}

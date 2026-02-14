@@ -1,0 +1,90 @@
+{
+  "category": "Stackable Rings",
+  "products": [
+    {
+      "name": "Madness Ring Stack",
+      "best_for": "Edgy, mixed metal look",
+      "pros": [
+        "Unique three-piece design",
+        "Combines gold and silver elements"
+      ],
+      "cons": [
+        "May not suit all styles"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "High Peak Ring Set",
+      "best_for": "Bold, modern statement",
+      "pros": [
+        "Sculptural and chunky design",
+        "High-shine finish"
+      ],
+      "cons": [
+        "May be too bulky for some"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Chunky Dome Ring Set",
+      "best_for": "Statement look",
+      "pros": [
+        "Bold and sculptural rings",
+        "Modern, high-shine finish"
+      ],
+      "cons": [
+        "Design may be too overwhelming for some"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Accordion Ring",
+      "best_for": "Unique geometric pattern",
+      "pros": [
+        "Gold-plated stainless steel",
+        "Eye-catching design"
+      ],
+      "cons": [
+        "Material may not be suitable for sensitive skin"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Eternity Stack Rings",
+      "best_for": "Timeless, symbolic elegance",
+      "pros": [
+        "Classic design",
+        "Symbolic of everlasting love"
+      ],
+      "cons": [
+        "Can be expensive depending on materials used"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

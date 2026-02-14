@@ -1,0 +1,60 @@
+{
+  "keyword": "retirement savings inflation canada bmo survey",
+  "brief_id": "brief_202404161430",
+  "title": "The Definitive Guide to Protecting Your Retirement Savings from Inflation in Canada",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "retirement planning",
+    "inflation rate canada",
+    "bmo survey results",
+    "canada pension plan",
+    "registered retirement savings plan",
+    "inflation proof investments",
+    "canadian retirement landscape"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Retirement Savings and Inflation in Canada",
+      "notes": "Hook readers with a startling statistic about inflation's impact on retirement savings"
+    },
+    {
+      "tag": "h2",
+      "text": "Understanding the Impact of Inflation on Retirement Savings",
+      "notes": "Explain how inflation erodes purchasing power over time, using examples"
+    },
+    {
+      "tag": "h2",
+      "text": "The BMO Survey: Insights into Canadian Retirement Savings and Inflation",
+      "notes": "Discuss key findings from the BMO survey, focusing on perceptions of inflation risk"
+    },
+    {
+      "tag": "h2",
+      "text": "Strategies for Protecting Retirement Savings from Inflation",
+      "notes": "Offer actionable advice, including diversified investments and regular portfolio reviews"
+    },
+    {
+      "tag": "h3",
+      "text": "Diversifying Investments to Hedge Against Inflation",
+      "notes": "Detail various investment options, such as index funds and real estate"
+    },
+    {
+      "tag": "h3",
+      "text": "The Role of Registered Retirement Savings Plans (RRSPs) in Inflationary Environments",
+      "notes": "Explain how RRSPs can be optimized for inflation protection"
+    },
+    {
+      "tag": "h3",
+      "text": "Staying Informed: Monitoring Inflation and Adjusting Retirement Plans",
+      "notes": "Emphasize the importance of regular financial reviews and adjustments"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Retirement Savings and Inflation",
+      "notes": "Address common concerns and questions, using the 'People Also Ask' approach"
+    }
+  ],
+  "data_requirement": "A table comparing historical inflation rates in Canada with the performance of various investment types, including a column for average returns on RRSP investments, to illustrate the impact of inflation on retirement savings over time.",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Provide factual information with actionable steps, avoiding fluff and focusing on empowering readers to protect their retirement savings from inflation."
+}

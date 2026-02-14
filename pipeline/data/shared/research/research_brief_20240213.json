@@ -1,0 +1,125 @@
+{
+  "category": "buying gold for ira",
+  "products": [
+    {
+      "name": "Augusta Precious Metals",
+      "best_for": "Best Gold IRA Company Overall",
+      "pros": [
+        "Professional, stress-free gold IRA rollover guidance",
+        "Exceptional lifetime customer support",
+        "Strong industry reputation and transparency"
+      ],
+      "cons": [
+        "High minimum investment"
+      ],
+      "pricing_data": {
+        "fees": "$200-$250 annual",
+        "spreads": "N/A",
+        "minimums": "$50,000",
+        "storage": "Delaware Depository"
+      }
+    },
+    {
+      "name": "Goldco",
+      "best_for": "Best for Beginners",
+      "pros": [
+        "Hands-on help for first-time precious metals buyers",
+        "Reliable support and ease of setup"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "$200-$280 annual",
+        "spreads": "N/A",
+        "minimums": "$25,000",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "American Hartford Gold",
+      "best_for": "Best for Low Fees",
+      "pros": [
+        "Lower entry points",
+        "Broad metal selection",
+        "Quick and easy transactions"
+      ],
+      "cons": [
+        "Lack of transparency regarding gold prices and commissions (some customers)"
+      ],
+      "pricing_data": {
+        "fees": "$175-$225 annual",
+        "spreads": "N/A",
+        "minimums": "$10,000",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Noble Gold Investments",
+      "best_for": "Best for Educational Resources",
+      "pros": [
+        "Caters to preparedness-minded investors",
+        "Specializes in gold coin-backed IRAs"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "$250 annual",
+        "spreads": "N/A",
+        "minimums": "$20,000",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Birch Gold Group",
+      "best_for": "Best for Fee Transparency",
+      "pros": [
+        "Clear, published fee details"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "$180-$230 annual",
+        "spreads": "N/A",
+        "minimums": "$10,000",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Lear Capital",
+      "best_for": "Best for Experience",
+      "pros": [
+        "In operation since 1997"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Priority Gold",
+      "best_for": "Preferred Gold IRA Provider",
+      "pros": [
+        "Clear guidance",
+        "Rollover assistance",
+        "Secure storage coordination"
+      ],
+      "cons": [
+        "N/A"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "keyword": "bitcoin cold storage device",
+  "brief_id": "brief_202402131430",
+  "title": "The Definitive Guide to Bitcoin Cold Storage Devices: Security and Best Practices",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "cold storage security",
+    "bitcoin wallet",
+    "private key management",
+    "cryptocurrency storage solutions",
+    "hardware wallet",
+    "digital asset protection",
+    "offline storage"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Bitcoin Cold Storage",
+      "notes": "The Hook: brief overview of bitcoin and importance of secure storage"
+    },
+    {
+      "tag": "h2",
+      "text": "What is a Bitcoin Cold Storage Device?",
+      "notes": "The Core 'What': definition, explanation of how it works"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Use a Bitcoin Cold Storage Device?",
+      "notes": "The 'Why' - Macro Context: risks of hot storage, benefits of cold storage"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Choose and Use a Bitcoin Cold Storage Device",
+      "notes": "The 'How' - Actionable Steps: steps to select, set up, and use a device"
+    },
+    {
+      "tag": "h3",
+      "text": "Key Features to Consider",
+      "notes": "Specific details: security features, compatibility, user experience"
+    },
+    {
+      "tag": "h3",
+      "text": "Setting Up Your Cold Storage Device",
+      "notes": "Step-by-step guide to initializing and using the device"
+    },
+    {
+      "tag": "h3",
+      "text": "Best Practices for Cold Storage Security",
+      "notes": "Additional security measures: private key management, physical protection"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Bitcoin Cold Storage Devices",
+      "notes": "FAQ Section to capture 'People Also Ask'"
+    }
+  ],
+  "data_requirement": "Table comparison of popular bitcoin cold storage devices, including features such as security, compatibility, and price",
+  "voice_notes": "Use authoritative, no-nonsense tone. No fluff. Focus on providing clear, actionable information for readers."
+}

@@ -1,0 +1,9 @@
+CURRENT MARKET DATA (as of February 14, 2026):
+- Gold Spot: $5,022.00
+- 10-Year Yield: 4.06%
+- DXY (Dollar Index): 96.88
+- Latest CPI: 2.4%
+- M2 Money Supply: $22,411.0B
+- S&P 500: $6,836.17
+- Bitcoin (BTC): $69,845.00
+- Ethereum (ETH): $2,088.30

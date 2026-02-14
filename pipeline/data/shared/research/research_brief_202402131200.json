@@ -1,0 +1,129 @@
+{
+  "category": "Shrinkflation Examples",
+  "products": [
+    {
+      "name": "\u00c9clair Toffee",
+      "best_for": "Childhood Nostalgia",
+      "pros": [
+        "Once a premium, rich, chewy treat",
+        "Familiar and comforting taste"
+      ],
+      "cons": [
+        "Smaller size",
+        "Less creamy, downgraded quality"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Chilli Milli",
+      "best_for": "Spicy Gummy Snack",
+      "pros": [
+        "Once a generous pack with strong flavor",
+        "Soft texture"
+      ],
+      "cons": [
+        "Fewer pieces per pack",
+        "Weaker taste, cheaper texture"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Mitchell\u2019s Toffee",
+      "best_for": "Soft & Chewy Classic",
+      "pros": [
+        "Used to melt in your mouth",
+        "Classic toffee flavor"
+      ],
+      "cons": [
+        "Hard texture",
+        "Quality deterioration"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Cocomo",
+      "best_for": "Chocolate-filled Biscuits",
+      "pros": [
+        "Once abundant packs with rich chocolate filling",
+        "Satisfying chocolate biscuit"
+      ],
+      "cons": [
+        "Fewer biscuits",
+        "Thinner filling, smaller pack sizes"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Polo",
+      "best_for": "Mint Flavored Candy",
+      "pros": [
+        "Taste remains largely unchanged",
+        "Classic mint candy"
+      ],
+      "cons": [
+        "Product feels noticeably lighter",
+        "Reduced density or weight compared to earlier experiences"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Vim Soap",
+      "best_for": "Household Cleaning",
+      "pros": [
+        "Effective cleaning",
+        "Trusted brand"
+      ],
+      "cons": [
+        "Weight reduced from 155 grams to 135 grams for the same price"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    },
+    {
+      "name": "Haldiram\u2019s Aloo Bhujia",
+      "best_for": "Crunchy and Salty Snack",
+      "pros": [
+        "Popular snack",
+        "Flavorful"
+      ],
+      "cons": [
+        "Pack weight fell from 55 grams to 42 grams at the same price point"
+      ],
+      "pricing_data": {
+        "fees": "N/A",
+        "spreads": "N/A",
+        "minimums": "N/A",
+        "storage": "N/A"
+      }
+    }
+  ]
+}

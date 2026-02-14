@@ -1,0 +1,60 @@
+{
+  "keyword": "how to beat inflation with investments",
+  "brief_id": "brief_202402131430",
+  "title": "The Definitive Guide to Beating Inflation with Strategic Investments",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "inflation rate",
+    "investment portfolio",
+    "diversification strategy",
+    "asset allocation",
+    "yield curve",
+    "interest rates",
+    "hedge against inflation"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Beating Inflation",
+      "notes": "The Hook: Brief overview of inflation's impact on savings and investments"
+    },
+    {
+      "tag": "h2",
+      "text": "Understanding Inflation and Its Effects on Investments",
+      "notes": "The Core 'What': Detailed explanation of inflation, its causes, and how it affects different types of investments"
+    },
+    {
+      "tag": "h2",
+      "text": "The Importance of Beating Inflation: A Macro Context",
+      "notes": "The 'Why': Discussion on the macroeconomic context, including historical inflation rates and the importance of adapting investment strategies"
+    },
+    {
+      "tag": "h2",
+      "text": "Actionable Steps to Beat Inflation with Investments",
+      "notes": "The 'How': Practical advice on selecting inflation-resistant investments and managing portfolios"
+    },
+    {
+      "tag": "h3",
+      "text": "Diversifying Your Investment Portfolio",
+      "notes": "Specific details on asset allocation, including stocks, bonds, real estate, and commodities"
+    },
+    {
+      "tag": "h3",
+      "text": "Using Inflation-Indexed Instruments",
+      "notes": "Explanation of instruments like TIPS (Treasury Inflation-Protected Securities) and their benefits"
+    },
+    {
+      "tag": "h3",
+      "text": "Investing in Commodities and Real Assets",
+      "notes": "Discussion on investing in gold, other precious metals, and real estate as a hedge against inflation"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions About Beating Inflation",
+      "notes": "FAQ Section to capture 'People Also Ask' queries, including common misconceptions and advanced strategies"
+    }
+  ],
+  "data_requirement": "A comparative table or chart showing historical returns of different investment types (e.g., stocks, bonds, real estate, commodities) during periods of high inflation, to help illustrate the effectiveness of various strategies",
+  "voice_notes": "Use an authoritative, no-nonsense tone. Provide comprehensive, data-driven insights without fluff, focusing on actionable advice for investors looking to protect their wealth from inflation."
+}

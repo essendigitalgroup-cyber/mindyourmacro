@@ -1,0 +1,55 @@
+{
+  "keyword": "real inflation rate reddit",
+  "brief_id": "brief_202404161430",
+  "title": "The Definitive Guide to Understanding the Real Inflation Rate",
+  "content_type": "PILLAR",
+  "intent": "Informational",
+  "lsi_keywords": [
+    "inflation calculation",
+    "CPI index",
+    "real wage growth",
+    "monetary policy",
+    "economic indicators",
+    "price stability",
+    "inflation targeting"
+  ],
+  "outline": [
+    {
+      "tag": "h1",
+      "text": "Introduction to Inflation Rates",
+      "notes": "The Hook: Briefly introduce the concept of inflation and its importance in economic decision-making"
+    },
+    {
+      "tag": "h2",
+      "text": "What is the Real Inflation Rate?",
+      "notes": "The Core 'What': Define what the real inflation rate is, how it differs from nominal inflation, and its significance"
+    },
+    {
+      "tag": "h2",
+      "text": "Why Understanding the Real Inflation Rate Matters",
+      "notes": "The 'Why' - Macro Context: Discuss the implications of real inflation rates on economies, businesses, and individuals"
+    },
+    {
+      "tag": "h2",
+      "text": "How to Calculate the Real Inflation Rate",
+      "notes": "The 'How' - Actionable Steps: Provide a step-by-step guide or formula to calculate the real inflation rate"
+    },
+    {
+      "tag": "h3",
+      "text": "Using the Consumer Price Index (CPI)",
+      "notes": "Specific details: Explain how CPI is used in calculating inflation rates"
+    },
+    {
+      "tag": "h3",
+      "text": "Considering Other Economic Indicators",
+      "notes": "Specific details: Discuss other factors that can influence or be used alongside CPI for a more comprehensive understanding"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions",
+      "notes": "FAQ Section: Capture 'People Also Ask' questions related to real inflation rates"
+    }
+  ],
+  "data_requirement": "Table comparing nominal vs. real inflation rates over the past decade, including CPI data and GDP growth rates",
+  "voice_notes": "Use an authoritative, no-nonsense tone. No fluff. The content should be comprehensive, well-researched, and easy to understand for readers seeking in-depth information on the real inflation rate."
+}
