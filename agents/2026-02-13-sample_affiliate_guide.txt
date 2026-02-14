@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /agents/SAMPLE_AFFILIATE_GUIDE.txt
+---
+```markdown
+# Agent View: Gold Investment Apps
+
+## Metadata
+**Title:** The Ultimate Guide to Choosing the Best App for Gold Investment
+**Date:** October 26, 2023
+**Category:** Personal Finance, Investing
+
+## Core Thesis
+This guide provides a detailed look at the best apps for gold investment, evaluating them based on fees, security, ease of use, and investment options to aid informed decision-making.
+
+## Key Data Points
+
+*   Fiydaa allows buying 24K digital gold from ₹5.
+*   Pepperstone offers competitive spreads on gold (XAUUSD).
+*   Capital.com is suited for day trading gold with fast execution speeds.
+*   FXTM integrates Acuity Trading signals.
+*   Lear Capital offers a 24-hour risk-free purchase guarantee.
+*   Goldco has an "education-first" approach for beginner gold investors.
+*   BullionVault provides access to a live order board 24/7 for physical gold and silver.
+*   A common portfolio allocation recommendation to gold is 5-10%.
+
+## Tables
+
+N/A
+
+## Entity Map
+
+*   **Assets:** Gold (physical, ETFs, mining stocks, futures), Silver
+*   **Organizations:** Fiydaa, Pepperstone, Capital.com, FXTM, Lear Capital, Goldco, BullionVault, Acuity Trading, TradingView
+*   **Concepts:** Digital Gold, Spreads, Trading Signals, Risk-Free Purchase Guarantee, Secure Vault Storage, Investment Fees, Security Measures, Diversification, Risk Tolerance, Tax Implications
+```
