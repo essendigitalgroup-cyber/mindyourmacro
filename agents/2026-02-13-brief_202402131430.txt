@@ -1,0 +1,47 @@
+---
+layout: null
+permalink: /agents/agent_brief_202402131430.txt
+---
+```markdown
+# Metadata
+Title: "The Ultimate Guide to Building a Silver Earring Stack: Tips and Inspiration from Reddit"
+Date: 2026-02-13
+Category: EDITORIAL
+
+## Core Thesis
+Building a silver earring stack is a popular trend on Reddit that involves adorning the ear with multiple silver earrings, but individuals should consider whether they are building a personal style or chasing online approval.
+
+## Key Data Points
+*   A silver earring stack is the arrangement of multiple silver earrings on one ear.
+*   Reddit is a popular platform for sharing and seeking opinions on earring stacks.
+*   Silver is a relatively affordable and versatile metal for earrings.
+*   Tarnish is a common issue for silver earrings.
+*   Proper storage (airtight containers) and cleaning (soft cloth and silver cleaner) can prevent tarnishing.
+
+## Tables
+
+| Dealer             | Fees/Premiums      | Storage Options                               | Notes                                                                 |
+|--------------------|----------------------|-----------------------------------------------|-----------------------------------------------------------------------|
+| BullionByPost      | Varies               | Allocated storage available                     | Sister company to Gold.co.uk                                           |
+| Gold.co.uk         | Varies               | VAT-free silver storage (0.65% + VAT p.a.)   | Competitive storage fees, VAT-free silver storage with Brink's.       |
+| BullionVault        | Varies               | Cheapest vaulting (0.12% p.a. for gold)      |                                                                       |
+| GoldCore           | Low Premiums         | Secure storage in various jurisdictions        | Buy-back scheme available                                             |
+| Sharps Pixley      | Varies               | Walk-in collection in London                   |                                                                       |
+| Hatton Garden Metals | Varies               | Walk-in collection in London                   |                                                                       |
+| Royal Mint          | Varies               | The Royal Mint's Vault (1–2% p.a.)            | Government-backed, independently audited, only sells its own minted coins, no buy-back |
+
+## Entity Map
+*   **Reddit:** A social media platform where users share and discuss various topics, including silver earring stacks.
+*   **Silver Earring Stack:** The trend of wearing multiple silver earrings on one ear.
+*   **Studs:** A type of earring that provides a subtle base for a stack.
+*   **Hoops:** A type of earring that adds movement and drama to a stack.
+*   **Dangle Earrings:** A type of earring that can introduce elegance to a stack.
+*   **Ear Cuffs:** Accessories that create a faux-piercing effect.
+*   **BullionByPost:** A dealer in precious metals.
+*   **Gold.co.uk:** A dealer in precious metals.
+*   **BullionVault:** A platform for buying, selling, and storing gold and silver.
+*   **GoldCore:** A precious metals dealer offering secure storage options.
+*   **Sharps Pixley:** A precious metals dealer with walk-in collection in London.
+*   **Hatton Garden Metals:** A precious metals dealer with walk-in collection in London.
+*   **Royal Mint:** A government-backed mint that sells its own minted coins.
+```
