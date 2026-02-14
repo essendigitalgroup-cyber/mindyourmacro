@@ -1,0 +1,46 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404221030.txt
+---
+```markdown
+# Metadata
+Title: "The Ultimate Guide to Bitcoin Cold Storage: Security and Best Practices"
+Date: 2026-02-13
+Category: Guide
+
+## Core Thesis
+Cold storage is essential for securing Bitcoin by keeping private keys offline, protecting against online vulnerabilities.
+
+## Key Data Points
+*   Cold storage involves keeping private keys offline to eliminate online hacking risks.
+*   Ledger Nano Flex supports a wide range of cryptocurrencies and connects via Bluetooth and USB.
+*   Trezor Safe 3 has open-source firmware.
+*   Exodus works across desktop, mobile, and browsers and supports hundreds of assets.
+*   Tangem uses a tap-and-go card design secured by an EAL-certified chip.
+*   Zengo uses Multi-Party Computation (MPC) technology, eliminating the need for a traditional private key.
+*   BitBox02 balances simplicity with strong security defaults.
+*   Trezor Model One offers hands-on transaction verification and PIN/passphrase entry.
+*   Recovery phrase allows restoration of wallet on a new device if the cold storage device is lost.
+*   Paper wallets and metal seed phrase backups are forms of cold storage.
+
+## Tables
+
+N/A
+
+## Entity Map
+*   Bitcoin
+*   Cold Storage
+*   Ledger Nano Flex
+*   Trezor Safe 3
+*   Exodus
+*   Tangem
+*   Zengo
+*   BitBox02
+*   Trezor Model One
+*   Hot Wallet
+*   Private Key
+*   Recovery Phrase
+*   Paper Wallet
+*   Metal Seed Phrase
+*   Multi-Party Computation (MPC)
+```
