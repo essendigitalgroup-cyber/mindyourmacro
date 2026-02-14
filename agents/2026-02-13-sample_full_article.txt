@@ -1,0 +1,34 @@
+---
+layout: null
+permalink: /agents/SAMPLE_FULL_ARTICLE.txt
+---
+```markdown
+# Metadata
+Title: Gold Investment Apps: A Comprehensive Guide
+Date: 2024-07-03
+Category: Finance/Investment
+
+## Core Thesis
+Gold investment apps provide a convenient way to invest in gold, but choosing the right app requires careful consideration of security, fees, and user experience.
+
+## Key Data Points
+*   Gold is considered a "crisis commodity" and a hedge against currency devaluation.
+*   Gold investment apps allow users to buy, sell, and manage gold holdings via smartphones or tablets.
+*   Investment options include physical gold, gold ETFs, and gold mining stocks.
+*   Apps eliminate the need for physical storage and insurance.
+*   Apps offer access to market prices and trading capabilities.
+*   Monetary easing policies by central banks lead to currency devaluation and inflation.
+*   Gold tends to maintain its purchasing power during inflationary periods.
+*   Gold is a tangible asset with no counterparty risk.
+*   Security measures include two-factor authentication, encryption, and secure data storage.
+*   Fees include transaction fees, storage fees (for physical gold), and management fees.
+*   Regulation provides oversight and ensures transparency and investor protection.
+
+## Tables
+N/A
+
+## Entity Map
+*   **Assets:** Gold, Gold ETFs, Gold Mining Stocks, Fiat Currencies, Government Bonds, Corporate Securities.
+*   **Organizations:** Central Banks, Financial Authorities.
+*   **Concepts:** Inflation, Currency Devaluation, Monetary Easing, Portfolio Diversification, Risk Tolerance, Security, Regulation, User Experience, Fees.
+```
