@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404011230.txt
+---
+```markdown
+# Metadata
+Title: The Ultimate Guide to Choosing the Best Hardware Wallet for Beginners
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Choosing the right hardware wallet is crucial for securing cryptocurrency holdings against online threats in an environment of monetary devaluation.
+
+## Key Data Points
+*   Hardware wallets, also known as cold storage, offer robust defense against online threats.
+*   Ledger Nano S Plus is compact and budget-friendly.
+*   Ledger Nano S Plus requires wired USB use.
+*   Tangem Wallet uses a card-like design and NFC.
+*   Tangem Wallet requires a smartphone with NFC.
+*   Trezor Safe 5 has a touchscreen and smoother PIN entry.
+*   Trezor Safe 5 offers EAL6+ Secure Element protection.
+*   Coldcard Mk4 is a Bitcoin-only wallet.
+*   Coldcard Mk4 is designed for air-gapped environments.
+*   OneKey Pro is designed for NFTs.
+*   OneKey Pro has a shorter battery life compared to some other hardware wallets.
+*   Ledger Nano Flex supports a wide range of cryptocurrencies.
+*   Trezor Safe 3 has open-source firmware.
+*   Trezor Safe 3 lacks wireless connectivity.
+*   Recovery phrase is needed to restore wallet on a new device.
+
+## Tables
+N/A
+
+## Entity Map
+*   Ledger Nano S Plus
+*   Tangem Wallet
+*   Trezor Safe 5
+*   Coldcard Mk4
+*   OneKey Pro
+*   Ledger Nano Flex
+*   Trezor Safe 3
+*   Bitcoin
+*   NFTs
+*   Federal Reserve
+```
