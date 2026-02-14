@@ -7,15 +7,13 @@ from datetime import datetime
 # Ensure swarm package is accessible
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
+from swarm.shared.constants import (
+    REPO_ROOT, DRAFTS_DIR, AGENT_VIEWS_DIR,
+    POSTS_DIR, AGENTS_PUBLISH_DIR, slugify,
+)
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Publisher - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
-
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
-DRAFTS_DIR = os.path.join(REPO_ROOT, "data/shared/drafts")
-AGENT_VIEWS_DIR = os.path.join(REPO_ROOT, "data/shared/agent_views")
-POSTS_DIR = os.path.join(REPO_ROOT, "_posts")
-AGENTS_PUBLISH_DIR = os.path.join(REPO_ROOT, "agents")
 
 if not os.path.exists(AGENTS_PUBLISH_DIR):
     os.makedirs(AGENTS_PUBLISH_DIR)

@@ -6,14 +6,11 @@ from dotenv import load_dotenv
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from swarm.shared.swarm_sdk import SwarmAgent
+from swarm.shared.constants import DRAFTS_DIR, AGENT_VIEWS_DIR
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Encoder - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
-
-SHARED_DIR = os.path.join(os.path.dirname(__file__), "../../data/shared")
-DRAFTS_DIR = os.path.join(SHARED_DIR, "drafts")
-AGENT_VIEWS_DIR = os.path.join(SHARED_DIR, "agent_views")
 
 if not os.path.exists(AGENT_VIEWS_DIR):
     os.makedirs(AGENT_VIEWS_DIR)

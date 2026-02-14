@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from swarm.shared.swarm_sdk import SwarmAgent
+from swarm.shared.constants import CONTENT_TYPES, BRIEFS_DIR
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Strategist - %(levelname)s - %(message)s')
@@ -57,12 +58,18 @@ class StrategistAgent:
            - FAQ Section (To capture "People Also Ask")
            
         5. **Data Requirement**: Identify ONE data table/chart concept (e.g. "Table comparison of fees vs premiums").
+        6. **Content Type**: Classify as exactly ONE of: {', '.join(CONTENT_TYPES)}.
+           - NEWS: Breaking events, rate changes, price drops.
+           - PILLAR: Evergreen guides, "how to", "best of" content.
+           - EDITORIAL: Opinion, contrarian takes, market commentary.
+           - DATA: Statistics, charts, analytical reports.
         
         Return ONLY a JSON object:
         {{
             "keyword": "{keyword}",
             "brief_id": "brief_{{timestamp}}",
             "title": "...",
+            "content_type": "PILLAR|EDITORIAL|DATA|NEWS",
             "intent": "...",
             "lsi_keywords": ["...", "..."],
             "outline": [

@@ -22,9 +22,6 @@ collections:
   guides:
     output: true
     permalink: /guides/:title/
-  agents:
-    output: false
-    permalink: /agents/:title/
 
 # Defaults
 defaults:
@@ -40,11 +37,6 @@ defaults:
     values:
       layout: "guide"
       author: "Mind Your Macro"
-  - scope:
-      path: ""
-      type: "agents"
-    values:
-      layout: "agents"
 
 # Analytics (add your GA4 ID)
 google_analytics: ""

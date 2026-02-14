@@ -10,16 +10,14 @@ from dotenv import load_dotenv
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from swarm.shared.swarm_sdk import SwarmAgent
+from swarm.shared.constants import (
+    BRIEFS_DIR, RESEARCH_DIR, DRAFTS_DIR, SOUL_FILE,
+    get_categories, FORBIDDEN_PHRASES,
+)
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Orion - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
-
-SHARED_DIR = os.path.join(os.path.dirname(__file__), "../../data/shared")
-BRIEFS_DIR = os.path.join(SHARED_DIR, "briefs")
-RESEARCH_DIR = os.path.join(SHARED_DIR, "research")
-DRAFTS_DIR = os.path.join(SHARED_DIR, "drafts")
-SOUL_FILE = os.path.join(os.path.dirname(__file__), "../../data/.openclaw/SOUL.md")
 
 if not os.path.exists(DRAFTS_DIR):
     os.makedirs(DRAFTS_DIR)
@@ -215,6 +213,10 @@ INSTRUCTIONS:
         for pattern in slop_patterns:
             content = re.sub(pattern, '', content, flags=re.IGNORECASE | re.MULTILINE)
         
+        # Remove forbidden phrases from constants
+        for phrase in FORBIDDEN_PHRASES:
+            content = re.sub(re.escape(phrase), '', content, flags=re.IGNORECASE)
+        
         # Remove markdown code fences wrapping the entire output
         content = re.sub(r'^```markdown\s*\n?', '', content, flags=re.MULTILINE)
         content = re.sub(r'^```\s*\n?', '', content, flags=re.MULTILINE)
@@ -252,12 +254,19 @@ INSTRUCTIONS:
             
             if draft_content:
                 date_str = datetime.now().strftime("%Y-%m-%d")
-                # Add Front Matter
-                # Fix: Title Case for categories to ensure Jekyll compatibility
-                cat_type = brief.get('content_type', 'Analysis').title()
-                if cat_type.upper() == "PILLAR": cat_type = "Guide" # Map PILLAR to Guide
+                # Get canonical categories from constants
+                content_type = brief.get('content_type', 'PILLAR')
+                cats = get_categories(content_type)
+                cats_str = ", ".join(cats)
                 
-                front_matter = f"---\nlayout: post\ntitle: \"{brief['title']}\"\ndate: {date_str}\ncategories: [Macro, {cat_type}]\n---\n\n"
+                # Generate description from first 2 sentences of content
+                desc = draft_content.split('.')[0:2]
+                description = '. '.join(desc).strip()
+                if description and not description.endswith('.'):
+                    description += '.'
+                description = description[:200]
+                
+                front_matter = f"---\nlayout: post\ntitle: \"{brief['title']}\"\ndescription: \"{description}\"\ndate: {date_str}\ncategories: [{cats_str}]\n---\n\n"
                 
                 with open(draft_path, "w") as f:
                     f.write(front_matter + draft_content)
