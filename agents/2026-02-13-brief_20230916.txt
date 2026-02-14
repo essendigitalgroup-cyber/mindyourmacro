@@ -1,0 +1,38 @@
+---
+layout: null
+permalink: /agents/agent_brief_20230916.txt
+---
+```markdown
+# Metadata
+Title: The Ultimate Guide to Investing in Gold ETFs within an IRA: A Comprehensive Reddit Review
+Date: 2026-02-13
+Category: Macro, EDITORIAL
+
+## Core Thesis
+Investing in Gold ETFs within an IRA can serve as insurance against failures of the current monetary system, hedging against inflation and economic turmoil.
+
+## Key Data Points
+*   Gold ETFs track the price of gold, allowing exposure without physical ownership.
+*   Some Gold ETFs hold physical gold bullion, while others use derivatives like futures contracts.
+*   The primary reason to consider gold within an IRA is to insure against the failures of the current monetary system.
+*   A common rule of thumb is to allocate 5-10% of a portfolio to precious metals.
+*   Expense ratios and liquidity should be considered when selecting a Gold ETF.
+*   Gains within a traditional IRA are tax-deferred until retirement.
+
+## Tables
+
+| ETF Ticker | Company | Expense Ratio | Gold Exposure | 5-Year Annualized Return (Estimate) |
+|---|---|---|---|---|
+| GLD | State Street Global Advisors | 0.40% | Physical gold bullion | 17.42% |
+| GLDM | SPDR Gold MiniShares Trust | 0.10% | Physical gold bullion | Aligns with gold price moves |
+| IAU | BlackRock (iShares) | 0.25% | Physical gold bullion | N/A |
+| IAUM | iShares Gold Trust Micro | 0.09% | Physical gold bullion | Aligns with gold price moves |
+| OUNZ | VanEck Merk Gold ETF | 0.25% | Physical gold bullion | N/A |
+| GDX | VanEck Gold Miners ETF | 0.51% | Gold mining stocks | N/A |
+| AAAU | Goldman Sachs | 0.18% | Physical gold bullion | N/A |
+| GLTR | Aberdeen Physical Precious Metals Basket Shares ETF | 0.60% | Physical Gold, Silver, Platinum, Palladium | 16.07% |
+
+## Entity Map
+*   **Organizations:** State Street Global Advisors, SPDR Gold MiniShares Trust, BlackRock (iShares), iShares Gold Trust Micro, VanEck Merk Gold ETF, VanEck Gold Miners ETF, Goldman Sachs, Aberdeen Physical Precious Metals Basket Shares ETF, IRS
+*   **Concepts:** Gold ETFs, IRA, Self-Directed IRA, Expense Ratio, Liquidity, Physical Gold Bullion, Futures Contracts, Inflation, Monetary Expansion, Central Banks, Monetary Policy, Risk Tolerance, Asset Allocation, Precious Metals.
+```
