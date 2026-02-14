@@ -22,6 +22,8 @@ logger = logging.getLogger(__name__)
 SHARED_DIR = os.path.join(os.path.dirname(__file__), "../../data/shared")
 SEED_TOPICS_FILE = os.path.join(SHARED_DIR, "seed_topics.json")
 OUTPUT_FILE = os.path.join(SHARED_DIR, "scout_gaps.json")
+CACHE_FILE = os.path.join(SHARED_DIR, "scout_cache.json")
+CACHE_TTL_HOURS = 24
 
 class ScoutAgent:
     def __init__(self):
@@ -125,7 +127,43 @@ class ScoutAgent:
             logger.error(f"SERP check failed for {keyword}: {e}")
             return None
 
+    def _cache_is_fresh(self):
+        """Returns True if cache exists and is under CACHE_TTL_HOURS old."""
+        if not os.path.exists(CACHE_FILE):
+            return False
+        try:
+            with open(CACHE_FILE, "r") as f:
+                cache = json.load(f)
+            cached_at = datetime.fromisoformat(cache.get("cached_at", "2000-01-01"))
+            age_hours = (datetime.now() - cached_at).total_seconds() / 3600
+            if age_hours < CACHE_TTL_HOURS:
+                logger.info(f"Scout cache is {age_hours:.1f}h old (fresh). Skipping harvest.")
+                return True
+        except Exception:
+            pass
+        return False
+
+    def _write_cache(self, gaps):
+        """Writes results to cache with timestamp."""
+        cache = {
+            "cached_at": datetime.now().isoformat(),
+            "gaps": gaps,
+        }
+        with open(CACHE_FILE, "w") as f:
+            json.dump(cache, f, indent=2)
+        logger.info(f"Scout cache written ({len(gaps)} gaps).")
+
     def run(self):
+        # Check cache first
+        if self._cache_is_fresh():
+            with open(CACHE_FILE, "r") as f:
+                cache = json.load(f)
+            # Copy cached gaps to output
+            with open(OUTPUT_FILE, "w") as f:
+                json.dump(cache["gaps"], f, indent=2)
+            logger.info(f"Loaded {len(cache['gaps'])} gaps from cache.")
+            return
+
         seeds = self.load_seed_topics()
         all_gaps = []
         
@@ -145,6 +183,7 @@ class ScoutAgent:
         if all_gaps:
             with open(OUTPUT_FILE, "w") as f:
                 json.dump(all_gaps, f, indent=2)
+            self._write_cache(all_gaps)
             logger.info(f"Saved {len(all_gaps)} Verified Gaps to {OUTPUT_FILE}")
         else:
             logger.info("Run detailed. No forum-dominated gaps found.")

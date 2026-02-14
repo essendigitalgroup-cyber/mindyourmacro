@@ -134,6 +134,11 @@ class PublisherAgent:
         drafts = [f for f in os.listdir(DRAFTS_DIR) if f.endswith(".md")]
         
         for draft in drafts:
+            # Skip agent briefs - they are internal artifacts, not posts
+            if "brief" in draft:
+                logger.info(f"Skipping brief: {draft}")
+                continue
+            
             self.publish_draft(draft)
 
 if __name__ == "__main__":
