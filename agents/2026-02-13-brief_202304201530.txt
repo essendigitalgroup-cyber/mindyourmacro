@@ -9,32 +9,29 @@ Date: 2026-02-13
 Category: Macro, PILLAR
 
 ## Core Thesis
-Digital gold buying apps offer a modern way to invest in gold but require careful consideration of fees, security, and risks.
+Digital gold platforms offer convenient ways to invest in gold, but choosing the right one requires careful consideration of fees, security, and features.
 
 ## Key Data Points
-*   Digital gold buying apps allow investors to purchase, sell, and store physical gold electronically.
-*   These apps offer fractional ownership and instant liquidity.
-*   When you buy digital gold, you're buying a claim on physical gold held in custody.
-*   Gold can be a hedge against inflation and economic uncertainty.
-*   Digital gold offers convenience, liquidity, and fractional ownership.
-*   Gold prices are determined by global market forces (supply and demand).
-*   Digital gold platforms may add a premium to the spot price.
-*   Fees can include transaction fees, storage fees, and redemption fees.
-*   Secure storage involves storing gold in a secure vault insured against theft, damage, and loss, located in a politically stable jurisdiction.
-*   Segregated storage means that your gold is stored separately from other customers' gold.
-*   Counterparty risk is a significant concern; reliance on the platform to safeguard gold.
-*   Tax implications vary depending on the jurisdiction.
+*   Fiydaa: Minimum investment of ₹5; offers gold leasing.
+*   Fiydaa: Digital gold SIPs start from ₹100 per month.
+*   Paytm Gold: Minimum investment of ₹100.
+*   Amazon Pay Gold: Reported 30%+ year-over-year growth in 2025.
+*   PhonePe Gold: Minimum investment of Re. 1.
+*   BullionVault: Offers 24/7 live order board and free starting silver for new users.
 
 ## Tables
 
-| App                   | Fees                                                        | Min. Investment | Storage Options                                                        |
-| :-------------------- | :---------------------------------------------------------- | :-------------- | :--------------------------------------------------------------------- |
-| Fidelity              | 0.99% - 2.90% (buy), 0.75% - 2.00% (sell)                 | $1,000          | Third-party storage (0.25% - 1.5% annual fee)                          |
-| Interactive Brokers   | 0.007% - 0.015% (trade value) + $2 min                    | N/A             | $0.15/oz monthly (if no physical delivery)                            |
-| Jar                   | 3% GST (purchase), 2-3% Buy/Sell Spread                   | N/A             | Digital Storage                                                        |
-| Argo                  | 0.12% annual fee                                            | $5              | Royal Canadian Mint (first 6 months free)                              |
+| Platform          | Best For                                         | Pros                                                                                                                                                                                                                              | Cons                                                                                                                                                                                                                                                |
+|-------------------|---------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Fiydaa            | Lowest minimum investment and gold leasing         | Lowest minimum investment (₹5). Gold leasing available for earning returns. Flexible digital gold SIP from ₹100/month. Zero making charges.                                                                                    | May lack some of the more advanced features found on larger, more established platforms.                                                                                                                                                        |
+| Paytm Gold        | Those already comfortable with the Paytm ecosystem | Widely recognized and used platform. Easy access through the Paytm app.                                                                                                                                                            | Higher minimum investment (₹100). Limited features compared to specialized gold investment apps. Fees not specified.                                                                                                                                 |
+| Google Pay Gold   | Seamless integration for existing Google Pay users | Seamless integration with Google Pay. Convenient for existing Google Pay users.                                                                                                                                                  | Limited features compared to specialized gold investment apps. Fees not specified.                                                                                                                                                                |
+| Groww Digital Gold| Beginners seeking a user-friendly interface      | User-friendly interface. Suitable for beginners.                                                                                                                                                                                    | No gold leasing option. Fees not specified.                                                                                                                                                                                                     |
+| Amazon Pay Gold   | Convenience for Amazon users                       | Integrated within the Amazon Pay ecosystem. Easy access for existing Amazon users. Strong growth trajectory.                                                                                                                            | Potentially higher fees compared to some other platforms. Fees not specified.                                                                                                                                                                   |
+| PhonePe Gold      | Investors seeking the lowest possible entry point | Lowest minimum investment (Re. 1). Gold is insured and stored securely.                                                                                                                                                            | Users need to create a PhonePe gold account. Nominal making charges for delivery of gold in coin form.                                                                                                                                         |
+| BullionVault      | Secure vault storage and active traders           | Free starting silver. 24/7 live order board. Secure vault storage.                                                                                                                                                               | May not be suitable for beginners. Fees not specified.                                                                                                                                                                                   |
 
 ## Entity Map
-*   **Concepts**: Digital Gold, Fiat Currency, Sovereign Debt, Monetary Inflation, Portfolio Diversification, Hedging, Risk Management, Liquidity, Fractional Ownership, Secure Storage, Insurance, Segregated Storage, Counterparty Risk, Tax Implications, Wealth Preservation.
-*   **Organizations**: Fidelity, Interactive Brokers, Jar, Argo, Royal Canadian Mint.
+*   **Platforms:** Fiydaa, Paytm Gold, Google Pay Gold, Groww Digital Gold, Amazon Pay Gold, PhonePe Gold, BullionVault
+*   **Concepts:** Digital gold, gold leasing, SIP (Systematic Investment Plan), vault storage, currency devaluation, economic uncertainty
 ```
