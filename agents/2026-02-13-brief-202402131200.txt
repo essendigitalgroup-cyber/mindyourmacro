@@ -1,0 +1,43 @@
+---
+layout: null
+permalink: /agents/agent_brief_202402131200.txt
+---
+```markdown
+# Metadata
+Title: "The Comprehensive Guide to Shrinkflation Examples in Hindi: Understanding the Hidden Price Increase"
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Shrinkflation is a hidden form of inflation where the quantity or size of a product decreases while its price remains the same or increases.
+
+## Key Data Points
+*   Shrinkflation is a hidden form of inflation.
+*   Éclair toffees are smaller and less creamy than before.
+*   Chilli Milli packs contain fewer pieces with weaker flavor.
+*   Mitchell's Toffee has a harder texture and deteriorated quality.
+*   Cocomo biscuits have fewer biscuits and thinner filling.
+*   Polo feels noticeably lighter, suggesting reduced density or weight.
+*   Vim soap weight reduced from 155 grams to 135 grams for the same price.
+*   Haldiram’s Aloo Bhujia pack weight decreased from 55 grams to 42 grams at the same price.
+*   Shrinkflation is a consequence of inflationary pressures including increased costs of raw materials, manufacturing, and transportation.
+*   Central banks expanding the money supply are the root cause of currency devaluation.
+*   Shrinkflation is a symptom of the erosion of purchasing power due to monetary inflation.
+*   Debt-to-GDP ratios are soaring in many countries, including India.
+*   Shrinkflation is not illegal, but companies must accurately label the net weight or quantity.
+*   Shrinkflation disproportionately affects low-income households.
+
+## Tables
+N/A
+
+## Entity Map
+*   **Éclair Toffee:** A confectionery product affected by shrinkflation.
+*   **Chilli Milli:** A spicy gummy snack affected by shrinkflation.
+*   **Mitchell’s Toffee:** A toffee product affected by shrinkflation.
+*   **Cocomo:** A chocolate-filled biscuit product affected by shrinkflation.
+*   **Polo:** A mint-flavored candy affected by shrinkflation.
+*   **Vim Soap:** A household cleaning product affected by shrinkflation.
+*   **Haldiram’s Aloo Bhujia:** A snack product affected by shrinkflation.
+*   **Central Banks:** Institutions that expand the money supply, contributing to inflation.
+*   **India:** Country where specific examples of shrinkflation are observed.
+```
