@@ -1,0 +1,40 @@
+---
+layout: null
+permalink: /agents/agent_brief_202402131430.txt
+---
+```markdown
+# Metadata
+Title: The Definitive Guide to Beating Inflation: Strategies and Insights from Reddit
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+To combat inflation and protect wealth, this guide provides actionable strategies and investment options, drawing insights from Reddit and expert analysis.
+
+## Key Data Points
+*   Inflation erodes purchasing power and shrinks savings.
+*   Mainstream narrative often overlooks the expansion of the money supply as the root cause of inflation.
+*   Bitcoin's supply is capped at 21 million coins.
+*   Gold has historically served as a safe haven asset.
+*   Gold's steady returns in normal times are 5-10% annually.
+*   Each PAX Gold (PAXG) token represents one fine troy ounce of gold stored in Brink's vaults.
+*   iShares Gold Trust (IAU) expense ratio is 0.25%.
+*   Artificially low interest rates fuel speculative bubbles and prevent price discovery.
+
+## Tables
+
+N/A
+
+## Entity Map
+*   Bitcoin (BTC): Decentralized cryptocurrency with a limited supply.
+*   Gold: Safe haven asset and store of value.
+*   PAX Gold (PAXG): Cryptocurrency pegged to physical gold.
+*   Solana (SOL): Blockchain platform known for its speed and scalability.
+*   Ethereum (ETH): Platform for decentralized applications and smart contracts.
+*   Binance Coin (BNB): Native cryptocurrency of the Binance exchange.
+*   iShares Gold Trust (IAU): Exchange-traded fund providing exposure to gold.
+*   Reddit: Source of community insights on investment strategies.
+*   Brink's: Vaults storing physical gold backing PAXG.
+*   Ethereum: A blockchain platform.
+*   Binance: A cryptocurrency exchange.
+```
