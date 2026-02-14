@@ -1,0 +1,49 @@
+---
+layout: null
+permalink: /agents/agent_brief_202304201530.txt
+---
+```markdown
+# Metadata
+Title: The Definitive Guide to Understanding the Actual Inflation Rate in 2025
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Understanding the real inflation rate in 2025 requires looking beyond official CPI numbers and focusing on monetary policy, debt, and tangible assets.
+
+## Key Data Points
+*   Inflation is defined as the expansion of the money supply by central banks.
+*   Rising prices are a symptom of inflation.
+*   Inflation acts as a hidden tax, eroding the value of savings and income.
+*   Massive national debt acts as a fiscal headwind.
+*   Artificially low interest rates distort the market and fuel asset bubbles.
+*   Focus on real assets like gold, silver, and high-quality value equities.
+*   Minimize exposure to debt, especially variable-rate debt.
+*   Fiydaa minimum investment: ₹5.
+*   Paytm Gold minimum investment: ₹100.
+*   Amazon Pay Gold had 30%+ YoY growth in 2025.
+*   PhonePe Gold minimum investment: Re. 1.
+
+## Tables
+
+| Platform          | Best For                       | Pros                                                                                                                                                                                                                                                                                                                | Cons                                                                                                                                                                                                                              |
+| ----------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fiydaa            | Lowest minimum investment/leasing | Lowest minimum investment (₹5), gold leasing available, flexible digital gold SIP starting from ₹100/month                                                                                                                                                                                                           | May lack some advanced features.                                                                                                                                                                                  |
+| Paytm Gold        | Popular platform               | Widely recognized and used, easy access through the Paytm app.                                                                                                                                                                                                                                                        | Higher minimum investment (₹100), limited features compared to specialized gold investment apps.                                                                                                                               |
+| Google Pay Gold   | Easy access                    | Seamless integration with Google Pay, convenient for existing Google Pay users.                                                                                                                                                                                                                                        | Limited features compared to specialized gold investment apps.                                                                                                                                                   |
+| Groww Digital Gold| Good User Interface (UI)       | User-friendly interface, suitable for beginners, offering a streamlined and intuitive investment experience.                                                                                                                                                                                                           | No gold leasing option.                                                                                                                                                                                             |
+| Amazon Pay Gold   | Convenience for Amazon users   | Integrated within the Amazon Pay ecosystem, easy access for existing Amazon users, 30%+ YoY growth in 2025.                                                                                                                                                                                                          | Higher fees compared to some other platforms.                                                                                                                                                                             |
+| PhonePe Gold      | Low entry point                | Low minimum investment (Re. 1), gold is insured and stored securely.                                                                                                                                                                                                                                               | Users need to create a PhonePe gold account.                                                                                                                                                                               |
+| BullionVault      | Secure Vault Storage           | Free starting silver, 24/7 live order board.                                                                                                                                                                                                                                                                        | More complex platform, potentially less suitable for beginners.                                                                                                                                                             |
+
+## Entity Map
+*   **CPI:** Consumer Price Index
+*   **Fiydaa:** Digital gold platform
+*   **Paytm Gold:** Digital gold platform
+*   **Google Pay Gold:** Digital gold platform
+*   **Groww Digital Gold:** Digital gold platform
+*   **Amazon Pay Gold:** Digital gold platform
+*   **PhonePe Gold:** Digital gold platform
+*   **BullionVault:** Digital gold platform
+*   **Digital Gold SIP:** Systematic Investment Plan for digital gold
+```
