@@ -19,7 +19,8 @@ title: Home
       <div class="post-card-body">
         <span class="category-badge">{{ post.categories | last }}</span>
         <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-        <p>{{ post.excerpt | strip_html | truncate: 200 }}</p>
+        <p>{% if post.description %}{{ post.description | truncate: 200 }}{% else %}{{ post.excerpt | strip_html |
+          truncate: 200 }}{% endif %}</p>
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
       </div>
     </article>
@@ -37,7 +38,8 @@ title: Home
       <div class="post-card-body">
         <span class="category-badge">{{ post.categories | last }}</span>
         <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-        <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
+        <p>{% if post.description %}{{ post.description | truncate: 180 }}{% else %}{{ post.excerpt | strip_html |
+          truncate: 180 }}{% endif %}</p>
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
       </div>
     </article>
@@ -58,10 +60,9 @@ title: Home
     <div class="sidebar-section">
       <h4>Categories</h4>
       <ul>
-        <li><a href="#">Guides</a></li>
-        <li><a href="#">Editorial</a></li>
-        <li><a href="#">Data Reports</a></li>
-        <li><a href="#">News</a></li>
+        {% for category in site.categories %}
+        <li><a href="/categories/#{{ category[0] | slugify }}">{{ category[0] }} ({{ category[1].size }})</a></li>
+        {% endfor %}
       </ul>
     </div>
 

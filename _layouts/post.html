@@ -29,4 +29,45 @@ layout: default
       you. Our recommendations are based on thorough research and analysis.</p>
   </aside>
   {% endif %}
+
+  <footer class="post-footer"
+    style="margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--rule);">
+    <div style="display: flex; align-items: center; gap: var(--space-4);">
+      <div
+        style="width: 48px; height: 48px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; color: white; font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; flex-shrink: 0;">
+        M</div>
+      <div>
+        <p style="font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.25rem; color: var(--navy);">Mind Your Macro
+        </p>
+        <p style="font-size: 0.8125rem; color: var(--ink-muted); margin-bottom: 0;">Clear-eyed macroeconomic analysis
+          for investors who think for themselves.</p>
+      </div>
+    </div>
+  </footer>
 </article>
+
+<!-- JSON-LD Structured Data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  {% if page.updated %}"dateModified": "{{ page.updated | date_to_xmlschema }}",{% endif %}
+  "description": {{ page.description | default: page.excerpt | strip_html | truncate: 160 | jsonify }},
+  "author": {
+    "@type": "Organization",
+    "name": "Mind Your Macro",
+    "url": "{{ site.url }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mind Your Macro",
+    "url": "{{ site.url }}"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ page.url | absolute_url }}"
+  }
+}
+</script>

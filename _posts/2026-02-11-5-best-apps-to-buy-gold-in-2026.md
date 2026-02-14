@@ -6,6 +6,7 @@ date: 2026-02-11
 categories: [investing, gold]
 tags: [gold, precious-metals, apps, investing]
 affiliate_disclosure: true
+featured: true
 ---
 
 Gold has been a store of value for thousands of years. In 2026, buying it is easier than ever—but which app should you use?
