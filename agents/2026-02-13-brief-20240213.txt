@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /agents/agent_brief_20240213.txt
+---
+```markdown
+# Metadata
+Title: The Comprehensive Guide to Buying Gold for Your IRA: A Step-by-Step Approach
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+A gold IRA offers a way to anchor retirement savings to a tangible asset, independent of government promises, and this guide provides a step-by-step approach to setting one up.
+
+## Key Data Points
+*   Augusta Precious Metals: $200-$250 annual fees, $50,000 minimum investment, Delaware Depository storage.
+*   Goldco: $200-$280 annual fees, $25,000 minimum investment.
+*   American Hartford Gold: $175-$225 annual fees, $10,000 minimum investment.
+*   Noble Gold Investments: $250 annual fees, $20,000 minimum investment.
+*   Birch Gold Group: $180-$230 annual fees, $10,000 minimum investment.
+*   IRS requires gold in a gold IRA to be in the form of bars or coins meeting purity standards.
+*   Common examples of gold for Gold IRAs include American Gold Eagles, Canadian Gold Maple Leafs, and gold bars that are at least .995 fine.
+*   Distributions from gold IRAs are subject to ordinary income tax rates.
+
+## Tables
+
+| Company                   | Best For                         | Fees          | Spreads | Minimums | Storage             |
+| :------------------------ | :------------------------------- | :------------ | :------ | :------- | :------------------ |
+| Augusta Precious Metals   | Best Gold IRA Company Overall    | $200-$250     | N/A     | $50,000  | Delaware Depository |
+| Goldco                    | Best for Beginners               | $200-$280     | N/A     | $25,000  | N/A                 |
+| American Hartford Gold    | Best for Low Fees                | $175-$225     | N/A     | $10,000  | N/A                 |
+| Noble Gold Investments    | Best for Educational Resources   | $250          | N/A     | $20,000  | N/A                 |
+| Birch Gold Group          | Best for Fee Transparency        | $180-$230     | N/A     | $10,000  | N/A                 |
+| Lear Capital              | Best for Experience              | N/A           | N/A     | N/A      | N/A                 |
+| Priority Gold             | Preferred Gold IRA Provider      | N/A           | N/A     | N/A      | N/A                 |
+
+## Entity Map
+*   **Organizations:** Augusta Precious Metals, Goldco, American Hartford Gold, Noble Gold Investments, Birch Gold Group, Lear Capital, Priority Gold, IRS, Delaware Depository.
+*   **Concepts:** Gold IRA, Precious Metals, Inflation, Diversification, Retirement, Fees, Storage, Rollover, Distributions, Monetary Policy.
+```
