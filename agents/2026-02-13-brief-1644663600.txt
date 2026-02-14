@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /agents/agent_brief_1644663600.txt
+---
+```markdown
+# Metadata
+Title: The Ultimate Guide to Choosing the Best Hardware Wallet for Cryptocurrency Security
+Date: 2026-02-13
+Category: Guide
+
+## Core Thesis
+Choosing the right hardware wallet is essential for safeguarding cryptocurrency assets from hacks, scams, and theft by storing private keys offline.
+
+## Key Data Points
+*   Hardware wallets store private keys offline.
+*   Ledger Nano Flex supports thousands of cryptocurrencies.
+*   Ledger Nano Flex connectivity: Bluetooth, USB, and NFC.
+*   Trezor Safe 3 has open-source firmware.
+*   Tangem Wallet uses multi-party computation (MPC) technology.
+*   Coldcard Q is designed for Bitcoin security.
+*   Trezor has over 10 years of experience in the cryptocurrency security industry.
+*   Recovery seed phrase allows restoring wallet on a new device.
+
+## Tables
+
+N/A
+
+## Entity Map
+*   Ledger Nano Flex
+*   Trezor Safe 3
+*   Tangem Wallet
+*   Ledger Nano S Plus
+*   Trezor Safe 7
+*   Coldcard Q
+*   Bitcoin
+```
