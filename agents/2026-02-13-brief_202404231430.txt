@@ -1,0 +1,41 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404231430.txt
+---
+```markdown
+# Metadata
+Title: "The Comprehensive Guide to MCX Gold Physical Delivery Charges"
+Date: 2026-02-13
+Category: Macro, DATA
+
+## Core Thesis
+Understanding MCX gold physical delivery charges is crucial for profitable gold futures trading, especially during volatile periods, as these charges can significantly impact overall profitability.
+
+## Key Data Points
+*   Indian households hold an estimated 25,000 tonnes of gold.
+*   MCX gold futures contracts offer the option of physical settlement.
+*   Delivery charges cover assaying, storage, and handling costs.
+*   Larger lot sizes can potentially offer economies of scale in delivery charges.
+*   Higher trading volumes can sometimes lead to competitive pricing and potentially lower delivery charges.
+*   Supply chain disruptions or increased demand for physical gold can drive up delivery costs.
+*   Delivery charges are standardized by the exchange and generally non-negotiable.
+*   Delivery charges are applied only when a futures contract results in physical delivery.
+*   Settling the contract in cash before the delivery date avoids delivery charges.
+*   Delivery charges reduce net profit if physical delivery is chosen.
+
+## Tables
+
+| Feature                  | MCX Gold (Physical Delivery) | MCX Gold (Premiums) |
+|--------------------------|-----------------------------|-----------------------|
+| **Lot Sizes**            | Standardized (e.g., 1 kg)    | Varies                |
+| **Trading Volume Impact** | Affects Delivery Charges     | Impacts Premium Value |
+| **Delivery Charges**     | Actual Cost of Delivery     | N/A                   |
+| **Premiums**             | N/A                         | Market-Driven         |
+| **BIS Hallmarking**      | Required                    | N/A                   |
+
+## Entity Map
+*   MCX (Multi Commodity Exchange)
+*   Gold
+*   Physical Delivery Charges
+*   BIS (Bureau of Indian Standards) Hallmarking
+```
