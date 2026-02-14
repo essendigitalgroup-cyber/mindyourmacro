@@ -1,0 +1,34 @@
+---
+layout: null
+permalink: /agents/agent_brief_202404161430.txt
+---
+```markdown
+# Metadata
+Title: The Definitive Guide to Understanding the Real Inflation Rate
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+The real inflation rate, often higher than official CPI figures, erodes purchasing power due to monetary expansion, necessitating strategic asset allocation to protect wealth.
+
+## Key Data Points
+*   Commission rates for physical gold bullion via Interactive Brokers range from 0.007% to 0.015% of the trade value.
+*   Monthly storage fees for physical gold at Interactive Brokers are $0.15/ounce if physical delivery is not taken.
+*   Sovereign Gold Bonds (SGBs) pay a fixed interest rate in addition to potential gold price appreciation.
+*   A common portfolio allocation to gold is 5-15%.
+
+## Tables
+
+N/A
+
+## Entity Map
+*   CPI (Consumer Price Index)
+*   Interactive Brokers
+*   Costco
+*   Walmart
+*   COMEX Gold Futures (GC)
+*   MCX Gold Futures
+*   Sovereign Gold Bonds (SGBs)
+*   Gold ETFs (Exchange Traded Funds)
+*   Gold (Enhanced Delivery) Futures (4GC)
+```
