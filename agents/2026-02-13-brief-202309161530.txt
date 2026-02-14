@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /agents/agent_brief_202309161530.txt
+---
+```markdown
+# Metadata
+Title: "The Comprehensive Guide to Xetra Gold Physical Delivery: Understanding the Process and Benefits"
+Date: 2026-02-13
+Category: Macro, Guide
+
+## Core Thesis
+Xetra-Gold offers a unique investment avenue with the potential for physical gold delivery, providing a hedge against currency devaluation and economic uncertainty.
+
+## Key Data Points
+*   Xetra-Gold is an exchange-traded bearer note representing a claim on physical gold.
+*   Each Xetra-Gold note grants the investor the right to request delivery of one gram of gold.
+*   Xetra-Gold is 100% backed by physical gold held in custody.
+*   Profits from Xetra-Gold held for more than one year are tax-free in Germany.
+*   Cash purchases at Priority Gold typically begin at approximately $10,000, while IRA accounts generally start at $25,000.
+*   Money Metals Exchange offers free shipping on orders over $199, and a $7.97 fee for smaller orders.
+*   iShares Core S&P 500 UCITS ETF USD (Dist) fees are 0.07% p.a.
+
+## Tables
+
+N/A (No tables in the original article)
+
+## Entity Map
+*   **Xetra-Gold:** Exchange-traded bearer note representing a claim on physical gold.
+*   **SPDR Gold Shares (GLD):** Gold ETF.
+*   **Priority Gold:** Platform specializing in physical gold and silver for retirement portfolios.
+*   **JM Bullion:** Online dealer of gold bars and coins.
+*   **Money Metals Exchange:** Provider of secure storage options and affordable shipping for precious metals.
+*   **iShares Core S&P 500 UCITS ETF USD (Dist):** ETF tracking the 500 largest US stocks.
+*   **HSBC Bank:** Custodian of gold reserves for SPDR Gold Shares (GLD).
+*   **JPMorgan Chase Bank:** Custodian of gold reserves for SPDR Gold Shares (GLD).
+*   **Orion Metal Exchange:** A company focusing on customer service for gold investments.
+```
