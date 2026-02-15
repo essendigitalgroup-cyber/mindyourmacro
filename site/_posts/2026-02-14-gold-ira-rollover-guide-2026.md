@@ -5,6 +5,7 @@ description: "Don't miss out! Our 2026 Gold IRA Rollover Guide reveals urgent ta
 date: 2026-02-14
 categories: [Macro, Guide]
 author: Essen M.
+permalink: /macro/guide/gold-ira-rollover-guide-2026/
 affiliate_disclosure: true
 ---
 
