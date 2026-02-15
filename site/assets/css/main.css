@@ -230,15 +230,16 @@ a:hover {
 @media (max-width: 768px) {
   .nav-toggle-label {
     display: block;
+    margin-left: auto; /* Push hamburger to right */
   }
 
   .nav-links {
     position: fixed;
-    top: 60px;
+    top: 60px; /* Aligns with header height */
     left: 0;
     width: 100%;
     height: calc(100vh - 60px);
-    background: var(--navy);
+    background: rgba(26, 39, 68, 0.98); /* High opacity navy */
     flex-direction: column;
     padding: var(--space-6) 2rem;
     gap: var(--space-5);
@@ -247,7 +248,8 @@ a:hover {
     transform: translateY(-10px);
     transition: all 0.3s var(--ease);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 100;
+    z-index: 99; /* Below header (100) but above content */
+    overflow-y: auto; /* Allow scrolling if menu is tall */
   }
 
   .nav-links li {
@@ -270,6 +272,11 @@ a:hover {
   font-weight: 700;
   text-decoration: none;
   letter-spacing: -0.01em;
+  white-space: nowrap; /* Prevent wrapping */
+  flex-shrink: 0; /* Prevent crushing */
+  max-width: calc(100% - 60px); /* Leave room for hamburger */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .logo span {

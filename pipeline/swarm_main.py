@@ -11,7 +11,7 @@ from swarm.scout.scout import ScoutAgent
 from swarm.judge.judge import JudgeAgent
 from swarm.strategist.strategist import StrategistAgent
 from swarm.researcher.researcher import ResearcherAgent
-from swarm.orion.orion import OrionAgent
+from swarm.consultant.consultant import ConsultantAgent
 from swarm.statistician.statistician import StatisticianAgent
 from swarm.inspector.inspector import InspectorAgent
 from swarm.encoder.encoder import EncoderAgent
@@ -53,8 +53,8 @@ def run_swarm_pipeline():
     NewsAggregatorAgent().run()
     
     # Phase 5: Content Production
-    logger.info("[5/11] Executing Orion (draft writing)...")
-    OrionAgent().run()
+    logger.info("[5/11] Executing Consultant (V2 Article Production)...")
+    ConsultantAgent().run_batch()
     
     # Phase 6: Data Injection
     logger.info("[6/11] Executing Statistician (table generation)...")

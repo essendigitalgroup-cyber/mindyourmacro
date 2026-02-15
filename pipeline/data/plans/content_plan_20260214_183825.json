@@ -1,0 +1,101 @@
+{
+  "date": "2026-02-14",
+  "phase": 1,
+  "gap_analysis": {
+    "total_published": 3,
+    "clusters_missing": [
+      "Gold IRAs",
+      "Crypto IRAs",
+      "Physical Gold Buying",
+      "Inflation Hedging",
+      "Bitcoin Cold Storage",
+      "Gold & Silver Pricing"
+    ],
+    "priority_content_types_missing": [
+      11,
+      12,
+      13,
+      31,
+      8
+    ]
+  },
+  "plan": [
+    {
+      "priority": 1,
+      "content_type_number": 11,
+      "content_type_name": "Ultimate Pillar Guide",
+      "cluster": "Silver Stacking",
+      "title": "The Ultimate Silver Stacking Guide for 2026",
+      "word_count_range": "4000-7000",
+      "strategic_function": "authority",
+      "seo_gap_match": [
+        "stacking silver or gold",
+        "silver stacking vs gold"
+      ],
+      "research_available": true,
+      "vault_session": "The Ultimate Silver Stacking Guide for 2026",
+      "rationale": "Establishes topical authority in a key cluster, leverages existing research, and targets relevant 'stacking' keywords where Reddit currently ranks."
+    },
+    {
+      "priority": 2,
+      "content_type_number": 8,
+      "content_type_name": "How-to tutorials and step-by-step guides",
+      "cluster": "Gold IRAs",
+      "title": "How to Open a Gold IRA: A Step-by-Step Guide for 2026",
+      "word_count_range": "2000-3500",
+      "strategic_function": "conversion",
+      "seo_gap_match": [
+        "buying gold for ira"
+      ],
+      "research_available": false,
+      "vault_session": null,
+      "rationale": "Addresses a high-intent, bottom-of-funnel query and provides a natural framework for affiliate link integration. Fills a gap in Gold IRA content."
+    },
+    {
+      "priority": 3,
+      "content_type_number": 31,
+      "content_type_name": "FAQ Page",
+      "cluster": "Physical Gold Buying",
+      "title": "Your Questions About Buying Physical Gold, Answered",
+      "word_count_range": "2500-4500",
+      "strategic_function": "authority",
+      "seo_gap_match": [
+        "what to ask when buying gold"
+      ],
+      "research_available": false,
+      "vault_session": null,
+      "rationale": "Targets informational queries and provides concise, expert-backed answers, satisfying E-E-A-T requirements. Directly addresses a specific SEO gap related to beginner questions."
+    },
+    {
+      "priority": 4,
+      "content_type_number": 12,
+      "content_type_name": "Problem/Solution Article",
+      "cluster": "Bitcoin Cold Storage",
+      "title": "Protecting Your Crypto: A Guide to Bitcoin Cold Storage in 2026",
+      "word_count_range": "2000-3500",
+      "strategic_function": "traffic",
+      "seo_gap_match": [
+        "bitcoin cold storage device",
+        "best crypto cold storage for beginners"
+      ],
+      "research_available": false,
+      "vault_session": null,
+      "rationale": "Taps into growing interest in crypto security and addresses common user pain points. Captures top-of-funnel traffic related to cold storage solutions."
+    },
+    {
+      "priority": 5,
+      "content_type_number": 13,
+      "content_type_name": "Definition / Explainer",
+      "cluster": "Gold & Silver Pricing",
+      "title": "Xetra Gold Physical Delivery: What Investors Need to Know",
+      "word_count_range": "1800-2800",
+      "strategic_function": "traffic",
+      "seo_gap_match": [
+        "xetra gold physical delivery"
+      ],
+      "research_available": false,
+      "vault_session": null,
+      "rationale": "Provides a clear explanation of a specific investment product and addresses user queries about physical delivery. Fills a gap in niche terminology and product information."
+    }
+  ]
+}

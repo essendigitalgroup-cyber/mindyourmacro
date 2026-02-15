@@ -29,29 +29,23 @@ class PublisherAgent:
         # Clean up filename for Jekyll (YYYY-MM-DD-slug.md)
         date_prefix = datetime.now().strftime("%Y-%m-%d")
         
-        # Remove "draft_" and extension first
+        # --- Extract Slug from Title (SEO Perfection) ---
         slug = filename.replace("draft_", "").replace(".md", "").lower()
-        
-        # URL decode (in case of %E2%80%99 etc)
-        import urllib.parse
-        slug = urllib.parse.unquote(slug)
-        
-        # Replace spaces and underscores with hyphens
-        slug = slug.replace(" ", "-").replace("_", "-")
-        
-        # Remove all non-alphanumeric chars (except hyphens)
-        import re
-        slug = re.sub(r'[^a-z0-9-]', '', slug)
-        
-        # Collapse multiple hyphens
-        slug = re.sub(r'-+', '-', slug).strip('-')
-        
-        clean_name = f"{slug}.md"
-        
-        if not clean_name.startswith(date_prefix):
-            final_post_filename = f"{date_prefix}-{clean_name}"
+        try:
+            with open(src_path, "r") as f:
+                lines = f.readlines()
+                for line in lines:
+                    if line.startswith("title:"):
+                        title_val = line.split(":", 1)[1].strip().strip('"')
+                        slug = slugify(title_val)
+                        break
+        except Exception as e:
+            logger.warning(f"Could not extract title for slug, falling back to ID: {e}")
+
+        if not slug.startswith(date_prefix):
+            final_post_filename = f"{date_prefix}-{slug}.md"
         else:
-            final_post_filename = clean_name
+            final_post_filename = slug + ".md"
 
         dest_post_path = os.path.join(POSTS_DIR, final_post_filename)
         

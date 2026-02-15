@@ -1,0 +1,149 @@
+{
+  "main_article": "The Ultimate Silver Stacking Guide for 2026",
+  "vault_date": "2026-02-14",
+  "spinoffs": [
+    {
+      "priority": 1,
+      "content_type_number": 12,
+      "content_type_name": "What Is Explainer",
+      "title": "What is Silver's Role in the Green Energy Revolution?",
+      "cluster": "Silver Investing",
+      "word_count_range": "1200-2500",
+      "strategic_function": "authority",
+      "key_data_from_vault": [
+        "Silver's use in photovoltaics.",
+        "The increase in demand due to renewable energy deployment.",
+        "The impact of solar panel installations on silver demand."
+      ],
+      "target_keywords": [
+        "silver green energy",
+        "silver photovoltaics",
+        "silver solar panels"
+      ],
+      "rationale": "Explains the growing importance of silver in renewable energy technologies, focusing on its use in solar panels and other green tech applications.  Differentiates from the main stacking guide by focusing on a specific demand driver."
+    },
+    {
+      "priority": 2,
+      "content_type_number": 31,
+      "content_type_name": "FAQ Hub Page",
+      "title": "Silver Market Investing: Your Top Questions Answered",
+      "cluster": "Silver Investing",
+      "word_count_range": "2000-5000",
+      "strategic_function": "traffic",
+      "key_data_from_vault": [
+        "Projected market size of USD 61.79 billion by 2035.",
+        "CAGR of 5.91% from 2026 to 2035.",
+        "Discussion of investment opportunities like recycling refiners and PV paste producers."
+      ],
+      "target_keywords": [
+        "silver investing faq",
+        "silver market questions",
+        "investing in silver guide"
+      ],
+      "rationale": "A comprehensive FAQ addressing common questions about investing in the silver market. Leverages various data points from the vault to provide informative answers, attracting traffic and establishing authority."
+    },
+    {
+      "priority": 3,
+      "content_type_number": 24,
+      "content_type_name": "Statistics Roundup",
+      "title": "Silver Market in 2026: 15+ Key Stats for Investors",
+      "cluster": "Silver Market Analysis",
+      "word_count_range": "3000-6000",
+      "strategic_function": "backlinks",
+      "key_data_from_vault": [
+        "Silver market size valued at USD 43.77 billion in 2025 and expected to reach USD 46.36 billion by 2026.",
+        "Projected market size of USD 61.79 billion by 2035.",
+        "CAGR of 5.91% from 2026 to 2035.",
+        "Impact of Digital Transformation & Data Analytics on sector growth (31%).",
+        "Impact of ESG Integration & Sustainability on sector investment (40% boost)."
+      ],
+      "target_keywords": [
+        "silver market stats",
+        "silver investment statistics",
+        "silver market data 2026"
+      ],
+      "rationale": "A detailed compilation of key statistics related to the silver market, providing valuable data points for investors and researchers.  Serves as a linkable asset due to its comprehensive data."
+    },
+    {
+      "priority": 4,
+      "content_type_number": 26,
+      "content_type_name": "Historical Analysis",
+      "title": "Silver Price Volatility: A Historical Perspective (2020-2026)",
+      "cluster": "Silver Price Analysis",
+      "word_count_range": "2500-5000",
+      "strategic_function": "backlinks",
+      "key_data_from_vault": [
+        "Historical trends from 2020 through 2025.",
+        "Reference to silver reaching $88 per ounce in January 2026.",
+        "Mention of the 'flash crash' in late January 2026 and subsequent recovery."
+      ],
+      "target_keywords": [
+        "silver price history",
+        "silver volatility analysis",
+        "silver price trends"
+      ],
+      "rationale": "Analyzes past silver price movements and market events to understand current volatility and potential future trends. The historical perspective makes it a strong candidate for backlinks."
+    },
+    {
+      "priority": 5,
+      "content_type_number": 28,
+      "content_type_name": "Scenario / What-If Analysis",
+      "title": "What If the Fed Loses Credibility? Silver's Potential Upside",
+      "cluster": "Silver Market Analysis",
+      "word_count_range": "2000-4000",
+      "strategic_function": "authority",
+      "key_data_from_vault": [
+        "Reference to 'Federal Reserve Credibility Shock & the Silver Repricing Cycle'.",
+        "Silver reaching a record $88 per ounce on January 13, 2026, driven by political pressure on the Federal Reserve.",
+        "Discussion of geopolitical tensions and AI infrastructure demand impacting silver prices."
+      ],
+      "target_keywords": [
+        "fed credibility silver",
+        "silver price forecast",
+        "silver inflation hedge"
+      ],
+      "rationale": "Explores how potential loss of confidence in the Federal Reserve could impact silver prices, examining potential scenarios and their effects.  Demonstrates expertise and provides unique market insights."
+    },
+    {
+      "priority": 6,
+      "content_type_number": 17,
+      "content_type_name": "Myth-Busting Article",
+      "title": "Silver Investing Myths: 5 Common Misconceptions Debunked",
+      "cluster": "Silver Investing",
+      "word_count_range": "1500-2500",
+      "strategic_function": "authority",
+      "key_data_from_vault": [
+        "Investor perceptions of silver as a safe haven asset.",
+        "The reality of silver's industrial demand driving prices.",
+        "Addressing misconceptions about silver supply and recycling."
+      ],
+      "target_keywords": [
+        "silver investing myths",
+        "is silver a good investment",
+        "silver market truths"
+      ],
+      "rationale": "Addresses and debunks common misconceptions about silver investing, providing clarity and accurate information to potential investors. Builds trust by correcting misinformation."
+    },
+    {
+      "priority": 7,
+      "content_type_number": 6,
+      "content_type_name": "Fee Audit / Hidden Cost Expos\u00e9",
+      "title": "The Hidden Costs of Silver Investing: A 2026 Fee Audit",
+      "cluster": "Silver Investing",
+      "word_count_range": "2000-3500",
+      "strategic_function": "conversion",
+      "key_data_from_vault": [
+        "Insight that 'over 60% of new mining projects will involve precious metals royalty companies for risk mitigation.'",
+        "Mention of 'Commodity Price Fluctuations' and 'Regulatory Changes' as significant challenges.",
+        "The importance of 'adaptive agreements' with royalty companies."
+      ],
+      "target_keywords": [
+        "silver investing fees",
+        "hidden costs silver",
+        "silver storage fees",
+        "silver dealer fees"
+      ],
+      "rationale": "Exposes potential hidden costs associated with silver investment, providing a detailed fee audit to help investors make informed decisions. Drives conversions by highlighting potential pitfalls and promoting transparent dealers."
+    }
+  ]
+}

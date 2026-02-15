@@ -1,0 +1,95 @@
+{
+  "date": "2026-02-14",
+  "phase": 1,
+  "gap_analysis": {
+    "total_published": 3,
+    "clusters_missing": [
+      "Gold IRAs",
+      "Crypto IRAs",
+      "Physical Gold Buying",
+      "Inflation Hedging",
+      "Bitcoin Cold Storage"
+    ],
+    "priority_content_types_missing": [
+      11,
+      12,
+      13,
+      31,
+      8
+    ]
+  },
+  "plan": [
+    {
+      "priority": 1,
+      "content_type_number": 11,
+      "content_type_name": "Ultimate Pillar Guide",
+      "cluster": "Silver Stacking",
+      "title": "The Ultimate Silver Stacking Guide for 2026",
+      "word_count_range": "4000-7000",
+      "strategic_function": "authority",
+      "seo_gap_match": [
+        "stacking silver or gold",
+        "silver stacking vs gold"
+      ],
+      "research_available": false,
+      "rationale": "Establish topical authority in a key cluster. Targets multiple 'stacking' keywords. Phase 1 priority."
+    },
+    {
+      "priority": 2,
+      "content_type_number": 12,
+      "content_type_name": "Beginner's Guide",
+      "cluster": "Gold IRAs",
+      "title": "Gold IRAs: A Beginner's Guide to Investing in Gold for Retirement",
+      "word_count_range": "3000-5000",
+      "strategic_function": "traffic",
+      "seo_gap_match": [
+        "buying gold for ira",
+        "gold and silver ira reddit"
+      ],
+      "research_available": false,
+      "rationale": "Addresses a fundamental question for new investors. Phase 1 priority. Capitalizes on 'buying gold for ira' search interest."
+    },
+    {
+      "priority": 3,
+      "content_type_number": 13,
+      "content_type_name": "FAQ Page",
+      "cluster": "Physical Gold Buying",
+      "title": "Your Questions About Buying Physical Gold Answered",
+      "word_count_range": "2500-4000",
+      "strategic_function": "authority",
+      "seo_gap_match": [
+        "what to ask when buying gold"
+      ],
+      "research_available": false,
+      "rationale": "Comprehensive FAQ builds trust and answers common queries. Phase 1 priority. Directly addresses 'what to ask' questions."
+    },
+    {
+      "priority": 4,
+      "content_type_number": 31,
+      "content_type_name": "Regulation Explainer",
+      "cluster": "Gold IRAs",
+      "title": "Gold IRA Regulations: What Investors Need to Know in 2026",
+      "word_count_range": "2000-3500",
+      "strategic_function": "authority",
+      "seo_gap_match": [],
+      "research_available": false,
+      "rationale": "Addresses YMYL requirements by explaining the regulatory framework around gold IRAs. Phase 1 priority."
+    },
+    {
+      "priority": 5,
+      "content_type_number": 8,
+      "content_type_name": "How-to tutorials and step-by-step guides",
+      "cluster": "Bitcoin Cold Storage",
+      "title": "How to Set Up Bitcoin Cold Storage: A Step-by-Step Guide for Beginners",
+      "word_count_range": "2000-3500",
+      "strategic_function": "traffic",
+      "seo_gap_match": [
+        "bitcoin cold storage device",
+        "best crypto cold storage for beginners",
+        "bitcoin cold storage reddit"
+      ],
+      "research_available": false,
+      "rationale": "Taps into growing interest in secure crypto storage. Phase 1 priority. Targets beginner-focused keywords."
+    }
+  ]
+}

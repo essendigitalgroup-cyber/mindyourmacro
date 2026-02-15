@@ -45,36 +45,40 @@ class StrategistAgent:
         Your Goal: Create a content brief that will crush the competition by covering the topic with AUTHORITY and DEPTH.
         
         Requirements:
-        1. **Title**: Click-worthy, authoritative, non-clickbait (e.g. "The Definitive Guide to...").
-        2. **User Intent**: define if it's Informational, Transactional, or Commercial.
-        3. **Semantic Clusters**: List 5-7 LSI keywords that MUST be included (e.g. "spot price", "spread", "liquidity").
-        4. **Structure**:
-           - H1
-           - Introduction (The Hook)
-           - H2 (The Core "What")
-           - H2 (The "Why" - Macro Context)
-           - H2 (The "How" - Actionable Steps)
-           - H3s (Specific details)
-           - FAQ Section (To capture "People Also Ask")
+        1. **Title**: Click-worthy, authoritative, non-clickbait.
+        2. **User Intent**: Informational, Transactional, or Commercial.
+        3. **Semantic Clusters**: List 5-7 LSI keywords.
+        4. **Structure (Query-Driven)**:
+           - **H1**: Main Target Keyword
+           - **Introduction**: The Hook + TL;DR Summary (Must include 2 specific data points, e.g. limits/dates).
+           - **H2s**: MUST match "People Also Ask" (PAA) queries.
+           - **CRITICAL ANTI-REDUNDANCY**: Do NOT create separate headers for "Tax Rules" and "IRS Regulations". Consolidate them into a single "Regulatory Deep Dive" section.
+           - **H3s**: Specific sub-questions.
+           - **Components**: 
+             - `comparison_table`: MUST be placed immediately after the Regulatory/Tax section (approx Section 3). NOTES MUST LIST 5 SPECIFIC COMPETITORS to compare (e.g. "Compare fees for Augusta, Goldco, Birch Gold, Noble Gold, AHG").
+             - `cta_box`: Place near the conclusion.
            
-        5. **Data Requirement**: Identify ONE data table/chart concept (e.g. "Table comparison of fees vs premiums").
-        6. **Content Type**: Classify as exactly ONE of: {', '.join(CONTENT_TYPES)}.
-           - NEWS: Breaking events, rate changes, price drops.
-           - PILLAR: Evergreen guides, "how to", "best of" content.
-           - EDITORIAL: Opinion, contrarian takes, market commentary.
-           - DATA: Statistics, charts, analytical reports.
+        5. **Conversion Architecture**:
+           - Identify a primary affiliate partner (e.g. Augusta Precious Metals) if relevant.
+           - Identify 2-3 internal link topics (e.g. "Gold IRA Guide", "Inflation Hedging").
+        
+        6. **Content Type**: Classify as one of: {', '.join(CONTENT_TYPES)}.
         
         Return ONLY a JSON object:
         {{
             "keyword": "{keyword}",
             "brief_id": "brief_{{timestamp}}",
             "title": "...",
-            "content_type": "PILLAR|EDITORIAL|DATA|NEWS",
+            "content_type": "PILLAR",
             "intent": "...",
+            "tldr_summary": "High-level summary of the investment thesis...",
+            "primary_affiliate": "Augusta Precious Metals",
+            "internal_links": ["Gold IRA Guide", "Inflation Hedge"],
             "lsi_keywords": ["...", "..."],
             "outline": [
-                {{ "tag": "h2", "text": "...", "notes": "..." }},
-                {{ "tag": "h3", "text": "...", "notes": "..." }}
+                {{ "tag": "h2", "text": "Is Silver Good for 2026?", "notes": "Focus on PAA query" }},
+                {{ "tag": "component", "type": "cta_box", "text": "Download Free Gold IRA Guide", "notes": "Place after section 2" }},
+                {{ "tag": "component", "type": "comparison_table", "text": "Compare Silver Dealers", "notes": "Comparison need" }}
             ],
             "data_requirement": "Description of data table needed",
             "voice_notes": "Use authoritative, no-nonsense tone. No fluff."
