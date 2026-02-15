@@ -1,0 +1,29 @@
+{
+    "rules": {
+        "RMD Penalty": {
+            "value": "25% (reduced from 50% by SECURE 2.0 Act)",
+            "citation": "SECURE 2.0 Act of 2022",
+            "effective_year": "2023+"
+        },
+        "RMD Age": {
+            "value": "73 (rising to 75 in 2033)",
+            "citation": "SECURE 2.0 Act"
+        },
+        "IRA Contribution Limit (2024/2025)": {
+            "value": "$7,000 (plus $1,000 catch-up for age 50+)",
+            "citation": "IRS Notice 2023-75"
+        },
+        "IRA Contribution Limit (2026 Estimate)": {
+            "value": "$7,000 to $7,500 (Check IRS inflation adjustments)",
+            "citation": "IRS Inflation Adjustments"
+        },
+        "Gold Purity Requirement": {
+            "value": "99.5% (except American Gold Eagles at 91.67%)",
+            "citation": "IRS Section 408(m)"
+        },
+        "Silver Purity Requirement": {
+            "value": "99.9%",
+            "citation": "IRS Section 408(m)"
+        }
+    }
+}

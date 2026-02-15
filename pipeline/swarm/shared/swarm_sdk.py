@@ -60,7 +60,7 @@ class SwarmAgent:
             )
             logger.info(f"Initialized agent: {self.agent_name} using model: {self.model_id}")
 
-    def think(self, prompt: str, system_message: str = "You are a helpful AI assistant.") -> str:
+    def think(self, prompt: str, system_message: str = "You are a helpful AI assistant.", temperature: float = 0.7) -> str:
         """
         Execute a completion request to the assigned model or return mock data.
         """
@@ -99,7 +99,7 @@ class SwarmAgent:
                     {"role": "user", "content": prompt}
                 ],
                 max_tokens=8192,
-                temperature=0.7,
+                temperature=temperature,
             )
             
             response_content = completion.choices[0].message.content

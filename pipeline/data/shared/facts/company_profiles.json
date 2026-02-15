@@ -1,0 +1,63 @@
+{
+    "companies": {
+        "augusta_precious_metals": {
+            "name": "Augusta Precious Metals",
+            "setup_fee": "$50",
+            "annual_fee": "$100 (Custodian) + $100 (Storage)",
+            "minimum_investment": "$50,000",
+            "rating": "4.9/5",
+            "bbb_rating": "A+",
+            "primary_offer": "web conference with Harvard-trained economists",
+            "source": "investopedia.com",
+            "last_verified": "2026-02-14"
+        },
+        "goldco": {
+            "name": "Goldco",
+            "setup_fee": "$50",
+            "annual_fee": "$100 (Non-Segregated) or $150 (Segregated)",
+            "minimum_investment": "$25,000",
+            "rating": "4.8/5",
+            "bbb_rating": "A+",
+            "primary_offer": "Up to 10% back in free silver",
+            "source": "retirementliving.com",
+            "last_verified": "2026-02-14"
+        },
+        "american_hartford_gold": {
+            "name": "American Hartford Gold",
+            "setup_fee": "$0",
+            "annual_fee": "$180 (Storage + Maintenance)",
+            "minimum_investment": "$10,000",
+            "rating": "4.9/5",
+            "bbb_rating": "A+",
+            "primary_offer": "Price Match Guarantee",
+            "source": "consumeraffairs.com",
+            "last_verified": "2026-02-14"
+        },
+        "birch_gold_group": {
+            "name": "Birch Gold Group",
+            "setup_fee": "$50",
+            "annual_fee": "$180",
+            "minimum_investment": "$10,000",
+            "rating": "4.7/5",
+            "bbb_rating": "A+",
+            "primary_offer": "Detailed educational kit",
+            "source": "trustpilot.com",
+            "last_verified": "2026-02-14"
+        },
+        "noble_gold": {
+            "name": "Noble Gold Investments",
+            "setup_fee": "$80",
+            "annual_fee": "$150",
+            "minimum_investment": "$20,000",
+            "rating": "4.8/5",
+            "bbb_rating": "A+",
+            "primary_offer": "Royal Survival Packs",
+            "source": "raremetalblog.com",
+            "last_verified": "2026-02-14"
+        }
+    },
+    "metadata": {
+        "last_updated": "2026-02-14",
+        "verified_by": "ResearcherAgent"
+    }
+}

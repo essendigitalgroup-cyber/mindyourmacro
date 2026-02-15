@@ -26,6 +26,7 @@ class ConsultantAgent:
                     self.soul_content = f.read()
         except Exception as e:
             logger.warning(f"Could not load SOUL.md: {e}")
+        self.canonical_facts = ""
             
     def analyze_market_health(self, industry, context):
         """1/ The Consultant Framework - Report Mode"""
@@ -186,12 +187,69 @@ class ConsultantAgent:
             logger.error(f"Outline generation failed: {e}")
             return None
 
-    def write_report_section(self, topic, section_data, research_data, context_memory=None):
-        """Writes a single detailed section of the report."""
+    def _extract_covered_topics(self, content):
+        """Extracts key concepts covered in a section to update the ledger."""
+        prompt = f"""
+        Analyze the following text and list the KEY CONCEPTS, DEFINITIONS, or RULES that were explained in detail.
+        Focus on nouns and specific production rules (e.g. "60-day rule", "UBTI tax", "99.5% purity").
+        
+        TEXT:
+        {content[:4000]}
+        
+        OUTPUT:
+        A comma-separated list of concepts only. Example: "60-day rule, direct rollover, commingled storage"
+        """
+        try:
+            response = self.agent.think(prompt, system_message="Topic Extractor")
+            return [t.strip() for t in response.split(',') if t.strip()]
+        except Exception:
+            return []
+
+    def refine_content(self, content, topics_covered, section_title):
+        """Contextual Engineering: Reviewer Loop to catch redundancy."""
+        topics_str = ", ".join(topics_covered) if topics_covered else "None"
+        
+        prompt = f"""
+        You are a Senior Editor. 
+        Your job is to POLISH and DEDUPLICATE this draft section.
+        
+        SECTION TITLE: {section_title}
+        
+        CONTEXT (ALREADY COVERED TOPICS):
+        [{topics_str}]
+        
+        CRITICAL TASK:
+        1. **Check for Redundancy:** If the text explains a topic from the list above (e.g. "60-day rule"), DELETE the explanation. Replace it with a brief callback like "As discussed in the previous section...".
+        2. **Improve Flow:** Ensure high-agency, punchy prose. Remove "In conclusion" or "In this section".
+        3. **Fix Hallucinations:** If you see disjointed facts, smooth them out.
+        
+        DRAFT TEXT:
+        {content}
+        
+        OUTPUT:
+        The polished, ready-to-publish text only.
+        """
+        try:
+            # Low temperature for editing
+            refined = self.agent.think(prompt, system_message="Senior Editor", temperature=0.2)
+            if len(refined) < 100: # Safety check if model fails/returns empty
+                logger.warning(f"Refiner returned too short text for {section_title}. Using original.")
+                return content
+            return refined
+        except Exception as e:
+            logger.error(f"Refinement failed: {e}")
+            return content
+
+    def write_report_section(self, section_data, research_data, state, context_memory=None):
+        """Writes a single detailed section of the report using ArticleState."""
         
         # Use passed memory or internal memory
         memory = context_memory if context_memory else self.context_memory
         anti_redundancy_prompt = memory.get_anti_redundancy_instructions()
+        
+        topics_covered = state.get('topics_covered', [])
+        topics_str = ", ".join(topics_covered) if topics_covered else "None"
+        canonical_facts = state.get('canonical_facts', "")
         
         prompt = f"""
         You are an Expert Macro-Economic Analyst (The "Trusted Analyst").
@@ -201,11 +259,33 @@ class ConsultantAgent:
         
         SECTION: {section_data['title']}
         GOAL: {section_data['description']}
-        USER INTENT: {section_data.get('intent', 'Informational')}
-        STRATEGIC VOICE: {section_data.get('voice_notes', 'Authoritative')}
+        USER INTENT: {state.get('metadata', {}).get('intent', 'Informational')}
+        STRATEGIC VOICE: {state.get('metadata', {}).get('voice', 'Authoritative')}
         
         RESEARCH DATA FOR THIS SECTION:
         {research_data}
+        
+        CANONICAL DATA (SINGLE SOURCE OF TRUTH):
+        The following data is FACTUAL and MUST override any other source for fees/limits:
+        {canonical_facts}
+        
+        CANONICAL RULES (REGULATORY TRUTH):
+        The following rules are FACTUAL. Do NOT hallucinate differing values:
+        {self.canonical_rules}
+        
+        SCAFFOLD LEDGER (ALREADY COVERED):
+        The following concepts have ALREADY been explained in previous sections:
+        [{topics_str}]
+        
+        CRITICAL INSTRUCTION:
+        - **DO NOT RE-EXPLAIN** any concept in the Verified Ledger above.
+        - If you must mention them, use a callback: "As noted previously, the 60-day rule applies..." or "Recall that..."
+        - Focus 100% on NEW information specific to THIS section.
+        
+        FEE POLICY (ANTI-SPY):
+        - UNLESS this section is explicitly titled "Fee Comparison" or "Costs", **DO NOT list granular dollar amounts** for specific companies (e.g. "Augusta charges $50").
+        - Instead, say "Fees are competitive (see Fee Section below)" or similar.
+        - We want to avoid listing "$50 setup" in 5 different sections.
         
         MANDATORY INSTRUCTION:
         - **HYPERLINK EVERY STATISTIC using Markdown:** `[Value](Source URL)`.
@@ -213,7 +293,7 @@ class ConsultantAgent:
         - Example: "Silver deficit reached [194 Moz](https://silverinstitute.org/report) in 2024."
         - FAIL TO LINK = FAIL THE TASK.
         
-        ANTI-REDUNDANCY INSTRUCTIONS (CRITICAL):
+        ANTI-REDUNDANCY INSTRUCTIONS:
         {anti_redundancy_prompt}
         - **Consolidated Protocol:** Do NOT include a "Capital Preservation Protocol" or "Conclusion" in this section. We will add a master protocol at the end of the article.
         - **Focus:** Stick strictly to the section topic.
@@ -229,17 +309,40 @@ class ConsultantAgent:
         OUTPUT:
         The section content only. No conversational filler.
         """
-        try:
-            content = self.agent.think(prompt, system_message="Expert Report Writer")
-            
-            # Post-writing: Register to memory
-            if content:
-                memory.add_section(section_data['title'], content)
+        # Reviewer Loop (Self-Evaluation)
+        from pipeline.swarm.reviewer.reviewer import ReviewerAgent
+        reviewer = ReviewerAgent()
+        
+        current_prompt = prompt
+        
+        for attempt in range(2): # Max 2 attempts
+            try:
+                content = self.agent.think(current_prompt, system_message="Expert Report Writer")
                 
-            return content
-        except Exception as e:
-            logger.error(f"Section writing failed: {e}")
-            return f"Error writing section: {section_data['title']}"
+                # Review Step
+                review = reviewer.review_section(content, section_data['title'], topics_covered, self.canonical_rules)
+                
+                if review.get("status") == "APPROVED":
+                    logger.info(f"✅ Section '{section_data['title']}' APPROVED by Reviewer.")
+                    break
+                else:
+                    feedback = review.get("feedback", "Improve quality.")
+                    logger.warning(f"❌ Section REJECTED (Attempt {attempt+1}): {feedback}")
+                    current_prompt = prompt + f"\n\nPREVIOUS DRAFT REJECTED. CRITICAL FEEDBACK (FIX THIS): {feedback}"
+                    
+            except Exception as e:
+                logger.error(f"Section writing failed: {e}")
+                return f"Error writing section: {section_data['title']}"
+
+        # Post-writing: Refine (Double check)
+        if content:
+             content = self.refine_content(content, topics_covered, section_data['title'])
+        
+        # Post-writing: Register to memory
+        if content:
+            memory.add_section(section_data['title'], content)
+            
+        return content
 
     def _generate_meta_description(self, content):
         """Generates a high-CTR SEO meta description (max 155 chars)."""
@@ -284,6 +387,30 @@ class ConsultantAgent:
             if not sections:
                 logger.warning(f"No sections found in brief {brief_id}")
                 return None
+            
+            # 2b. Load Canonical Data (Companies + Rules)
+            try:
+                base_dir = os.path.dirname(BRIEFS_DIR)
+                facts_path = os.path.join(base_dir, "facts", "company_profiles.json")
+                rules_path = os.path.join(base_dir, "facts", "rules.json")
+                
+                if os.path.exists(facts_path):
+                    with open(facts_path, 'r') as f:
+                        facts_data = json.load(f)
+                    self.canonical_facts = json.dumps(facts_data.get("companies", {}), indent=2)
+                    logger.info("✅ Loaded Canonical Company Data")
+                
+                if os.path.exists(rules_path):
+                    with open(rules_path, 'r') as f:
+                        rules_data = json.load(f)
+                    self.canonical_rules = json.dumps(rules_data, indent=2)
+                    logger.info("✅ Loaded Canonical Rules")
+                else:
+                    self.canonical_rules = ""
+                    logger.warning(f"Canonical rules not found at {rules_path}")
+                    
+            except Exception as e:
+                logger.error(f"Failed to load canonical data: {e}")
 
             # 3. Execution Loop
             # Prepare V3 Quality Header (E-E-A-T + TL;DR)
@@ -305,26 +432,43 @@ class ConsultantAgent:
             # Reset memory for new article
             self.context_memory = ContentContext() 
             
+            # Initialize State (LangGraph Pattern)
+            from pipeline.swarm.memory.state import ArticleState
+            state: ArticleState = {
+                "topic": topic,
+                "brief_id": brief_id,
+                "sections": [],
+                "topics_covered": [],
+                "canonical_facts": self.canonical_facts,
+                "errors": [],
+                "metadata": {
+                    "intent": brief.get('intent', 'Informational'),
+                    "voice": brief.get('voice_notes', 'Authoritative')
+                }
+            }
+            
             # Dynamic import to avoid circular dependency at module level if any
             from swarm.researcher.researcher import ResearcherAgent
             researcher = ResearcherAgent()
             
-            # Extract Global Strategy
-            intent = brief.get('intent', 'Informational')
-            voice = brief.get('voice_notes', 'Authoritative')
-            
             for i, sec in enumerate(sections):
                 logger.info(f"Processing Section {i+1}/{len(sections)}: {sec['title']}")
-                
-                # Passthrough Strategy
-                sec['intent'] = intent
-                sec['voice_notes'] = voice
                 
                 # Research (with Vault check inside)
                 context = researcher.research_section(topic, sec['title'])
                 
-                # Write
-                content = self.write_report_section(topic, sec, context)
+                # Write with State Awareness
+                # Note: write_report_section handles refinement and memory addition
+                content = self.write_report_section(sec, context, state)
+                
+                # Update State Ledger
+                new_topics = self._extract_covered_topics(content)
+                state['topics_covered'].extend(new_topics)
+                state['topics_covered'] = list(set(state['topics_covered']))
+                
+                # Update Section List
+                state['sections'].append({"title": sec['title'], "content": content})
+                
                 full_content += f"\\n\\n{content}\\n"
                 
             # 3b. Inject Data Placeholder if needed
@@ -361,6 +505,25 @@ class ConsultantAgent:
                 full_content += "\n"
 
             # 4. Final Polish & Save
+            # Holistic Edit (The "Editor-in-Chief" Pass)
+            from pipeline.swarm.editor.editor import HolisticEditorAgent
+            from pipeline.swarm.verifier.verifier import VerifierAgent
+            
+            editor = HolisticEditorAgent()
+            verifier = VerifierAgent()
+            
+            logger.info("✍️ Running Holistic Editor Pass...")
+            full_content = editor.edit_draft(full_content, metadata=state['metadata'])
+            
+            logger.info("🛡️ Running Fact Verification Pass...")
+            full_content = verifier.verify_and_correct(full_content)
+            
+            # Visual Enhancement (The "Art Director" Pass)
+            from pipeline.swarm.visuals.director import VisualsDirectorAgent
+            director = VisualsDirectorAgent()
+            logger.info("🎨 Running Visual Enhancement Pass...")
+            full_content = director.enhance_content(full_content)
+
             # Generate SEO Data
             meta_desc = self._generate_meta_description(full_content)
             date_str = datetime.now().strftime("%Y-%m-%d")

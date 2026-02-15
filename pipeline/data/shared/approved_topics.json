@@ -1,8 +1,32 @@
 [
   {
+    "keyword": "Emergency Gold Update",
+    "gap_id": "news_gold_spike_2026",
+    "competitor_ranking": "News Spike",
+    "search_volume": 50000
+  },
+  {
     "keyword": "Gold IRA Rollover Guide 2026",
     "gap_id": "gold_ira_roll_2026",
     "competitor_ranking": "High competition, low quality content. Users ask 'Tax rules' and 'Fees'.",
+    "search_volume": 12000
+  },
+  {
+    "keyword": "Silver IRA Rules 2026",
+    "gap_id": "silver_ira_rules_2026",
+    "competitor_ranking": "Competitors Weak",
+    "search_volume": 8000
+  },
+  {
+    "keyword": "Home Storage Gold IRA Legal",
+    "gap_id": "home_storage_gold_ira",
+    "competitor_ranking": "Competitors Weak",
+    "search_volume": 5000
+  },
+  {
+    "keyword": "Gold vs Bitcoin Recession Proof",
+    "gap_id": "gold_vs_bitcoin_recession",
+    "competitor_ranking": "Competitors Weak",
     "search_volume": 12000
   }
 ]

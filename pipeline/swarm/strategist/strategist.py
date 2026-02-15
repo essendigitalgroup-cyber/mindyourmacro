@@ -52,10 +52,15 @@ class StrategistAgent:
            - **H1**: Main Target Keyword
            - **Introduction**: The Hook + TL;DR Summary (Must include 2 specific data points, e.g. limits/dates).
            - **H2s**: MUST match "People Also Ask" (PAA) queries.
-           - **CRITICAL ANTI-REDUNDANCY**: Do NOT create separate headers for "Tax Rules" and "IRS Regulations". Consolidate them into a single "Regulatory Deep Dive" section.
+           - **CRITICAL ANTI-REDUNDANCY**: 
+             - **MERGE** "Tax Rules", "IRS Regulations", "Penalties", and "Rollover Rules" into a SINGLE comprehensive section titled **"Regulatory Framework & Tax Rules"**.
+             - **NEGATIVE CONSTRAINT**: You are FORBIDDEN from creating separate sections for "Tax Rules" and "IRS Regulations". If you do, you fail.
+           - **MANDATORY SECTION**:
+             - Create a dedicated H2 section titled **"Fee Comparison & Costs"** (approx Section 3).
+             - Inside this section, include the `comparison_table` component.
            - **H3s**: Specific sub-questions.
            - **Components**: 
-             - `comparison_table`: MUST be placed immediately after the Regulatory/Tax section (approx Section 3). NOTES MUST LIST 5 SPECIFIC COMPETITORS to compare (e.g. "Compare fees for Augusta, Goldco, Birch Gold, Noble Gold, AHG").
+             - `comparison_table`: Must be inside the Fee Section. NOTES MUST LIST 5 SPECIFIC COMPETITORS.
              - `cta_box`: Place near the conclusion.
            
         5. **Conversion Architecture**:

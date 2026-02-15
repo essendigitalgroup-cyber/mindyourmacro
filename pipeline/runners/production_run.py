@@ -13,6 +13,8 @@ from pipeline.swarm.statistician.statistician import StatisticianAgent
 from pipeline.swarm.link_injector.link_injector import LinkInjector
 from pipeline.swarm.publisher.publisher import PublisherAgent
 
+
+
 # Setup Logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -41,6 +43,7 @@ def main():
     statistician = StatisticianAgent()
     injector = LinkInjector()
     publisher = PublisherAgent()
+
 
     for i, topic in enumerate(topics):
         keyword = topic['keyword']
@@ -86,6 +89,8 @@ def main():
                 logger.error(f"❌ Brief missing for {gap_id}, cannot write draft.")
                 continue
 
+
+
         # Step 3: Statistician
         # Statistician scans ALL drafts. We can run it once per loop or once at end.
         # Running per loop is safer for incremental progress.
@@ -102,7 +107,21 @@ def main():
             logger.info(f"✅ Published {draft_filename}")
         else:
             logger.error(f"❌ Failed to publish {draft_filename}")
+
+        # Step 6: Repurposer (Derivative Content)
+        # Import here to avoid circular dependencies if any
+        from pipeline.swarm.repurposer.repurposer import RepurposerAgent
+        repurposer = RepurposerAgent()
         
+        logger.info("Running Repurposer...")
+        try:
+            with open(draft_path, 'r') as f:
+                final_content = f.read()
+            slug = draft_filename.replace(".md", "")
+            repurposer.repurpose_content(final_content, slug)
+        except Exception as e:
+            logger.error(f"Repurposing failed for {draft_filename}: {e}")
+
     logger.info("🎉 PRODUCTION RUN COMPLETE")
 
 if __name__ == "__main__":
