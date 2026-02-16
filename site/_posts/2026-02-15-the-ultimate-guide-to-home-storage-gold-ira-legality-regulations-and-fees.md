@@ -13,7 +13,6 @@ affiliate_disclosure: true
     <p><strong>Transparency Disclosure:</strong> Mind Your Macro is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no cost to you. <a href="/affiliate-disclosure/">Learn more</a>.</p>
 </div>
 
-```markdown
 # The Ultimate Guide to Home Storage Gold IRA: Legality, Regulations, and Fees
 
 <div class="article-meta">
@@ -245,7 +244,7 @@ Secure storage is paramount. IRS-approved depositories must carry all-risk insur
 
 ### Segregation Options
 
-Depositories typically offer different segregation options:
+Depositories typically differenct segregation options:
 
 *   **Fully Segregated:** The investor's specific coins/bars are kept separate.
 *   **Non-Segregated:** The investor's metals are mixed with others of the same type.

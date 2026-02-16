@@ -76,7 +76,7 @@ class VerifierAgent:
                 logger.warning("Verifier reduced content by >20%. Possible error. Reverting.")
                 return content
                 
-            return corrected_content
+            return self.agent.clean_markdown(corrected_content)
         except Exception as e:
             logger.error(f"Verification failed: {e}")
             return content

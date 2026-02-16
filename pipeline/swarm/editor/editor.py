@@ -48,7 +48,7 @@ class HolisticEditorAgent:
                 logger.warning("Editor reduced content by >30%. Possible error. Reverting to draft.")
                 return full_content
                 
-            return edited_content
+            return self.agent.clean_markdown(edited_content)
         except Exception as e:
             logger.error(f"Holistic edit failed: {e}")
             return full_content

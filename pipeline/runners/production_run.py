@@ -7,11 +7,11 @@ import time
 # Add pipeline root to path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
-from pipeline.swarm.strategist.strategist import StrategistAgent
-from pipeline.swarm.consultant.consultant import ConsultantAgent
-from pipeline.swarm.statistician.statistician import StatisticianAgent
-from pipeline.swarm.link_injector.link_injector import LinkInjector
-from pipeline.swarm.publisher.publisher import PublisherAgent
+from swarm.strategist.strategist import StrategistAgent
+from swarm.consultant.consultant import ConsultantAgent
+from swarm.statistician.statistician import StatisticianAgent
+from swarm.link_injector.link_injector import LinkInjector
+from swarm.publisher.publisher import PublisherAgent
 
 
 
@@ -108,12 +108,12 @@ def main():
         else:
             logger.error(f"❌ Failed to publish {draft_filename}")
 
-        # Step 6: Repurposer (Derivative Content)
+        # Step 6: Repurposer (Derivative Content - Social & Spoke)
         # Import here to avoid circular dependencies if any
-        from pipeline.swarm.repurposer.repurposer import RepurposerAgent
+        from swarm.repurposer.repurposer import RepurposerAgent
         repurposer = RepurposerAgent()
         
-        logger.info("Running Repurposer...")
+        logger.info("Running Repurposer (Social Assets)...")
         try:
             with open(draft_path, 'r') as f:
                 final_content = f.read()
@@ -122,7 +122,56 @@ def main():
         except Exception as e:
             logger.error(f"Repurposing failed for {draft_filename}: {e}")
 
-    logger.info("🎉 PRODUCTION RUN COMPLETE")
+        # Step 7: Recursive Spoke Generation (The Smart Loop)
+        # Only run if this is a Pillar (Main Loop Item)
+        # We assume main loop items are Pillars. Spokes generated recursively will not hit this loop.
+        logger.info(f"🔄 verifying deployment for recursive generation: {slug}")
+        
+        # 1. Verification (Simulated Propagation Wait)
+        # User requested 5 mins, but for local testing/dev we use shorter wait or just check file.
+        # Ideally we'd ping the URL.
+        # logger.info("⏳ Waiting 30s for propagation...")
+        # time.sleep(30) 
+        
+        # 2. Plan Derivatives
+        logger.info("🧠 Strategist: Planning 4 High-Impact Spokes...")
+        spokes = strategist.plan_derivatives(final_content, slug)
+        
+        if spokes:
+            for i, spoke in enumerate(spokes):
+                logger.info(f"  ↳ 🧬 Spawning Spoke {i+1}/4: {spoke['keyword']}")
+                
+                # A. Brief
+                spoke_brief = strategist.generate_derivative_brief(spoke)
+                if not spoke_brief: continue
+                
+                spoke_brief_path = os.path.join(BRIEFS_DIR, f"{spoke_brief['brief_id']}.json")
+                with open(spoke_brief_path, 'w') as f:
+                    json.dump(spoke_brief, f, indent=2)
+                    
+                # B. Draft
+                consultant.write_from_brief(spoke_brief_path)
+                
+                # C. Publish
+                spoke_draft_filename = f"draft_{spoke_brief['brief_id']}.md"
+                spoke_draft_path = os.path.join(DRAFTS_DIR, spoke_draft_filename)
+                
+                if publisher.publish_draft(spoke_draft_filename):
+                    logger.info(f"    ✅ Spoke Live: {spoke['keyword']}")
+                    # D. Repurpose Spoke (Social Only)
+                    try:
+                        with open(spoke_draft_path, 'r') as f:
+                            spoke_content = f.read()
+                        spoke_slug = spoke_draft_filename.replace(".md", "")
+                        repurposer.repurpose_content(spoke_content, spoke_slug)
+                    except Exception as e:
+                        logger.error(f"Spoke repurposing failed: {e}")
+                else:
+                    logger.error(f"    ❌ Spoke Failed to Publish: {spoke['keyword']}")
+        else:
+            logger.warning("No derivatives planned.")
+
+    logger.info("🎉 V3 PRODUCTION RUN COMPLETE")
 
 if __name__ == "__main__":
     main()

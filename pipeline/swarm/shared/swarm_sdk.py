@@ -1,5 +1,6 @@
 import os
 import logging
+import re
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -59,6 +60,20 @@ class SwarmAgent:
                 api_key=self.api_key,
             )
             logger.info(f"Initialized agent: {self.agent_name} using model: {self.model_id}")
+
+    def clean_markdown(self, text: str) -> str:
+        """
+        Strips triple backtick wrappers (e.g., ```markdown ... ```) from LLM responses.
+        """
+        if not text:
+            return text
+            
+        # Remove ```markdown and ``` tags
+        cleaned = re.sub(r'^```markdown\s*', '', text, flags=re.IGNORECASE)
+        cleaned = re.sub(r'^```\w*\s*', '', cleaned)
+        cleaned = re.sub(r'\s*```$', '', cleaned)
+        
+        return cleaned.strip()
 
     def think(self, prompt: str, system_message: str = "You are a helpful AI assistant.", temperature: float = 0.7) -> str:
         """

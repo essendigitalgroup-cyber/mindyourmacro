@@ -181,7 +181,7 @@ class ConsultantAgent:
         """
         try:
             response = self.agent.think(prompt, system_message="Report Planner. JSON Only.")
-            cleaned = response.replace("```json", "").replace("```", "").strip()
+            cleaned = self.agent.clean_markdown(response)
             return json.loads(cleaned)
         except Exception as e:
             logger.error(f"Outline generation failed: {e}")
@@ -235,7 +235,7 @@ class ConsultantAgent:
             if len(refined) < 100: # Safety check if model fails/returns empty
                 logger.warning(f"Refiner returned too short text for {section_title}. Using original.")
                 return content
-            return refined
+            return self.agent.clean_markdown(refined)
         except Exception as e:
             logger.error(f"Refinement failed: {e}")
             return content
@@ -264,6 +264,10 @@ class ConsultantAgent:
         
         RESEARCH DATA FOR THIS SECTION:
         {research_data}
+        
+        SOURCE PILLAR CONTENT (SINGLE SOURCE OF TRUTH):
+        The following text is from the parent guide. You MUST be factually consistent with it:
+        {state.get('source_pillar_content', 'No pillar context provided.')}
         
         CANONICAL DATA (SINGLE SOURCE OF TRUTH):
         The following data is FACTUAL and MUST override any other source for fees/limits:
@@ -310,7 +314,7 @@ class ConsultantAgent:
         The section content only. No conversational filler.
         """
         # Reviewer Loop (Self-Evaluation)
-        from pipeline.swarm.reviewer.reviewer import ReviewerAgent
+        from swarm.reviewer.reviewer import ReviewerAgent
         reviewer = ReviewerAgent()
         
         current_prompt = prompt
@@ -318,6 +322,7 @@ class ConsultantAgent:
         for attempt in range(2): # Max 2 attempts
             try:
                 content = self.agent.think(current_prompt, system_message="Expert Report Writer")
+                content = self.agent.clean_markdown(content)
                 
                 # Review Step
                 review = reviewer.review_section(content, section_data['title'], topics_covered, self.canonical_rules)
@@ -433,13 +438,14 @@ class ConsultantAgent:
             self.context_memory = ContentContext() 
             
             # Initialize State (LangGraph Pattern)
-            from pipeline.swarm.memory.state import ArticleState
+            from swarm.memory.state import ArticleState
             state: ArticleState = {
                 "topic": topic,
                 "brief_id": brief_id,
                 "sections": [],
                 "topics_covered": [],
                 "canonical_facts": self.canonical_facts,
+                "source_pillar_content": brief.get('source_pillar_content', ''),
                 "errors": [],
                 "metadata": {
                     "intent": brief.get('intent', 'Informational'),
@@ -491,7 +497,7 @@ class ConsultantAgent:
             """
             try:
                 protocol_content = self.agent.think(protocol_prompt)
-                full_content += f"\n\n{protocol_content}\n"
+                full_content += f"\n\n{self.agent.clean_markdown(protocol_content)}\n"
             except Exception as e:
                 logger.error(f"Protocol generation failed: {e}")
 
@@ -506,8 +512,8 @@ class ConsultantAgent:
 
             # 4. Final Polish & Save
             # Holistic Edit (The "Editor-in-Chief" Pass)
-            from pipeline.swarm.editor.editor import HolisticEditorAgent
-            from pipeline.swarm.verifier.verifier import VerifierAgent
+            from swarm.editor.editor import HolisticEditorAgent
+            from swarm.verifier.verifier import VerifierAgent
             
             editor = HolisticEditorAgent()
             verifier = VerifierAgent()
@@ -519,7 +525,7 @@ class ConsultantAgent:
             full_content = verifier.verify_and_correct(full_content)
             
             # Visual Enhancement (The "Art Director" Pass)
-            from pipeline.swarm.visuals.director import VisualsDirectorAgent
+            from swarm.visuals.director import VisualsDirectorAgent
             director = VisualsDirectorAgent()
             logger.info("🎨 Running Visual Enhancement Pass...")
             full_content = director.enhance_content(full_content)

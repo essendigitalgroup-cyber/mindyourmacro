@@ -24,79 +24,122 @@ class StrategistAgent:
     def __init__(self):
         self.agent = SwarmAgent("Strategist")
         
-    def generate_brief(self, topic_data):
+    def get_pillar_content(self, slug):
+        """Finds and reads the pillar article content by slug."""
+        for filename in os.listdir(POSTS_DIR):
+            if slug in filename:
+                path = os.path.join(POSTS_DIR, filename)
+                with open(path, "r") as f:
+                    return f.read()
+        return None
+
+    def generate_derivative_brief(self, deriv_data):
         """
-        Generates a High-Macro Content Brief.
-        Scope:
-        1. Semantic Clustering (LSI keywords)
-        2. Header Structure (H1, H2, H3)
-        3. User Intent Profile
-        4. Internal Linking Targets
+        Generates a brief for a derivative (spoke) article using a pillar as the Source of Truth.
         """
-        keyword = topic_data['keyword']
-        gap_data = topic_data.get('competitor_ranking', 'No specific competitor data')
+        keyword = deriv_data['keyword']
+        tax_id = deriv_data['taxonomy_id']
+        pillar_slug = deriv_data['pillar_slug']
         
+        pillar_content = self.get_pillar_content(pillar_slug)
+        if not pillar_content:
+            logger.error(f"Pillar not found for slug: {pillar_slug}")
+            return None
+
         prompt = f"""
-        You are The Strategist. You are an elite SEO architect building the blueprint for a "High-Macro" article.
+        You are The Strategist. You are splintering a Pillar Article into a high-impact "Spoke" article.
         
         Target Keyword: "{keyword}"
-        Market Context: {gap_data}
+        Taxonomy Type: {tax_id} (Refer to CONTENT_TAXONOMY.md format)
+        Source of Truth (Pillar):
+        ---
+        {pillar_content[:10000]}
+        ---
         
-        Your Goal: Create a content brief that will crush the competition by covering the topic with AUTHORITY and DEPTH.
+        Your Goal: Create a surgical content brief for this specific derivative piece.
         
         Requirements:
-        1. **Title**: Click-worthy, authoritative, non-clickbait.
-        2. **User Intent**: Informational, Transactional, or Commercial.
-        3. **Semantic Clusters**: List 5-7 LSI keywords.
-        4. **Structure (Query-Driven)**:
-           - **H1**: Main Target Keyword
-           - **Introduction**: The Hook + TL;DR Summary (Must include 2 specific data points, e.g. limits/dates).
-           - **H2s**: MUST match "People Also Ask" (PAA) queries.
-           - **CRITICAL ANTI-REDUNDANCY**: 
-             - **MERGE** "Tax Rules", "IRS Regulations", "Penalties", and "Rollover Rules" into a SINGLE comprehensive section titled **"Regulatory Framework & Tax Rules"**.
-             - **NEGATIVE CONSTRAINT**: You are FORBIDDEN from creating separate sections for "Tax Rules" and "IRS Regulations". If you do, you fail.
-           - **MANDATORY SECTION**:
-             - Create a dedicated H2 section titled **"Fee Comparison & Costs"** (approx Section 3).
-             - Inside this section, include the `comparison_table` component.
-           - **H3s**: Specific sub-questions.
-           - **Components**: 
-             - `comparison_table`: Must be inside the Fee Section. NOTES MUST LIST 5 SPECIFIC COMPETITORS.
-             - `cta_box`: Place near the conclusion.
-           
-        5. **Conversion Architecture**:
-           - Identify a primary affiliate partner (e.g. Augusta Precious Metals) if relevant.
-           - Identify 2-3 internal link topics (e.g. "Gold IRA Guide", "Inflation Hedging").
+        1. **Factual Alignment**: You MUST NOT contradict any data in the Pillar content.
+        2. **Surgical Focus**: Focus ONLY on the specific sub-niche of "{keyword}". 
+        3. **Section Limit**: Use exactly 4-5 total sections (H2/H3).
+        4. **Negative Constraint**: Do NOT include generic background (e.g., "What is a Gold IRA?", "Eligible Accounts", "How to open an account") if it was already in the pillar. Assume the reader has already read the pillar.
+        5. **Link-Back**: MUST include a link back to the Pillar slug: {pillar_slug}.
         
-        6. **Content Type**: Classify as one of: {', '.join(CONTENT_TYPES)}.
+        Structure Guidelines: 
+           - Type #12 (What-Is): Definition-first, snippet-optimized, deep comparisons.
+           - Type #8 (How-To): Numbered steps, tactical, nuanced tips.
+           - Type #31 (FAQ): Q&A format, tackling obscure edge cases.
+           - Type #17 (Myth): Conflict/Resolution, high authority.
         
         Return ONLY a JSON object:
         {{
             "keyword": "{keyword}",
-            "brief_id": "brief_{{timestamp}}",
+            "brief_id": "brief_{tax_id.replace('#', '')}_{{timestamp}}",
             "title": "...",
-            "content_type": "PILLAR",
-            "intent": "...",
-            "tldr_summary": "High-level summary of the investment thesis...",
-            "primary_affiliate": "Augusta Precious Metals",
-            "internal_links": ["Gold IRA Guide", "Inflation Hedge"],
+            "content_type": "EDITORIAL",
+            "intent": "Informational",
+            "tldr_summary": "...",
+            "internal_links": ["{pillar_slug}"],
+            "source_pillar_content": "The full text of the pillar article for writing context...",
             "lsi_keywords": ["...", "..."],
             "outline": [
-                {{ "tag": "h2", "text": "Is Silver Good for 2026?", "notes": "Focus on PAA query" }},
-                {{ "tag": "component", "type": "cta_box", "text": "Download Free Gold IRA Guide", "notes": "Place after section 2" }},
-                {{ "tag": "component", "type": "comparison_table", "text": "Compare Silver Dealers", "notes": "Comparison need" }}
+                {{ "tag": "h2", "text": "...", "notes": "..." }},
+                ...
             ],
-            "data_requirement": "Description of data table needed",
-            "voice_notes": "Use authoritative, no-nonsense tone. No fluff."
+            "data_requirement": "...",
+            "voice_notes": "..."
         }}
         """
         
         try:
-            response = self.agent.think(prompt, system_message="You are the SEO Architect.")
+            response = self.agent.think(prompt, system_message="You are the SEO Architect Splintering Pillars.")
+            cleaned = response.replace("```json", "").replace("```", "").strip()
+            brief = json.loads(cleaned)
+            # Inject full content into the brief object for the writer
+            brief['source_pillar_content'] = pillar_content
+            return brief
+        except Exception as e:
+            logger.error(f"Derivative brief generation failed for {keyword}: {e}")
+            return None
+
+
+    def plan_derivatives(self, pillar_content, pillar_slug):
+        """
+        Analyzes the Pillar Article and identifies 4 high-impact 'Spoke' topics.
+        """
+        prompt = f"""
+        You are The Strategist. You have just published a massive 'Pillar Article'.
+        Now you need to plan 4 surgical 'Spoke Articles' to support it.
+
+        Pillar Content Snippet:
+        ---
+        {pillar_content[:15000]}
+        ---
+
+        Your Goal: Identify exactly 4 derivative topics that drill deeper into specific sections of this pillar.
+        
+        Rules:
+        1. **Gap Filling**: Pick topics that were mentioned but not fully explored in the Pilllar.
+        2. **Taxonomy Alignment**: Use the following types:
+           - #12 (Definition/What-Is)
+           - #8 (How-To/Tutorial)
+           - #19 (Compliance/Rules)
+           - #17 (Myth-Busting)
+        3. **No Cannibalization**: Do NOT suggest a topic that is just a synonym for the Pillar Title.
+        
+        Return JSON List:
+        [
+            {{ "keyword": "...", "taxonomy_id": "#12", "pillar_slug": "{pillar_slug}" }},
+            ...
+        ]
+        """
+        try:
+            response = self.agent.think(prompt, system_message="Strategist. JSON Only.")
             cleaned = response.replace("```json", "").replace("```", "").strip()
             return json.loads(cleaned)
         except Exception as e:
-            logger.error(f"Brief generation failed for {keyword}: {e}")
-            return None
+            logger.error(f"Derivative planning failed: {e}")
+            return []
 
     def run(self):
         if not os.path.exists(INPUT_FILE):

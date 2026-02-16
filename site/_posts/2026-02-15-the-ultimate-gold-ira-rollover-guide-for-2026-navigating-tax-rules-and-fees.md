@@ -8,7 +8,7 @@ author: Essen M.
 affiliate_disclosure: true
 ---
 
-```markdown
+
 # The Ultimate Gold IRA Rollover Guide for 2026: Navigating Tax Rules and Fees
 
 <div class="article-meta">

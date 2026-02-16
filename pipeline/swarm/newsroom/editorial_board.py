@@ -3,7 +3,7 @@ import json
 import os
 from swarm.shared.swarm_sdk import SwarmAgent
 from swarm.shared.constants import DATA_DIR
-from pipeline.swarm.newsroom.trend_spotter import TrendSpotter
+from swarm.newsroom.trend_spotter import TrendSpotter
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - EditorialBoard - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)

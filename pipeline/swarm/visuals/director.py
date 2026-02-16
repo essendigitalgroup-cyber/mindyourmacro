@@ -2,8 +2,8 @@ import os
 import logging
 import json
 from swarm.shared.swarm_sdk import SwarmAgent
-from pipeline.swarm.tools.unsplash_tool import UnsplashTool
-from pipeline.swarm.tools.viz_tools import GreatTablesBuilder, PlotlyBuilder
+from swarm.tools.unsplash_tool import UnsplashTool
+from swarm.tools.viz_tools import GreatTablesBuilder, PlotlyBuilder
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Visuals Director - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -50,9 +50,49 @@ class VisualsDirectorAgent:
             
             enhanced_content = content
             
+            enhanced_content = content
+            
+            # Helper for strict & fuzzy matching
+            def find_and_insert(content, context_match, insertion):
+                # 1. Exact Match
+                target = f"## {context_match}"
+                if target in content:
+                    return content.replace(target, f"{target}{insertion}")
+                
+                # 2. Fuzzy Match (Case insensitive, ignore numbers like "1. Introduction")
+                # Split content into lines to find the header
+                lines = content.split('\n')
+                for i, line in enumerate(lines):
+                    if line.startswith("##"):
+                        # Normalize header: remove params, lowercase, strip numbers
+                        header_text = line.replace("#", "").strip().lower()
+                        # Remove leading numbers "1. ", "2. "
+                        import re
+                        header_text = re.sub(r'^\d+\.\s*', '', header_text)
+                        
+                        match_text = context_match.lower().strip()
+                        
+                        if match_text in header_text:
+                            logger.info(f"Fuzzy key match: '{context_match}' found in '{line}'")
+                            lines[i] = f"{line}{insertion}"
+                            return "\n".join(lines)
+                
+                # 3. Fallback: Insert after first paragraph if "Introduction" or similar
+                if "intro" in context_match.lower():
+                    # Find first paragraph break
+                    parts = content.split('\n\n')
+                    if len(parts) > 1:
+                        parts.insert(1, insertion)
+                        return "\n\n".join(parts)
+
+                logger.warning(f"Could not find insert location for '{context_match}'")
+                return content
+
             for item in plan:
                 logger.info(f"🎨 Executing Visual Item: {item}")
                 
+                insertion_md = ""
+
                 # 1. Unsplash
                 if item['tool'] == 'unsplash':
                     res = self.unsplash.search_image(item['query'])
@@ -61,41 +101,25 @@ class VisualsDirectorAgent:
                         filename = f"{item['query'].replace(' ', '_')}.jpg"
                         local_path = self.unsplash.download_to_assets(res['url'], filename)
                         if local_path:
-                            # Insert Markdown
-                            img_md = f"\n\n![{res['description']}]({local_path})\n*Credit: {res['credit']}*\n\n"
-                            # Simple insertion strategy: Append to section match?
-                            # For simplicity: We will just log it for now, or append to specific H2?
-                            # Complex insertion logic is hard with just string replace.
-                            # Better strategy: Replace the H2 header with "H2 + Image".
-                            target = f"## {item['context_match']}"
-                            if target in enhanced_content:
-                                enhanced_content = enhanced_content.replace(target, f"{target}{img_md}")
+                            insertion_md = f"\n\n![{res['description']}]({local_path})\n*Credit: {res['credit']}*\n\n"
                 
                 # 2. Chart
                 elif item['tool'] == 'chart':
                     path = self.chart_builder.build_price_chart(ticker=item.get('ticker', 'GC=F'), title=item.get('title'))
                     if path:
-                        # Insert HTML/Image ref
-                        # Since it's HTML, we might need a Jekyll include or iframe.
-                        # For now, let's assume raw HTML include or link.
-                        # Actually Plotly exports HTML. Jekyll can include it.
-                        chart_md = f"\n\n{{% include_relative {path.replace('/assets/', '')} %}}\n\n"
-                        target = f"## {item['context_match']}"
-                        if target in enhanced_content:
-                            enhanced_content = enhanced_content.replace(target, f"{target}{chart_md}")
+                        insertion_md = f"\n\n{{% include_relative {path.replace('/assets/', '')} %}}\n\n"
 
                 # 3. Table
                 elif item['tool'] == 'table':
-                    # Extract fees from Canonical Data
                     fee_data = self._get_fee_data()
                     if fee_data:
                         html_table = self.gt_builder.build_fee_table(fee_data)
                         if html_table:
-                             # Insert HTML
-                            table_md = f"\n\n{html_table}\n\n"
-                            target = f"## {item['context_match']}"
-                            if target in enhanced_content:
-                                enhanced_content = enhanced_content.replace(target, f"{target}{table_md}")
+                            insertion_md = f"\n\n{html_table}\n\n"
+
+                # Execute Insertion
+                if insertion_md:
+                    enhanced_content = find_and_insert(enhanced_content, item['context_match'], insertion_md)
             
             return enhanced_content
 

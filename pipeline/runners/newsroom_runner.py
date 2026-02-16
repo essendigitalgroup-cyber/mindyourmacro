@@ -7,7 +7,7 @@ import logging
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))) # Project Root (for pipeline.swarm...)
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../')))    # Pipeline Dir (for swarm.shared...)
 
-from pipeline.swarm.newsroom.editorial_board import EditorialBoardAgent
+from swarm.newsroom.editorial_board import EditorialBoardAgent
 from swarm.shared.constants import SHARED_DIR
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - NewsroomRunner - %(levelname)s - %(message)s')

@@ -23,7 +23,14 @@ Thumbs.db
 *.swo
 
 # Research data (keep local only)
-# data/shared/research/
+pipeline/data/shared/briefs/
+pipeline/data/shared/drafts/
+pipeline/data/shared/research/
+pipeline/data/shared/research_vault/
+pipeline/data/shared/*.json
+!pipeline/data/shared/approved_topics.json
+!pipeline/data/shared/company_profiles.json
 
 # Logs
 *.log
+pipeline/logs/
