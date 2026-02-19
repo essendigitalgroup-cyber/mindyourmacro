@@ -103,6 +103,10 @@ def main():
 
         # Step 5: Publisher (Move to _posts)
         logger.info("Running Publisher...")
+        
+        # Define slug early so it's available even if repurposing fails
+        slug = draft_filename.replace(".md", "")
+        
         if publisher.publish_draft(draft_filename):
             logger.info(f"✅ Published {draft_filename}")
         else:
@@ -117,7 +121,6 @@ def main():
         try:
             with open(draft_path, 'r') as f:
                 final_content = f.read()
-            slug = draft_filename.replace(".md", "")
             repurposer.repurpose_content(final_content, slug)
         except Exception as e:
             logger.error(f"Repurposing failed for {draft_filename}: {e}")

@@ -31,6 +31,9 @@
     rel="stylesheet">
 
   {% seo %}
+  
+  <!-- Explicit Canonical URLs for Social — prevents mixed signals to Google -->
+  <meta property="og:url" content="{{ page.url | absolute_url | replace: 'http://', 'https://' | replace: 'https://mindyourmacro.com', 'https://www.mindyourmacro.com' }}">
   <style>
     /* Critical CSS — above-the-fold rendering */
     :root {
@@ -129,7 +132,12 @@
     }
   </style>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  
+  <!-- Canonical URL — prevents duplicate content issues -->
+  <link rel="canonical" href="{{ page.url | absolute_url | replace: 'http://', 'https://' | replace: 'https://mindyourmacro.com', 'https://www.mindyourmacro.com' }}">
+  
+  <!-- HTTP Strict Transport Security (HSTS) -->
+  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
 
   <!-- Structured Data: Organization -->
   <script type="application/ld+json">

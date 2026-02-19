@@ -35,4 +35,4 @@ User-agent: ClaudeBot
 Allow: /
 
 # Sitemap
-Sitemap: https://mindyourmacro.com/sitemap.xml
+Sitemap: https://www.mindyourmacro.com/sitemap.xml
