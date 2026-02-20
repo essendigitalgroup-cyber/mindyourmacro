@@ -10,6 +10,7 @@ class UnsplashTool:
     def __init__(self):
         self.access_key = os.getenv('UNSPLASH_ACCESS_KEY')
         self.enabled = bool(self.access_key)
+        self.rate_limit_file = os.path.join(os.path.dirname(__file__), '../../../data/unsplash_rate_limit.json')
         if not self.enabled:
             logger.warning("UNSPLASH_ACCESS_KEY not found. Using Placeholder Mode.")
         else:
@@ -21,6 +22,36 @@ class UnsplashTool:
             except Exception as e:
                 logger.error(f"Failed to init Unsplash API: {e}")
                 self.enabled = False
+
+    def _check_rate_limit(self):
+        """Ensures we don't exceed 50 requests per hour."""
+        import json, time
+        os.makedirs(os.path.dirname(self.rate_limit_file), exist_ok=True)
+        
+        history = []
+        if os.path.exists(self.rate_limit_file):
+            try:
+                with open(self.rate_limit_file, 'r') as f:
+                    history = json.load(f)
+            except:
+                pass
+                
+        now = time.time()
+        # Keep only timestamps from the last 3600 seconds (1 hour)
+        history = [ts for ts in history if now - ts < 3600]
+        
+        if len(history) >= 50:
+            oldest = min(history)
+            wait_time = 3600 - (now - oldest)
+            if wait_time > 0:
+                logger.warning(f"⏳ Unsplash API limit reached (50 req/hr). Sleeping for {int(wait_time)} seconds...")
+                time.sleep(wait_time + 5) # add 5 seconds buffer
+                now = time.time()
+                history = [ts for ts in history if now - ts < 3600]
+                
+        history.append(now)
+        with open(self.rate_limit_file, 'w') as f:
+            json.dump(history, f)
 
     def search_image(self, query, orientation='landscape'):
         """
@@ -35,6 +66,8 @@ class UnsplashTool:
                 "credit": "Placeholder",
                 "description": f"Placeholder for {query}"
             }
+
+        self._check_rate_limit()
 
         try:
             # Search API
