@@ -739,7 +739,6 @@ By carefully evaluating these factors, investors can make informed decisions abo
 
 ## Market Data Integration
 
-```markdown
 | Company                  | Minimum Investment | Fees (Annual) | Notable Features                                  |
 |--------------------------|--------------------|---------------|---------------------------------------------------|
 | Augusta Precious Metals  | $50,000            | Varies        | Strong education, lifetime support, transparency |
@@ -748,7 +747,7 @@ By carefully evaluating these factors, investors can make informed decisions abo
 | Goldco                   | Varies             | Varies        | Offers silver IRAs                                |
 | Noble Gold Investments   | Varies             | Varies        | Offers silver IRAs                                |
 | Advantage Gold           | Varies             | Varies        | Customer Popularity                               |
-```
+
 
 
 
