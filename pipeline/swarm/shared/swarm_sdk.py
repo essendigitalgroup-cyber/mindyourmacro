@@ -26,6 +26,11 @@ MODELS = {
     "Closer": "arcee-ai/trinity-large",
     "Observer": "meta-llama/llama-3.1-8b-instruct",
     "Inspector": "google/gemini-2.0-flash-001",  # Metadata validation + schema injection
+    "Visuals Director": "google/gemini-2.0-flash-001",
+    "Consultant": "anthropic/claude-3.5-sonnet",
+    "Holistic Editor": "anthropic/claude-3.5-sonnet",
+    "Expert Report Writer": "anthropic/claude-3.5-sonnet",
+    "Reviewer": "anthropic/claude-3.5-sonnet"
 }
 
 class SwarmAgent:
@@ -107,24 +112,40 @@ class SwarmAgent:
         try:
             logger.debug(f"Thinking with prompt length: {len(prompt)}")
             
-            completion = self.client.chat.completions.create(
-                model=self.model_id,
-                messages=[
-                    {"role": "system", "content": system_message},
-                    {"role": "user", "content": prompt}
-                ],
-                max_tokens=8192,
-                temperature=temperature,
-            )
-            
+            import time
+            import openai
+            for attempt in range(3):
+                try:
+                    print(f"DEBUG: [SDK] Requesting completion for {self.model_id} (Attempt {attempt+1})...")
+                    completion = self.client.chat.completions.create(
+                        model=self.model_id,
+                        messages=[
+                            {"role": "system", "content": system_message},
+                            {"role": "user", "content": prompt}
+                        ],
+                        max_tokens=8192,
+                        temperature=temperature,
+                    )
+                    print("DEBUG: [SDK] Completion received.")
+                    break
+                except openai.APIConnectionError as e:
+                    logger.warning(f"Connection error on attempt {attempt+1}: {e}")
+                    time.sleep(5)
+                except Exception as e:
+                    logger.error(f"Error during execution for {self.agent_name}: {e}")
+                    raise
+            else:
+                raise Exception("Failed to connect to OpenRouter after 3 attempts.")
+
             response_content = completion.choices[0].message.content
+            print(f"DEBUG: [SDK] Response extracted (len: {len(response_content) if response_content else 0})")
             
             if completion.usage:
                 logger.info(f"Usage: {completion.usage.prompt_tokens} in + {completion.usage.completion_tokens} out = {completion.usage.total_tokens} total tokens.")
                 
             return response_content
-
         except Exception as e:
             logger.error(f"Error during execution for {self.agent_name}: {e}")
+            raise
             raise
 
