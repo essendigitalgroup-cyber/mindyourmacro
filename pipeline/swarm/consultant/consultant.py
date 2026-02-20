@@ -9,6 +9,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'
 from swarm.shared.swarm_sdk import SwarmAgent
 from swarm.shared.constants import SOUL_FILE, DRAFTS_DIR, RESEARCH_DIR, BRIEFS_DIR, get_categories
 from swarm.memory.content_context import ContentContext
+from swarm.shared.decision_logger import decision_logger
 from datetime import datetime
 
 load_dotenv()
@@ -475,7 +476,7 @@ class ConsultantAgent:
                 # Update Section List
                 state['sections'].append({"title": sec['title'], "content": content})
                 
-                full_content += f"\\n\\n{content}\\n"
+                full_content += f"\n\n{content}\n"
                 
             # 3b. Inject Data Placeholder if needed
             data_req = brief.get('data_requirement') or brief.get('data_focus')
@@ -528,7 +529,10 @@ class ConsultantAgent:
             from swarm.visuals.director import VisualsDirectorAgent
             director = VisualsDirectorAgent()
             logger.info("🎨 Running Visual Enhancement Pass...")
-            full_content = director.enhance_content(full_content)
+            # Define filename and Extract slug from filename for the director
+            filename = f"draft_{brief_id}.md"
+            slug = filename.replace("draft_", "").replace(".md", "")
+            full_content = director.enhance_content(full_content, slug)
 
             # Generate SEO Data
             meta_desc = self._generate_meta_description(full_content)
@@ -561,6 +565,11 @@ affiliate_disclosure: true
                 f.write(final_artifact)
                 
             logger.info(f"✅ Draft saved to {save_path}")
+            decision_logger.log(
+                "Consultant", "Draft Generation Completion",
+                f"Completed draft for '{topic}' ({filename})",
+                f"Generated {len(sections)} modular sections based on the Strategist architecture."
+            )
             return save_path
 
         except Exception as e:

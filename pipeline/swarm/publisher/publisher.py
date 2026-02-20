@@ -11,6 +11,7 @@ from swarm.shared.constants import (
     REPO_ROOT, DRAFTS_DIR, AGENT_VIEWS_DIR,
     POSTS_DIR, AGENTS_PUBLISH_DIR, slugify,
 )
+from swarm.shared.decision_logger import decision_logger
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Publisher - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -101,6 +102,11 @@ class PublisherAgent:
             
             # Git Actions
             self._git_commit_push(final_post_filename, agent_dest_path)
+            decision_logger.log(
+                "Publisher", "Autonomous Deployment",
+                f"Successfully published {final_post_filename}",
+                f"Moved Human Draft to {dest_post_path} and synced directly to GitHub Actions."
+            )
             return True
         except Exception as e:
             logger.error(f"Publish failed for {filename}: {e}")

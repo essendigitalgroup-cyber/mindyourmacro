@@ -5,7 +5,7 @@ import logging
 import time
 
 # Add pipeline root to path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../')))
 
 from swarm.strategist.strategist import StrategistAgent
 from swarm.consultant.consultant import ConsultantAgent
@@ -100,6 +100,22 @@ def main():
         # Step 4: Link Injector
         logger.info("Running Link Injector...")
         injector.run()
+
+        # Step 4.5: Visual Enhancement (VAP)
+        from swarm.visuals.director import VisualsDirectorAgent
+        logger.info("Running Visuals Director (VAP)...")
+        director = VisualsDirectorAgent()
+        try:
+            with open(draft_path, 'r') as f:
+                draft_content = f.read()
+            
+            enhanced_content = director.enhance_content(draft_content, slug=real_brief_id)
+            
+            with open(draft_path, 'w') as f:
+                f.write(enhanced_content)
+            logger.info(f"✅ Visual Enhancement Complete for {draft_filename}")
+        except Exception as e:
+            logger.error(f"Visual Enhancement failed for {draft_filename}: {e}")
 
         # Step 5: Publisher (Move to _posts)
         logger.info("Running Publisher...")

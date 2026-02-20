@@ -8,7 +8,7 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from swarm.shared.swarm_sdk import SwarmAgent
 from swarm.shared.constants import SHARED_DIR
-
+from swarm.shared.decision_logger import decision_logger
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Judge - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -66,8 +66,10 @@ class JudgeAgent:
                         "gap_id": f"topic_{int(time.time()*1000)}" # ensure unique MS
                     })
                     logger.info(f"✅ APPROVED: {kw}")
+                    decision_logger.log("Judge", f"Approval: {kw}", "APPROVED", result.get('reason'))
                 else:
                     logger.info(f"❌ REJECTED: {kw} - {result.get('reason')}")
+                    decision_logger.log("Judge", f"Rejection: {kw}", "REJECTED", result.get('reason'))
             except Exception as e:
                 logger.error(f"Judge failed on evaluating '{kw}': {e}")
                 

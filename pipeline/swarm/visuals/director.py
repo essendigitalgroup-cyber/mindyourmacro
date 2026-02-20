@@ -10,6 +10,7 @@ from swarm.visuals.gemini_client import GeminiClient
 from swarm.visuals.zhipu_client import ZhipuClient
 from swarm.memory.image_graph import ImageKnowledgeGraph, ImageNode
 from swarm.shared.constants import SITE_ROOT
+from swarm.shared.decision_logger import decision_logger
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Visuals Director - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -116,6 +117,11 @@ class VisualsDirectorAgent:
                                 updated_fm = "\n".join(new_fm_lines)
                                 enhanced_content = f"---{updated_fm}\n---{content_body}"
                                 logger.info(f"✅ Hero image updated: {local_filename}")
+                                decision_logger.log(
+                                    "Visuals Director", "Hero Image Selection (Tier 1)", 
+                                    f"Generated new unique hero image {local_filename}", 
+                                    f"Prompt: {vap_prompt}"
+                                )
             
             # 2. Process Inline Visuals (Tiers 2, 3, 4)
             for item in plan.get('inline', []):
@@ -140,6 +146,11 @@ class VisualsDirectorAgent:
                         local_fn = os.path.basename(vault_match['file_path'])
                         self.ikg.increment_usage(vault_match['asset_id'], slug)
                         insertion_md = f"\n\n![{vault_match.get('alt_text', item.get('alt'))}](/assets/images/vault/{local_fn})\n\n"
+                        decision_logger.log(
+                            "Visuals Director", "Inline Image (Tier 2)", 
+                            f"Reused vault image: {local_fn}", 
+                            f"Context matched strongly. Prompt: {query_text[:50]}"
+                        )
                     else:
                         abstract_terms = ['emotion', 'abstract', 'economy', 'concept', 'inflation', 'chart', 'loss', 'down downturn']
                         is_abstract = any(t in query_text.lower() for t in abstract_terms)
@@ -164,6 +175,11 @@ class VisualsDirectorAgent:
                                     self.ikg.register_image(node)
                                     # Path logic - unsplash downloads to /assets/images/visuals/
                                     insertion_md = f"\n\n![{item.get('alt')}]{dl_path}\n\n"
+                                    decision_logger.log(
+                                        "Visuals Director", "Inline Image (Tier 3)", 
+                                        "Downloaded Free Stock Image", 
+                                        f"Abstract concept detected ({v_prompt[:30]}). Downgraded request to free Unsplash API."
+                                    )
                         else:
                             logger.info(f"✨ [Tier 4] Generating Proprietary Image: {v_prompt}")
                             vap_prompt = f"{v_prompt} professional photography."
@@ -186,6 +202,11 @@ class VisualsDirectorAgent:
                                     )
                                     self.ikg.register_image(node)
                                     insertion_md = f"\n\n![{item.get('alt')}](/assets/images/vault/{local_fn})\n\n"
+                                    decision_logger.log(
+                                        "Visuals Director", "Inline Image (Tier 4)", 
+                                        f"Generated New Proprietary Image {local_fn}", 
+                                        f"No vault match, domain specific request. Prompt: {vap_prompt}"
+                                    )
                                     time.sleep(10) # API respect
                     
                 elif item['tool'] == 'chart':

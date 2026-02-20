@@ -8,6 +8,7 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from swarm.shared.swarm_sdk import SwarmAgent
 from swarm.shared.constants import SHARED_DIR, DRAFTS_DIR, POSTS_DIR, BRIEFS_DIR, RESEARCH_DIR, SEED_TOPICS_FILE, SOUL_FILE, TAXONOMY_FILE
+from swarm.shared.decision_logger import decision_logger
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Strategist - %(levelname)s - %(message)s')
@@ -212,6 +213,12 @@ class StrategistAgent:
                     json.dump(brief, f, indent=2)
                 generated_count += 1
                 logger.info(f"✅ Brief saved successfully to {brief_path}")
+                decision_logger.log(
+                    "Strategist", 
+                    f"Brief Architecture: {topic.get('keyword', 'Unknown')}", 
+                    f"Selected taxonomy type: {brief.get('content_type', 'Unknown')}",
+                    f"Outline nodes: {len(brief.get('outline', []))}. Intent: {brief.get('intent', '')}"
+                )
                 
         logger.info(f"Strategist run complete. Created {generated_count} new briefs.")
 

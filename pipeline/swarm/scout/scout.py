@@ -7,6 +7,7 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 from swarm.shared.swarm_sdk import SwarmAgent
 from swarm.shared.constants import SHARED_DIR, TAXONOMY_FILE
+from swarm.shared.decision_logger import decision_logger
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Scout - %(levelname)s - %(message)s')
@@ -53,6 +54,12 @@ class ScoutAgent:
                 json.dump(topics, f, indent=2)
                 
             logger.info(f"Scout identified {len(topics)} new keywords.")
+            decision_logger.log(
+                agent_name="Scout",
+                action="Trend Identification",
+                decision=f"Identified {len(topics)} trending keywords",
+                rationale=f"Selected these keywords based on 5 core categories and strategy taxonomy: {', '.join(topics)}"
+            )
         except Exception as e:
             logger.error(f"Scout failed: {e}")
 
