@@ -122,18 +122,26 @@ class PublisherAgent:
             logger.error(f"Git push failed: {e}")
 
     def run(self):
-        if not os.path.exists(DRAFTS_DIR):
-            return
+        # 1. Process new drafts
+        if os.path.exists(DRAFTS_DIR):
+            drafts = [f for f in os.listdir(DRAFTS_DIR) if f.endswith(".md")]
+            for draft in drafts:
+                self.publish_draft(draft)
 
-        drafts = [f for f in os.listdir(DRAFTS_DIR) if f.endswith(".md")]
-        
-        for draft in drafts:
-            # Skip agent briefs - they are internal artifacts, not posts
-            if "brief" in draft:
-                logger.info(f"Skipping brief: {draft}")
-                continue
-            
-            self.publish_draft(draft)
+        # 2. Cleanup: Ensure all manual updates to _posts or assets are pushed
+        try:
+            logger.info("Syncing updated posts and assets to GitHub...")
+            subprocess.run(["git", "add", "site/_posts", "site/assets"], cwd=REPO_ROOT, check=True)
+            # Only commit if there are changes
+            result = subprocess.run(["git", "status", "--porcelain"], cwd=REPO_ROOT, capture_output=True, text=True)
+            if result.stdout.strip():
+                subprocess.run(["git", "commit", "-m", "chore: sync posts and assets"], cwd=REPO_ROOT, check=True)
+                subprocess.run(["git", "push"], cwd=REPO_ROOT, check=True)
+                logger.info("✅ All changes pushed to live site.")
+            else:
+                logger.info("No changes to sync.")
+        except Exception as e:
+            logger.error(f"Sync failed: {e}")
 
 if __name__ == "__main__":
     pub = PublisherAgent()
