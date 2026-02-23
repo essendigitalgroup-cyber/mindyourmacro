@@ -1,0 +1,61 @@
+---
+layout: default
+title: "Guides"
+description: "In-depth investment guides covering gold IRAs, silver stacking, precious metals storage, and macroeconomic
+strategy."
+permalink: /guides/
+---
+
+<section class="hero" style="padding: var(--space-6) var(--space-4) var(--space-5);">
+    <h1>Investment Guides</h1>
+    <p>Comprehensive, data-driven guides for serious investors. Every recommendation is backed by verifiable research.
+    </p>
+    <hr class="hero-rule">
+</section>
+
+<div class="feed-layout">
+    <section class="feed-list">
+        <div class="section-header">
+            <h2>All Guides</h2>
+        </div>
+
+        {% for guide in site.guides %}
+        <article class="post-card">
+            <div class="post-card-body">
+                <h3><a href="{{ guide.url }}">{{ guide.title }}</a></h3>
+                <p>{{ guide.description | default: guide.excerpt | strip_html | truncate: 200 }}</p>
+            </div>
+        </article>
+        {% endfor %}
+
+        {% if site.guides.size == 0 %}
+        <p style="color: var(--ink-muted);">Guides are currently being developed. Check back soon for comprehensive
+            investment resources.</p>
+        {% endif %}
+
+        <div class="section-header" style="margin-top: var(--space-6);">
+            <h2>Guide-Style Articles</h2>
+        </div>
+
+        {% assign guide_posts = site.posts | where_exp: "post", "post.categories contains 'Guide'" %}
+        {% for post in guide_posts %}
+        <article class="post-card">
+            <div class="post-card-body">
+                <span class="category-badge">{{ post.categories | last }}</span>
+                <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                <p>{% if post.description %}{{ post.description | truncate: 200 }}{% else %}{{ post.excerpt | strip_html
+                    | truncate: 200 }}{% endif %}</p>
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+
+    <aside class="sidebar">
+        <div class="newsletter-cta">
+            <h4>Stay Informed</h4>
+            <p>Get weekly macro insights delivered to your inbox. No spam, no hype — just analysis.</p>
+            <a href="/newsletter/" class="btn-cta">Subscribe Free</a>
+        </div>
+    </aside>
+</div>

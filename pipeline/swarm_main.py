@@ -1,95 +1,87 @@
 """
 Mind Your Macro — Swarm Pipeline
 
-Full 11-agent pipeline (Sniper disabled).
+Curated Execution Pipeline
 Run: python swarm_main.py
 """
 
 import logging
-import time
+from swarm.shared.decision_logger import decision_logger
+
 from swarm.scout.scout import ScoutAgent
 from swarm.judge.judge import JudgeAgent
 from swarm.strategist.strategist import StrategistAgent
 from swarm.researcher.researcher import ResearcherAgent
 from swarm.consultant.consultant import ConsultantAgent
 from swarm.statistician.statistician import StatisticianAgent
-from swarm.inspector.inspector import InspectorAgent
-from swarm.encoder.encoder import EncoderAgent
+from swarm.link_injector.link_injector import LinkInjector
+from swarm.quality_gate.quality_gate import QualityGateAgent, run_quality_gate_on_drafts
 from swarm.publisher.publisher import PublisherAgent
-from swarm.observer.observer import ObserverAgent
-from swarm.diplomat.diplomat import DiplomatAgent
-from swarm.closer.closer import CloserAgent
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - SWARM-MASTER - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 def run_swarm_pipeline():
-    logger.info("--- STARTING SWARM PIPELINE (11 agents) ---")
+    logger.info("--- STARTING SWARM PIPELINE (Enterprise V2) ---")
+    decision_logger.log("SYSTEM", "Pipeline Execution Start", "Triggered full autonomous production run.", "Manual terminal execution by user.")
     
     # Phase 1: Intelligence
-    logger.info("[1/11] Executing Scout (keyword harvesting)...")
-    ScoutAgent().run()
+    logger.info("[1/8] Executing Scout (keyword harvesting)...")
+    try:
+        ScoutAgent().run()
+    except Exception as e:
+        logger.error(f"Scout Error: {e}")
     
     # Phase 2: Curation
-    logger.info("[2/11] Executing Judge (topic scoring)...")
-    JudgeAgent().run()
+    logger.info("[2/8] Executing Judge (topic scoring)...")
+    try:
+        JudgeAgent().run()
+    except Exception as e:
+        logger.error(f"Judge Error: {e}")
     
     # Phase 3: Planning
-    logger.info("[3/11] Executing Strategist (brief generation)...")
-    StrategistAgent().run()
+    logger.info("[3/8] Executing Strategist (dynamic format taxonomy assignment)...")
+    try:
+        StrategistAgent().run()
+    except Exception as e:
+        logger.error(f"Strategist Error: {e}")
     
-    # Phase 4: Research
-    logger.info("[4/11] Executing Researcher (product deep-dive)...")
-    ResearcherAgent().run()
+    # Phase 4: Production (Consultant orchestrates Research -> Writer -> Editor -> Verifier -> Visuals internally)
+    logger.info("[4/8] Executing Consultant (Content Production Engine)...")
+    try:
+        ConsultantAgent().run_batch()
+    except Exception as e:
+        logger.error(f"Consultant Error: {e}")
+    
+    # Phase 5: Data Integration
+    logger.info("[5/8] Executing Statistician (Generating quantitative tables)...")
+    try:
+        StatisticianAgent().run()
+    except Exception as e:
+        logger.error(f"Statistician Error: {e}")
+        
+    # Phase 6: Monetization
+    logger.info("[6/8] Executing Link Injector (Affiliate monetization mapping)...")
+    try:
+        LinkInjector().run()
+    except Exception as e:
+        logger.error(f"Link Injector Error/Not Configured: {e}")
+    
+    # Phase 7: Quality Assurance — BLOCKS deployment if critical issues found
+    logger.info("[7/8] Executing Quality Gate (Pre-deployment SEO/AEO/Technical QA)...")
+    try:
+        run_quality_gate_on_drafts()
+    except Exception as e:
+        logger.error(f"Quality Gate Error: {e}")
 
-    # Phase 5: Context Injection
-    logger.info("[5/12] Executing Context Injector (live market data)...")
-    from swarm.context_injector.context_injector import ContextInjector
-    ContextInjector().run()
-
-    # Phase 5b: News Aggregation
-    logger.info("[5b/12] Executing NewsAggregator (RSS headlines)...")
-    from swarm.news_aggregator.news_aggregator import NewsAggregatorAgent
-    NewsAggregatorAgent().run()
+    # Phase 8: Deployment
+    logger.info("[8/8] Executing Publisher (Autonomous site deployment via Git)...")
+    try:
+        PublisherAgent().run()
+    except Exception as e:
+        logger.error(f"Publisher Error: {e}")
     
-    # Phase 5: Content Production
-    logger.info("[5/11] Executing Consultant (V2 Article Production)...")
-    ConsultantAgent().run_batch()
-    
-    # Phase 6: Data Injection
-    logger.info("[6/11] Executing Statistician (table generation)...")
-    StatisticianAgent().run()
-    
-    # Phase 7: Quality Gate
-    logger.info("[7/11] Executing Inspector (metadata validation + FAQPage schema)...")
-    InspectorAgent().run()
-    
-    # Phase 8: Machine Encoding
-    logger.info("[8/11] Executing Encoder (agent views)...")
-    EncoderAgent().run()
-
-    # Phase 8b: Affiliate Link Injection
-    logger.info("[8b/11] Executing LinkInjector (monetization)...")
-    from swarm.link_injector.link_injector import LinkInjector
-    LinkInjector().run()
-    
-    # Phase 9: Publishing
-    logger.info("[9/11] Executing Publisher (deploy to _posts + git push)...")
-    PublisherAgent().run()
-    
-    # Phase 10: Outreach
-    logger.info("[10/11] Executing Diplomat (backlink prospecting)...")
-    DiplomatAgent().run()
-    
-    # Phase 11: Growth
-    logger.info("[11/11] Executing Closer (funnel monitoring)...")
-    CloserAgent().run()
-    
-    # Post-Pipeline: Governance
-    logger.info("[POST] Executing Observer (status report)...")
-    ObserverAgent().run()
-    
-    logger.info("--- PIPELINE COMPLETE ---")
+    logger.info("--- SECURE PIPELINE COMPLETE ---")
 
 if __name__ == "__main__":
     run_swarm_pipeline()

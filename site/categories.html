@@ -1,0 +1,35 @@
+---
+layout: default
+title: "Categories"
+description: "Browse Mind Your Macro articles by category — Macro, Guide, Bitcoin, Silver, Gold IRA, and more."
+permalink: /categories/
+---
+
+<section class="hero" style="padding: var(--space-6) var(--space-4) var(--space-5);">
+    <h1>Browse by Category</h1>
+    <p>Find exactly what you're looking for. Every article is categorized by topic and investment focus.</p>
+    <hr class="hero-rule">
+</section>
+
+<section style="max-width: var(--content-max); margin: 0 auto; padding: 0 2rem var(--space-7);">
+    {% for category in site.categories %}
+    <div id="{{ category[0] | slugify }}" style="margin-bottom: var(--space-6);">
+        <div class="section-header">
+            <h2>{{ category[0] }} <span
+                    style="font-family: 'Inter', sans-serif; font-size: 0.875rem; color: var(--ink-faint); font-weight: 400;">({{
+                    category[1].size }} articles)</span></h2>
+        </div>
+
+        {% for post in category[1] %}
+        <article class="post-card" style="margin-bottom: var(--space-3);">
+            <div class="post-card-body">
+                <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                <p>{% if post.description %}{{ post.description | truncate: 160 }}{% else %}{{ post.excerpt | strip_html
+                    | truncate: 160 }}{% endif %}</p>
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</section>

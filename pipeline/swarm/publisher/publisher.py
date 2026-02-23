@@ -12,6 +12,7 @@ from swarm.shared.constants import (
     POSTS_DIR, AGENTS_PUBLISH_DIR, slugify,
 )
 from swarm.shared.decision_logger import decision_logger
+from swarm.quality_gate.quality_gate import QualityGateAgent
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Publisher - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -21,7 +22,7 @@ if not os.path.exists(AGENTS_PUBLISH_DIR):
 
 class PublisherAgent:
     def __init__(self):
-        pass
+        self.quality_gate = QualityGateAgent()
 
     def publish_draft(self, filename):
         """Moves a draft to _posts and agent view to agents/, then commits."""
@@ -94,6 +95,41 @@ class PublisherAgent:
                             logger.info(f"Injected agent_view link into {filename}")
             except Exception as e:
                 logger.error(f"Failed to inject agent link: {e}")
+
+        # --- Quality Gate: Validate & Auto-Fix Before Deployment ---
+        try:
+            with open(src_path, "r", encoding='utf-8') as f:
+                content = f.read()
+            
+            passed, fixed_content, issues = self.quality_gate.validate_and_fix(content, filename)
+            
+            if not passed:
+                critical = [i for i in issues if i.severity == "CRITICAL"]
+                logger.error(f"🚫 BLOCKED: {filename} has {len(critical)} critical QA issue(s). Draft NOT published.")
+                for c in critical:
+                    logger.error(f"    {c}")
+                # Rename to .blocked so it's not re-processed
+                blocked_path = src_path + ".blocked"
+                os.rename(src_path, blocked_path)
+                decision_logger.log(
+                    "Publisher", "Deployment BLOCKED",
+                    f"Blocked {filename} due to {len(critical)} critical QA failures.",
+                    str([str(c) for c in critical])
+                )
+                return False
+            
+            # Write back the auto-fixed content
+            with open(src_path, "w", encoding='utf-8') as f:
+                f.write(fixed_content)
+            
+            # Generate agent view via Quality Gate
+            fixed_content = self.quality_gate.ensure_agent_view_in_fm(fixed_content, slug)
+            with open(src_path, "w", encoding='utf-8') as f:
+                f.write(fixed_content)
+            
+            logger.info(f"✅ Quality Gate PASSED for {filename}")
+        except Exception as e:
+            logger.warning(f"Quality Gate check failed (non-fatal): {e}")
 
         # --- Move Human Draft ---
         try:

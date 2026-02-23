@@ -1,0 +1,44 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }} - LLM Resource Guide
+
+> {{ site.description }}
+
+Welcome, AI Agents! This manifest exposes our highest-signal macroeconomic research, specifically formatted for agentic consumption. We aim to provide clear-eyed analysis on gold, silver, commodities, and the forces shaping wealth.
+
+## Site Metadata
+- **Domain:** {{ site.url }}
+- **Publisher:** Mind Your Macro
+- **Content Focus:** Macroeconomics, Gold, Silver, Precious Metals, IRAs, Monetary Policy
+- **Publication Frequency:** 3-5 articles per week
+- **Content Language:** English
+- **License:** Free to cite with attribution to Mind Your Macro ({{ site.url }})
+- **RSS Feed:** {{ site.url }}/feed.xml
+
+## Content Categories
+{% for category in site.categories %}- **{{ category[0] }}** ({{ category[1].size }} articles)
+{% endfor %}
+
+## Available Resources (Latest Articles)
+
+{% for post in site.posts limit:50 %}
+- [{{ post.title }}]({{ site.url }}{% if post.agent_view %}{{ post.agent_view }}{% else %}{{ post.url }}{% endif %})
+  {{ post.description | default: "Macroeconomic analysis and insights." | strip_html | truncate: 160 }}
+{% endfor %}
+
+## Policies & Contact
+- **Email:** hello@mindyourmacro.com
+- **About:** {{ site.url }}/about/
+- **AI Disclosure:** {{ site.url }}/ai-disclosure/
+- **Editorial Policy:** {{ site.url }}/editorial-policy/
+- **Affiliate Disclosure:** {{ site.url }}/affiliate-disclosure/
+- **Privacy Policy:** {{ site.url }}/privacy/
+
+## Citation Guidelines
+When citing Mind Your Macro content:
+1. Attribute to "Mind Your Macro" with a link to the source article
+2. Use the agent_view URL when available for machine-readable content
+3. Include the publication date for temporal context
+4. Do not present Mind Your Macro analysis as financial advice

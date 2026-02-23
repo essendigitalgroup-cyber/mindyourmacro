@@ -15,7 +15,7 @@ plugins:
   - jekyll-feed
   - jekyll-redirect-from
 
-# Redirect from: Ensure canonical URLs
+# Collections & Permalinks
 collections:
   posts:
     output: true
@@ -26,15 +26,6 @@ collections:
 
 # Force trailing slash for consistency
 trailing_slash: true
-
-# Collections
-collections:
-  posts:
-    output: true
-    permalink: /articles/:title/
-  guides:
-    output: true
-    permalink: /guides/:title/
 
 # Defaults
 defaults:
@@ -56,12 +47,8 @@ defaults:
     values:
       layout: "page"
 
-# Analytics (add your GA4 ID)
+# Analytics
 google_analytics: "G-PXX1004PH3"
-
-# SEO / Canonical Settings
-enforce_ssl: www.mindyourmacro.com
-canonical_url: "https://www.mindyourmacro.com"
 
 # Social
 twitter_username: mindyourmacro

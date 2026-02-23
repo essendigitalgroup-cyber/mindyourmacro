@@ -6,9 +6,10 @@ date: 2026-02-15
 categories: [Macro, Editorial]
 author: Essen M.
 affiliate_disclosure: true
+updated: 2026-02-23
+agent_view: /agents/direct-vs-indirect-gold-ira-rollovers-understanding-the-key-differences.txt
 ---
 
-# Direct vs. Indirect Gold IRA Rollovers: Understanding the Key Differences
 
 <div class="article-meta">
     <span class="author">By <strong>MindYourMacro Research Team</strong></span>

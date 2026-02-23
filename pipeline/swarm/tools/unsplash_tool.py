@@ -71,7 +71,7 @@ class UnsplashTool:
 
         try:
             # Search API
-            photos = self.api.search.photos(query, page=1, per_page=1, orientation=orientation)
+            photos = self.api.search.photos(query, page=1, per_page=1)
             if photos and photos['results']:
                 photo = photos['results'][0]
                 return {
@@ -121,3 +121,6 @@ if __name__ == "__main__":
     tool = UnsplashTool()
     res = tool.search_image("gold bullion")
     print(res)
+    if res and res.get('url'):
+        local_path = tool.download_to_assets(res['url'], "test_unsplash_download.jpg", res.get('download_url'))
+        print(f"Downloaded to: {local_path}")

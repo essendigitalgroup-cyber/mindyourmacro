@@ -8,8 +8,9 @@ author: Essen M.
 affiliate_disclosure: true
 
 image: /assets/images/posts/gold-vs-bitcoin-recession-proof-investments-compared-hero.webp
+updated: 2026-02-23
+agent_view: /agents/gold-vs-bitcoin-recession-proof-investments-compared.txt
 ---
-# Gold vs Bitcoin: Recession-Proof Investments Compared
 
 [Previous sections retained exactly as provided, but reorganized into clear, flowing paragraphs under proper heading hierarchy]
 

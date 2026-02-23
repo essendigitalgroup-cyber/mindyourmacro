@@ -1,0 +1,14 @@
+{
+  "slowing-economy-graph": {
+    "asset_id": "slowing-economy-graph",
+    "file_path": "/assets/images/visuals/slowing-economy-graph.webp",
+    "alt_text": "A downward-trending graph illustrating a slowing economy.",
+    "semantic_description": "A clean photography shot of a downward-trending graph, symbolizing a slowing economy and investor worries. The graph should be visually clear and easy to understand, with elements that convey uncertainty and financial concern.",
+    "topics": [],
+    "source": "unsplash",
+    "usage_count": 1,
+    "used_in": [
+      "test-unsplash-article"
+    ]
+  }
+}

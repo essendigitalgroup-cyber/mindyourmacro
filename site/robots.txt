@@ -5,7 +5,6 @@ User-agent: *
 Allow: /
 
 # Block internal pipeline directories
-Disallow: /agents/
 Disallow: /data/
 Disallow: /docs/
 Disallow: /scripts/

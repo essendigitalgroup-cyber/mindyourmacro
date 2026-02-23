@@ -8,3 +8,8 @@ google-auth-oauthlib>=1.2.0
 google-auth-httplib2>=0.2.0
 PyYAML>=6.0
 zhipuai>=2.1.0
+
+python-unsplash>=1.2.0
+
+feedparser>=6.0.0
+pytrends>=4.9.0

@@ -162,19 +162,20 @@ class VisualsDirectorAgent:
                                 dl_path = self.unsplash.download_to_assets(stock_res['url'], item['filename'])
                                 if dl_path:
                                     # Register to IKG
-                                    node = ImageNode(
-                                        asset_id=item['filename'].replace('.webp', '').replace('.jpg', ''),
-                                        file_path=dl_path,
-                                        alt_text=item.get('alt', v_prompt),
-                                        semantic_description=v_prompt,
-                                        topics=[metadata.get('intent', 'general')] if metadata else [],
-                                        source='unsplash',
-                                        usage_count=1,
-                                        used_in=[slug]
-                                    )
+                                    node_data = {
+                                        "asset_id": item['filename'].replace('.webp', '').replace('.jpg', ''),
+                                        "file_path": dl_path,
+                                        "alt_text": item.get('alt', v_prompt),
+                                        "semantic_description": v_prompt,
+                                        "topics": [metadata.get('intent', 'general')] if metadata else [],
+                                        "source": 'unsplash',
+                                        "usage_count": 1,
+                                        "used_in": [slug]
+                                    }
+                                    node = ImageNode(**node_data)
                                     self.ikg.register_image(node)
                                     # Path logic - unsplash downloads to /assets/images/visuals/
-                                    insertion_md = f"\n\n![{item.get('alt')}]{dl_path}\n\n"
+                                    insertion_md = f"\n\n![{item.get('alt', v_prompt)}]({dl_path})\n\n"
                                     decision_logger.log(
                                         "Visuals Director", "Inline Image (Tier 3)", 
                                         "Downloaded Free Stock Image", 

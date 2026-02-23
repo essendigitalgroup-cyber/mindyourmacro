@@ -20,6 +20,12 @@ layout: default
     <p class="updated" style="font-size: 0.8125rem; color: var(--ink-faint); margin-top: var(--space-2);">Updated: {{
       page.updated | date: "%B %d, %Y" }}</p>
     {% endif %}
+    
+    {% if page.image %}
+    <div class="post-hero" style="margin: var(--space-5) 0;">
+        <img src="{{ page.image | absolute_url }}" alt="{{ page.title }}" style="width: 100%; border-radius: var(--radius-lg); aspect-ratio: 16/9; object-fit: cover; border: 1px solid var(--rule);">
+    </div>
+    {% endif %}
   </header>
 
   <div class="post-content">
