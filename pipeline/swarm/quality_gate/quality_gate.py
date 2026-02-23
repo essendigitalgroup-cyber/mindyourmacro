@@ -22,6 +22,7 @@ Checks Performed:
   QA-10: Forbidden phrases check (from SOUL.md vocabulary filter)
   QA-11: Data freshness — prohibit stale date references
   QA-12: Affiliate disclosure flag when affiliate links present
+  QA-13: Filename structure validation (blocks bad slugs like 'v2' or underscores)
 """
 
 import os
@@ -116,6 +117,7 @@ class QualityGateAgent:
         self._check_affiliate_disclosure(fm_str, body)
         self._check_image_alt_text(body)
         self._check_data_freshness(body)
+        self._check_filename_structure(filename)
         fm_str = self._ensure_updated_date(fm_str)
 
         # Rebuild content
@@ -273,6 +275,23 @@ class QualityGateAgent:
         if len(stale_years) > 5:
             self.issues.append(QualityIssue("QA-11", "WARNING",
                 f"Multiple references to old years ({', '.join(list(set(stale_years))[:3])}). Verify data is still current."))
+
+    def _check_filename_structure(self, filename):
+        """QA-13: Ensure filename doesn't contain generic draft remnants."""
+        if not filename.endswith('.md'):
+            return
+            
+        bad_words = ['v2', 'sample', 'qualitycheck', 'quality-check']
+        slug = filename.lower()
+        
+        has_bad_word = any(bw in slug for bw in bad_words)
+        has_underscores = '_' in slug and not slug.startswith('draft_') # Publisher expects draft_ prefix, that's okay initially
+        
+        if has_bad_word:
+            self.issues.append(QualityIssue("QA-13", "CRITICAL", f"Filename contains prohibited internal marker (e.g. v2, sample): {filename}"))
+        elif has_underscores and slug != "draft.md" and not slug.startswith("draft_"):
+            # If it's the final slug, it should definitely not have underscores
+            self.issues.append(QualityIssue("QA-13", "WARNING", f"Filename contains underscores, prefer hyphens for SEO URLs: {filename}"))
 
     def _ensure_updated_date(self, fm_str):
         """QA-FM: Ensure updated: field is present."""
