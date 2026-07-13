@@ -31,7 +31,7 @@ cat > "$HOME/.picoclaw/config.json" <<EOF
   },
   "providers": {
     "openrouter": {
-      "api_key": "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"
+      "api_key": "${OPENROUTER_API_KEY}"
     }
   },
   "channels": {
